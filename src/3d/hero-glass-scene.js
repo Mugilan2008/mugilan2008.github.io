@@ -1,14 +1,7 @@
 /**
  * Mugilan Saravana Perumal — Interactive 3D Power Electronics DC-DC Converter PCB (Three.js)
- * Contained inside dedicated #hero3dViewport so 100% of the model is unobstructed.
- * Features:
- *  - Rounded-bevel Liquid-Glass PCB substrate with 4 gold corner standoffs & PCB vias
- *  - Central 40-pin QFP Switching Controller IC with Pin-1 marker & glowing silicon die
- *  - True Toroidal Ferrite Power Inductor (L1) with 20 angled enameled copper windings
- *  - Schottky Power Catch Diode (D2) with cathode band + SMD 0805 MLCCs & Resistors
- *  - Finned Aluminum Heatsink + TO-220 Power MOSFET (Q1)
- *  - Twin Electrolytic Filter Capacitors (C1, C2) + Screw Terminal Block + Power LED
- *  - Animated electrical pulses + OrbitControls (drag 360°, double-click resets view)
+ * Contained inside dedicated #hero3dViewport with interactive Camera Inspector Presets.
+ * Presets: Overview | Controller IC | Toroid L1 | MOSFET Q1
  */
 
 import * as THREE from 'three';
@@ -38,7 +31,6 @@ const initHero3DScene = () => {
   const trackMat = (m) => { disposables.materials.push(m); return m; };
 
   try {
-    // 1. Renderer
     renderer = new THREE.WebGLRenderer({
       canvas,
       alpha: true,
@@ -47,36 +39,82 @@ const initHero3DScene = () => {
     });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.24;
+    renderer.toneMappingExposure = 1.25;
 
     scene = new THREE.Scene();
 
     camera = new THREE.PerspectiveCamera(35, 16 / 10, 0.1, 100);
-    const defaultCamPos = new THREE.Vector3(0.2, 2.85, 4.35);
-    camera.position.copy(defaultCamPos);
+    const desiredCamPos = new THREE.Vector3(0.2, 2.85, 4.35);
+    const desiredTarget = new THREE.Vector3(0, 0.14, 0);
+    let isLerpingCamera = false;
+    camera.position.copy(desiredCamPos);
 
-    // Drag-to-rotate OrbitControls (zoom disabled so page scrolling never gets trapped)
     controls = new OrbitControls(camera, canvas);
     controls.enableDamping = true;
     controls.dampingFactor = 0.06;
     controls.enableZoom = false;
     controls.enablePan = false;
-    controls.minPolarAngle = Math.PI * 0.14;
+    controls.minPolarAngle = Math.PI * 0.12;
     controls.maxPolarAngle = Math.PI * 0.48;
-    controls.target.set(0, 0.14, 0);
+    controls.target.copy(desiredTarget);
 
-    // Double-click or Reset button restores default studio camera framing
-    const resetCamera = () => {
-      camera.position.copy(defaultCamPos);
-      controls.target.set(0, 0.14, 0);
-      controls.update();
+    controls.addEventListener('start', () => {
+      isLerpingCamera = false;
+    });
+
+    // Camera Inspector Presets
+    const cameraPresets = {
+      overview: {
+        pos: new THREE.Vector3(0.2, 2.85, 4.35),
+        target: new THREE.Vector3(0, 0.14, 0),
+        note: 'DC-DC Converter • Glass Substrate PCB'
+      },
+      ic: {
+        pos: new THREE.Vector3(0.15, 1.55, 1.85),
+        target: new THREE.Vector3(-0.05, 0.18, 0.08),
+        note: 'QFP Switching Controller IC • 40-Pin PWM Core'
+      },
+      inductor: {
+        pos: new THREE.Vector3(-1.55, 1.45, 1.45),
+        target: new THREE.Vector3(-1.12, 0.32, -0.22),
+        note: 'Toroidal Ferrite Inductor L1 • 20-Turn Copper Coil'
+      },
+      mosfet: {
+        pos: new THREE.Vector3(1.55, 1.45, 1.25),
+        target: new THREE.Vector3(1.05, 0.28, -0.52),
+        note: 'TO-220 Power MOSFET Q1 + Finned Al Heatsink'
+      }
     };
-    canvas.addEventListener('dblclick', resetCamera);
+
+    const inspectorNoteEl = document.getElementById('hero3dInspectorNote');
+    const presetButtons = viewport.querySelectorAll('[data-3d-preset]');
+
+    const applyPreset = (presetKey) => {
+      const preset = cameraPresets[presetKey] || cameraPresets.overview;
+      desiredCamPos.copy(preset.pos);
+      desiredTarget.copy(preset.target);
+      isLerpingCamera = true;
+      if (inspectorNoteEl) inspectorNoteEl.textContent = preset.note;
+      presetButtons.forEach((btn) => {
+        const active = btn.getAttribute('data-3d-preset') === presetKey;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    };
+
+    presetButtons.forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        applyPreset(btn.getAttribute('data-3d-preset'));
+      });
+    });
+
+    canvas.addEventListener('dblclick', () => applyPreset('overview'));
     const resetBtn = document.getElementById('hero3dResetBtn');
     if (resetBtn) {
       resetBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        resetCamera();
+        applyPreset('overview');
       });
     }
 
@@ -85,17 +123,17 @@ const initHero3DScene = () => {
     pmremGenerator.compileEquirectangularShader();
     envRenderTarget = pmremGenerator.fromScene(new RoomEnvironment(), 0.04);
     scene.environment = envRenderTarget.texture;
-    scene.environmentIntensity = 1.1;
+    scene.environmentIntensity = 1.12;
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2.3);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.35);
     keyLight.position.set(4, 7, 5);
     scene.add(keyLight);
 
-    const cobaltRim = new THREE.PointLight(0x2997ff, 15, 18);
+    const cobaltRim = new THREE.PointLight(0x2997ff, 16, 18);
     cobaltRim.position.set(-4, 2.5, 3);
     scene.add(cobaltRim);
 
-    const emeraldRim = new THREE.PointLight(0x30d158, 10, 18);
+    const emeraldRim = new THREE.PointLight(0x30d158, 11, 18);
     emeraldRim.position.set(4, 1.5, -2.5);
     scene.add(emeraldRim);
 
@@ -117,8 +155,8 @@ const initHero3DScene = () => {
           color: 0xd4ebff,
           transmission: 0.85,
           ior: 1.45,
-          roughness: 0.11,
-          thickness: 0.52,
+          roughness: 0.1,
+          thickness: 0.55,
           metalness: 0.05,
           clearcoat: 1.0,
           clearcoatRoughness: 0.05,
@@ -129,15 +167,15 @@ const initHero3DScene = () => {
     const darkCoreMat = trackMat(new THREE.MeshStandardMaterial({ color: 0x161922, metalness: 0.35, roughness: 0.4 }));
     const aluminumMat = trackMat(new THREE.MeshStandardMaterial({ color: 0xd0d7e2, metalness: 0.92, roughness: 0.2 }));
     const copperMat = trackMat(new THREE.MeshStandardMaterial({ color: 0xde7e3a, metalness: 0.92, roughness: 0.18 }));
-    const goldMat = trackMat(new THREE.MeshStandardMaterial({ color: 0xf4c965, emissive: 0x382805, emissiveIntensity: 0.3, metalness: 0.94, roughness: 0.16 }));
+    const goldMat = trackMat(new THREE.MeshStandardMaterial({ color: 0xf4c965, emissive: 0x382805, emissiveIntensity: 0.35, metalness: 0.94, roughness: 0.16 }));
     const ferriteMat = trackMat(new THREE.MeshStandardMaterial({ color: 0x262932, metalness: 0.25, roughness: 0.55 }));
     const capBlueMat = trackMat(new THREE.MeshStandardMaterial({ color: 0x1459a8, metalness: 0.45, roughness: 0.26 }));
     const terminalGreenMat = trackMat(new THREE.MeshStandardMaterial({ color: 0x1e8f4e, metalness: 0.12, roughness: 0.38 }));
     const ceramicSmdMat = trackMat(new THREE.MeshStandardMaterial({ color: 0xc2935b, metalness: 0.1, roughness: 0.45 }));
-    const ledGlowMat = trackMat(new THREE.MeshStandardMaterial({ color: 0x30d158, emissive: 0x30d158, emissiveIntensity: 2.3, roughness: 0.15 }));
+    const ledGlowMat = trackMat(new THREE.MeshStandardMaterial({ color: 0x30d158, emissive: 0x30d158, emissiveIntensity: 2.4, roughness: 0.15 }));
     const pulseMat = trackMat(new THREE.MeshBasicMaterial({ color: 0x64d2ff }));
 
-    // A) Rounded Beveled Liquid-Glass PCB (4.0 x 2.6)
+    // A) Rounded Beveled Liquid-Glass PCB
     const shape = new THREE.Shape();
     const w = 2.0, h = 1.3, r = 0.16;
     shape.moveTo(-w + r, -h);
@@ -162,7 +200,6 @@ const initHero3DScene = () => {
     pcbMesh.position.y = 0.06;
     boardGroup.add(pcbMesh);
 
-    // 4 Gold Corner Mounting Pads & Hex Standoff Screws
     const padGeo = trackGeo(new THREE.CylinderGeometry(0.11, 0.11, 0.03, 20));
     const screwGeo = trackGeo(new THREE.CylinderGeometry(0.055, 0.055, 0.09, 6));
     [[-1.78, -1.08], [1.78, -1.08], [-1.78, 1.08], [1.78, 1.08]].forEach(([px, pz]) => {
@@ -174,7 +211,6 @@ const initHero3DScene = () => {
       boardGroup.add(screw);
     });
 
-    // Gold PCB Via Holes along edges
     const viaGeo = trackGeo(new THREE.CylinderGeometry(0.032, 0.032, 0.028, 12));
     [[-0.9, -1.05], [-0.45, -1.05], [0.45, -1.05], [-0.9, 1.05], [0.45, 1.05], [0.9, 1.05]].forEach(([vx, vz]) => {
       const via = new THREE.Mesh(viaGeo, goldMat);
@@ -186,7 +222,6 @@ const initHero3DScene = () => {
     const icGroup = new THREE.Group();
     icGroup.position.set(-0.05, 0.15, 0.08);
     boardGroup.add(icGroup);
-
     icGroup.add(new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.92, 0.14, 0.92)), darkCoreMat));
 
     const dieGlass = new THREE.Mesh(
@@ -194,7 +229,7 @@ const initHero3DScene = () => {
       trackMat(new THREE.MeshPhysicalMaterial({
         color: 0x2997ff,
         emissive: 0x0b46a8,
-        emissiveIntensity: 0.9,
+        emissiveIntensity: 0.95,
         metalness: 0.25,
         roughness: 0.08,
         clearcoat: 1.0
@@ -216,18 +251,16 @@ const initHero3DScene = () => {
       const pW = new THREE.Mesh(pinGeo, aluminumMat); pW.rotation.y = Math.PI / 2; pW.position.set(-0.52, -0.04, o); icGroup.add(pW);
     }
 
-    // C) True Toroidal Ferrite Power Inductor (L1) with 20 Copper Windings
+    // C) True Toroidal Ferrite Power Inductor (L1)
     const toroidGroup = new THREE.Group();
     toroidGroup.position.set(-1.18, 0.34, -0.28);
     toroidGroup.rotation.x = Math.PI / 2;
     boardGroup.add(toroidGroup);
-
     toroidGroup.add(new THREE.Mesh(trackGeo(new THREE.TorusGeometry(0.32, 0.12, 20, 48)), ferriteMat));
 
     const windingGeo = trackGeo(new THREE.TorusGeometry(0.135, 0.022, 10, 20));
-    const windingCount = 20;
-    for (let wIdx = 0; wIdx < windingCount; wIdx++) {
-      const theta = (wIdx / windingCount) * Math.PI * 2;
+    for (let wIdx = 0; wIdx < 20; wIdx++) {
+      const theta = (wIdx / 20) * Math.PI * 2;
       const wire = new THREE.Mesh(windingGeo, copperMat);
       wire.position.set(Math.cos(theta) * 0.32, Math.sin(theta) * 0.32, 0);
       wire.rotation.z = theta;
@@ -235,7 +268,7 @@ const initHero3DScene = () => {
       toroidGroup.add(wire);
     }
 
-    // D) Schottky Catch Diode (D2) with Cathode Silver Band
+    // D) Schottky Catch Diode (D2)
     const diodeGroup = new THREE.Group();
     diodeGroup.position.set(-0.22, 0.18, -0.78);
     boardGroup.add(diodeGroup);
@@ -281,7 +314,7 @@ const initHero3DScene = () => {
       mosfetGroup.add(l);
     });
 
-    // F) Twin Brushed-Aluminum Electrolytic Capacitors (C1, C2)
+    // F) Twin Electrolytic Capacitors
     const addCapacitor = (x, z, rCap, hCap) => {
       const cap = new THREE.Group();
       cap.position.set(x, 0.08, z);
@@ -296,7 +329,7 @@ const initHero3DScene = () => {
     addCapacitor(1.15, 0.62, 0.22, 0.56);
     addCapacitor(1.56, 0.18, 0.17, 0.44);
 
-    // G) SMD 0805 MLCC Capacitors & Resistors + Terminal Block + Power LED
+    // G) SMD 0805 Components, Screw Terminal & Power LED
     const smdBodyGeo = trackGeo(new THREE.BoxGeometry(0.14, 0.06, 0.08));
     const smdCapGeo = trackGeo(new THREE.BoxGeometry(0.035, 0.064, 0.084));
     [[-0.4, 0.85], [-0.15, 0.85], [0.25, 0.85], [0.55, 0.85]].forEach(([sx, sz]) => {
@@ -310,8 +343,7 @@ const initHero3DScene = () => {
       });
     });
 
-    const termGeo = trackGeo(new THREE.BoxGeometry(0.32, 0.26, 0.52));
-    const termIn = new THREE.Mesh(termGeo, terminalGreenMat);
+    const termIn = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.32, 0.26, 0.52)), terminalGreenMat);
     termIn.position.set(-1.62, 0.21, 0.62);
     boardGroup.add(termIn);
 
@@ -326,7 +358,7 @@ const initHero3DScene = () => {
     powerLed.position.set(-0.78, 0.11, 0.85);
     boardGroup.add(powerLed);
 
-    // H) Raised Gold PCB Traces & Animated Switching Energy Pulses
+    // H) Gold Traces & Current Pulses
     const traceSpecs = [
       { w: 0.72, d: 0.045, x: -0.95, z: 0.62 },
       { w: 0.68, d: 0.045, x: -0.78, z: -0.25 },
@@ -350,7 +382,7 @@ const initHero3DScene = () => {
       boardGroup.add(p.mesh);
     });
 
-    // 4. Resize Strictly to #hero3dViewport
+    // Resize Strictly to #hero3dViewport
     const updateSize = () => {
       if (!renderer || !camera) return;
       const width = Math.max(viewport.clientWidth, 260);
@@ -365,17 +397,16 @@ const initHero3DScene = () => {
       new ResizeObserver(updateSize).observe(viewport);
     }
 
-    // 5. Theme Sync
+    // Theme Sync
     const syncThemeLighting = () => {
       const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-      scene.environmentIntensity = isLight ? 1.28 : 1.08;
-      cobaltRim.intensity = isLight ? 10 : 15;
+      scene.environmentIntensity = isLight ? 1.28 : 1.12;
+      cobaltRim.intensity = isLight ? 10 : 16;
       glassSubstrateMat.color.setHex(isLight ? 0xc2dffb : 0xd4ebff);
     };
     syncThemeLighting();
     window.addEventListener('themeChange', syncThemeLighting);
 
-    // 6. Pause When Out of Viewport
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         isVisible = entry.isIntersecting;
@@ -388,7 +419,6 @@ const initHero3DScene = () => {
       isReducedMotion = e.matches;
     });
 
-    // 7. Render Loop
     const clock = new THREE.Clock();
     const animate = () => {
       if (!isVisible || !renderer || !scene || !camera) {
@@ -399,8 +429,10 @@ const initHero3DScene = () => {
 
       const t = clock.getElapsedTime();
       if (!isReducedMotion) {
-        boardGroup.rotation.y = -0.32 + Math.sin(t * 0.42) * 0.22;
-        boardGroup.position.y = 0.04 + Math.sin(t * 1.15) * 0.05;
+        if (!isLerpingCamera) {
+          boardGroup.rotation.y = -0.28 + Math.sin(t * 0.42) * 0.18;
+          boardGroup.position.y = 0.04 + Math.sin(t * 1.15) * 0.045;
+        }
         pulses.forEach((p) => {
           const u = (t * p.speed + p.phase) % 1;
           p.mesh.position.x = p.min + (p.max - p.min) * u;
@@ -408,12 +440,19 @@ const initHero3DScene = () => {
         });
       }
 
+      if (isLerpingCamera) {
+        camera.position.lerp(desiredCamPos, 0.08);
+        controls.target.lerp(desiredTarget, 0.08);
+        if (camera.position.distanceTo(desiredCamPos) < 0.02 && controls.target.distanceTo(desiredTarget) < 0.02) {
+          isLerpingCamera = false;
+        }
+      }
+
       controls.update();
       renderer.render(scene, camera);
     };
     animate();
 
-    // 8. Clean Resource Disposal
     window.addEventListener('pagehide', () => {
       if (rafId) cancelAnimationFrame(rafId);
       if (controls) controls.dispose();

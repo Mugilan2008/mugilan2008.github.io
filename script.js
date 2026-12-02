@@ -2414,5 +2414,49 @@ const handleSearch = debounce((query) => {
     }
   }, true);
 
+  // Animated Count-Up for Hero Metric Callouts + Magnetic CTA Micro-Interactions
+  const countUpEls = document.querySelectorAll('[data-countup]');
+  if (countUpEls.length > 0 && !reducedMotionTilt) {
+    const countObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = parseInt(el.getAttribute('data-countup'), 10);
+        const suffix = el.getAttribute('data-suffix') || '';
+        const duration = 900;
+        const start = performance.now();
+        const step = (now) => {
+          const p = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = `${Math.round(target * eased)}${suffix}`;
+          if (p < 1) requestAnimationFrame(step);
+          else el.textContent = `${target}${suffix}`;
+        };
+        requestAnimationFrame(step);
+        obs.unobserve(el);
+      });
+    }, { threshold: 0.4 });
+    countUpEls.forEach((el) => countObserver.observe(el));
+  }
+
+  document.addEventListener('mousemove', (e) => {
+    if (reducedMotionTilt || window.innerWidth < 768) return;
+    const btn = e.target.closest('.btn-primary, .quicklook-trigger-btn');
+    if (btn) {
+      const r = btn.getBoundingClientRect();
+      const dx = (e.clientX - (r.left + r.width / 2)) * 0.16;
+      const dy = (e.clientY - (r.top + r.height / 2)) * 0.2;
+      btn.style.setProperty('--mag-x', `${dx.toFixed(1)}px`);
+      btn.style.setProperty('--mag-y', `${dy.toFixed(1)}px`);
+    }
+  }, { passive: true });
+  document.addEventListener('mouseleave', (e) => {
+    const btn = e.target.closest && e.target.closest('.btn-primary, .quicklook-trigger-btn');
+    if (btn) {
+      btn.style.setProperty('--mag-x', '0px');
+      btn.style.setProperty('--mag-y', '0px');
+    }
+  }, true);
+
   console.log('⚡ Mugilan Saravana Perumal Engineering Portfolio initialized successfully with 9 languages and AI Assistant.');
 });
