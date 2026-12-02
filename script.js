@@ -2219,10 +2219,10 @@ const handleSearch = debounce((query) => {
       } catch (err) {
         console.warn('localStorage read error:', err);
       }
-      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) { return 'light'; } return 'dark'; /*
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
         return 'light';
       }
-      return 'dark'; */
+      return 'dark';
     };
 
     const updateThemeUI = (theme) => {
