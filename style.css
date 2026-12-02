@@ -796,25 +796,40 @@ main, header, footer { position: relative; z-index: 1; }
   .project-chapter.chapter-reverse .project-media-wrap { border-right: none; border-left: 1px solid var(--hairline); }
 }
 
-.macos-window-bezel {
-  border-radius: 16px; overflow: hidden;
+.win11-window-bezel {
+  position: relative;
+  border-radius: 12px; overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.16);
   background: #141417;
-  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.32);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.34);
 }
+[data-theme="light"] .win11-window-bezel { border-color: rgba(0, 0, 0, 0.14); }
 
-.macos-window-bar {
-  height: 30px; padding: 0 12px;
-  background: linear-gradient(180deg, #2c2d33 0%, #232429 100%);
+.win11-window-bar {
+  height: 32px; padding: 0 0 0 12px;
+  background: #202024;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  display: flex; align-items: center; gap: 6px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+[data-theme="light"] .win11-window-bar {
+  background: #f3f3f3;
+  border-bottom-color: rgba(0, 0, 0, 0.08);
 }
 
-.win-dot { width: 10px; height: 10px; border-radius: 50%; }
-.win-dot.red { background: #ff5f56; }
-.win-dot.yellow { background: #ffbd2e; }
-.win-dot.green { background: #27c93f; }
-.macos-window-title { margin: 0 auto; font-size: 0.6875rem; font-weight: 500; color: rgba(255, 255, 255, 0.65); padding-right: 32px; font-family: var(--font-mono); }
+.win11-title-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.win11-app-dot { width: 8px; height: 8px; border-radius: 2px; background: var(--accent); flex-shrink: 0; }
+.win11-window-title { font-size: 0.72rem; font-weight: 500; color: rgba(255, 255, 255, 0.85); font-family: var(--font-sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+[data-theme="light"] .win11-window-title { color: #1d1d1f; }
+
+.win11-controls { display: flex; align-items: center; height: 100%; flex-shrink: 0; }
+.win11-btn {
+  width: 38px; height: 100%; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 0.72rem; color: rgba(255, 255, 255, 0.8); transition: background-color 0.15s ease, color 0.15s ease;
+}
+[data-theme="light"] .win11-btn { color: #1d1d1f; }
+.win11-btn:hover { background: rgba(255, 255, 255, 0.1); }
+[data-theme="light"] .win11-btn:hover { background: rgba(0, 0, 0, 0.06); }
+.win11-btn.win11-close:hover { background: #c42b1c; color: #ffffff; }
 
 .project-main-image-frame { position: relative; background: #070709; aspect-ratio: 16 / 10; cursor: zoom-in; overflow: hidden; }
 .project-img { width: 100%; height: 100%; object-fit: contain; background: #070709; transition: transform 0.55s var(--ease-apple), opacity 0.2s ease; }
@@ -1210,13 +1225,12 @@ dialog.apple-quicklook-sheet::backdrop { background: rgba(0, 0, 0, 0.65); backdr
 @keyframes orbDrift { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(45px, -35px) scale(1.12); } }
 
 /* Bezel Glass Sheen Reflection + Distinct Capability Halos + Magnetic CTA Support */
-.macos-window-bezel { position: relative; }
-.macos-window-bezel::before {
+.win11-window-bezel::before {
   content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
   background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.08) 50%, transparent 65%);
   transform: translateX(-110%); transition: transform 0.75s var(--ease-apple);
 }
-.project-chapter:hover .macos-window-bezel::before { transform: translateX(110%); }
+.project-chapter:hover .win11-window-bezel::before { transform: translateX(110%); }
 .capability-card:nth-child(1) .topic-icon-wrap { background: rgba(41, 151, 255, 0.18); color: #2997ff; }
 .capability-card:nth-child(2) .topic-icon-wrap { background: rgba(100, 210, 255, 0.18); color: #64d2ff; }
 .capability-card:nth-child(3) .topic-icon-wrap { background: rgba(255, 159, 10, 0.18); color: #ff9f0a; }
