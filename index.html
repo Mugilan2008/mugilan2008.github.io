@@ -29,7 +29,7 @@
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 
   <!-- Stylesheet (Apple Design System Overhaul) -->
-  <link rel="stylesheet" href="style.css?v=20261127_maxui">
+  <link rel="stylesheet" href="style.css?v=20261202_upgrade">
   <script type="importmap">
   {
     "imports": {
@@ -45,7 +45,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="images/pro1.webp" type="image/webp" fetchpriority="high">
 </head>
-<body><div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+<body><div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div><div class="site-aurora-orbs" aria-hidden="true"><span class="aurora-orb orb-1"></span><span class="aurora-orb orb-2"></span><span class="aurora-orb orb-3"></span></div>
   <!-- Subtle Ambient Signal Waveform Canvas -->
   <canvas id="waveformBgCanvas" class="site-waveform-canvas" aria-hidden="true"></canvas>
 
@@ -257,7 +257,7 @@
               <span data-i18n="hero_status">Active in Power Electronics &amp; Circuit Design</span>
             </div>
 
-            <div class="stage-metrics-strip"><div><span class="apple-stat-value">6+</span><span class="apple-stat-label">Hardware &amp; Sim Projects</span></div><div><span class="apple-stat-value">5</span><span class="apple-stat-label">Verified Certifications</span></div><div><span class="apple-stat-value">10</span><span class="apple-stat-label">Live i18n Languages</span></div></div><div class="stage-specs-row">
+            <div class="stage-metrics-strip"><div><span class="apple-stat-value" data-countup="6" data-suffix="+">6+</span><span class="apple-stat-label">Hardware &amp; Sim Projects</span></div><div><span class="apple-stat-value" data-countup="5">5</span><span class="apple-stat-label">Verified Certifications</span></div><div><span class="apple-stat-value" data-countup="10">10</span><span class="apple-stat-label">Live i18n Languages</span></div></div><div class="stage-specs-row">
               <div class="stage-spec-tile">
                 <span class="spec-label" data-i18n="hero_spec_focus_label">Core Focus</span>
                 <span class="spec-val" data-i18n="hero_spec_focus_val">Power Converters</span>
@@ -288,7 +288,7 @@
           <!-- Dedicated Unobstructed 3D Power Electronics PCB Viewport -->
           <div class="hero-3d-viewport" id="hero3dViewport">
             <canvas id="hero3dCanvas" class="hero-3d-canvas" aria-label="Interactive 3D Power Electronics Converter PCB Model"></canvas>
-            <div class="hero-3d-top-chip" aria-hidden="true">DC-DC Converter &bull; Glass Substrate PCB</div>
+            <div class="hero-3d-top-chip" id="hero3dInspectorNote" aria-live="polite">DC-DC Converter &bull; Glass Substrate PCB</div>
             <div class="hero-3d-telemetry" aria-hidden="true">
               <span class="hero-3d-telem-badge">Vin 12V</span>
               <span class="hero-3d-telem-badge">fsw 100kHz</span>
@@ -298,12 +298,10 @@
               <span class="pulse-dot"></span>
               <span>Interactive 3D PCB &bull; Drag to Rotate</span>
             </div>
-            <button type="button" class="hero-3d-reset-btn" id="hero3dResetBtn" title="Reset 3D Camera View" aria-label="Reset 3D Camera View">Reset View</button>
+            <div class="hero-3d-preset-dock" role="group" aria-label="3D Component Camera Presets"><button type="button" class="preset-pill active" data-3d-preset="overview" aria-pressed="true">Overview</button><button type="button" class="preset-pill" data-3d-preset="ic" aria-pressed="false">Controller IC</button><button type="button" class="preset-pill" data-3d-preset="inductor" aria-pressed="false">Toroid L1</button><button type="button" class="preset-pill" data-3d-preset="mosfet" aria-pressed="false">MOSFET Q1</button></div><button type="button" class="hero-3d-reset-btn" id="hero3dResetBtn" title="Reset 3D Camera View" aria-label="Reset 3D Camera View">Reset View</button>
           </div>
         </div>
       </div>
-    </section>
-
     </section>
 
     <!-- Kinetic Apple Engineering Domain Marquee -->
@@ -1452,9 +1450,11 @@
   <!-- Multi-language and Script Logic -->
 
 
-  <script src="translations.js?v=20261127_maxui"></script>
-  <script src="script.js?v=20261127_maxui"></script>
-  <script type="module" src="src/3d/hero-glass-scene.js?v=20261127_maxui"></script>
+  <script src="translations.js?v=20261202_upgrade"></script>
+  <script src="script.js?v=20261202_upgrade"></script>
+  <script type="module" src="src/3d/hero-glass-scene.js?v=20261202_upgrade"></script>
+
+
 
 
 
