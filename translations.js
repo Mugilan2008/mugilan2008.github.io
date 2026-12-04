@@ -139,6 +139,18 @@ window.portfolioTranslations = window.translations = {
     cert5_date: "27 September 2026",
     cert5_title: "Simscape Onramp",
     cert5_desc: "Course Completion Certificate • 100% Self-Paced Training",
+    cert6_issuer: "Altium Designer",
+    cert6_date: "26 October 2026",
+    cert6_title: "Basic Embedded Systems Design",
+    cert6_desc: "Altium Certification & Training • Unique ID: jezqbmxb34",
+    cert7_issuer: "Altium Designer",
+    cert7_date: "25 November 2026",
+    cert7_title: "Basic Printed Circuit Board Design",
+    cert7_desc: "Altium Certification & Training • Unique ID: m3whnefxl3",
+    cert8_issuer: "freeCodeCamp",
+    cert8_date: "4 December 2026",
+    cert8_title: "Python Developer Certification",
+    cert8_desc: "300 Hours Curriculum • <a href=\"https://freecodecamp.org/certification/mugilan2008/python-v9\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color: var(--accent); text-decoration: underline;\">Verify Credential</a>",
     cert_click_expand: "Click to expand",
 
     // Projects Section Filter & Header

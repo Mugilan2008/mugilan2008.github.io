@@ -1749,10 +1749,13 @@ const handleSearch = debounce((query) => {
       }
 
       // Certifications
-      if (q.includes('cert') || q.includes('credential') || q.includes('traineeship') || q.includes('mymait1922') || q.includes('simscape') || q.includes('simulink')) {
+      if (q.includes('cert') || q.includes('credential') || q.includes('traineeship') || q.includes('mymait1922') || q.includes('simscape') || q.includes('simulink') || q.includes('altium') || q.includes('freecodecamp') || q.includes('python')) {
         return `
-          <p>Mugilan holds 5 verified professional certifications &amp; traineeships:</p>
+          <p>Mugilan holds 8 verified professional certifications &amp; traineeships:</p>
           <ul>
+            <li>🐍 <strong>freeCodeCamp Python Developer Certification:</strong> 300-hour Python curriculum (Dec 4, 2026).</li>
+            <li>🔌 <strong>Altium Designer — Basic Printed Circuit Board Design:</strong> Altium Certification &amp; Training (ID: <code>m3whnefxl3</code>, Nov 25, 2026).</li>
+            <li>🧩 <strong>Altium Designer — Basic Embedded Systems Design:</strong> Altium Certification &amp; Training (ID: <code>jezqbmxb34</code>, Oct 26, 2026).</li>
             <li>⚡ <strong>MathWorks Simscape Onramp:</strong> Course Completion Certificate in physical system simulation (Sept 2026).</li>
             <li>🤖 <strong>Artificial Intelligence Traineeship:</strong> Accredited by MSME, ISO 9001:2015, &amp; DPIIT Startup India (Credential ID: <code>MYMAIT1922</code>, Sept 2026).</li>
             <li>📐 <strong>Autodesk Fusion 360 CAD:</strong> Learn Fusion for CAD in 90 minutes (Aug 2026).</li>
