@@ -32,10 +32,11 @@
   <link rel="stylesheet" href="style.css?v=20261204_updated_tab">
 
 
-  <!-- Google Fonts: Modern Unicode Typography -->
+  <!-- Google Fonts: Non-blocking load so first paint is instant -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
   <link rel="preload" as="image" href="images/pro1.webp" type="image/webp" fetchpriority="high">
 </head>
 <body><div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div><div class="site-aurora-orbs" aria-hidden="true"><span class="aurora-orb orb-1"></span><span class="aurora-orb orb-2"></span><span class="aurora-orb orb-3"></span></div>
@@ -192,7 +193,7 @@
     <!-- 2. HERO SHOWCASE (APPLE PRODUCT LAUNCH STYLE) -->
     <section class="hero-section" id="home" aria-labelledby="heroTitle"><div class="hero-ambient-spotlight" aria-hidden="true"></div>
       <div class="container">
-        <div class="hero-centered-stack reveal-on-scroll">
+        <div class="hero-centered-stack">
           <div class="hero-eyebrow-pill">
             <span class="pulse-dot" aria-hidden="true"></span>
             <span data-i18n="hero_badge">Electrical &amp; Electronics Engineering</span>
@@ -225,7 +226,7 @@
         </div>
 
         <!-- Hardware-Framed Showcase Stage -->
-        <div class="hero-stage-card reveal-on-scroll">
+        <div class="hero-stage-card">
           <div class="hero-portrait-frame">
             <picture>
               <source srcset="images/pro1.webp" type="image/webp">
@@ -1396,7 +1397,7 @@
 
   <!-- Floating Ambient Background Music Controller (Dynamic Island Pill) -->
   <div class="audio-controller-wrap" id="audioControllerWrap">
-    <audio id="bgmAudio" loop preload="auto" src="audio/En-Peru-Padayappa.mp3"></audio>
+    <audio id="bgmAudio" loop preload="none" src="audio/En-Peru-Padayappa.mp3"></audio>
     <button class="audio-pill-btn" id="audioToggleBtn" aria-label="Toggle Background Music" title="Play Ambient Music">
       <div class="equalizer-bars" aria-hidden="true">
         <span class="bar bar-1"></span><span class="bar bar-2"></span><span class="bar bar-3"></span><span class="bar bar-4"></span>
@@ -1491,8 +1492,8 @@
   <!-- Multi-language and Script Logic -->
 
 
-  <script src="translations.js?v=20261204_updated_tab"></script>
-  <script src="script.js?v=20261204_updated_tab"></script>
+  <script defer src="translations.js?v=20261204_fast"></script>
+  <script defer src="script.js?v=20261204_fast"></script>
 
 
 

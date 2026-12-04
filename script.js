@@ -610,11 +610,13 @@ document.addEventListener('DOMContentLoaded', () => {
     let scrollY = window.scrollY || 0;
     let targetScrollY = scrollY;
 
-    // Viewport & Retina DPR Resizing
+    // Viewport & Retina DPR Resizing (capped for smooth 60fps performance)
     const resizeCanvas = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = Math.max(window.innerWidth || 0, document.documentElement.clientWidth || 0, waveformCanvas.clientWidth || 0, 1280);
-      height = Math.max(window.innerHeight || 0, document.documentElement.clientHeight || 0, waveformCanvas.clientHeight || 0, 800);
+      const vw = window.innerWidth || document.documentElement.clientWidth || 1280;
+      const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+      dpr = vw < 768 ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
+      width = vw;
+      height = vh;
       waveformCanvas.width = Math.round(width * dpr);
       waveformCanvas.height = Math.round(height * dpr);
       waveformCanvas.style.width = width + 'px';
@@ -1063,41 +1065,82 @@ document.addEventListener('DOMContentLoaded', () => {
       animationFrameId = requestAnimationFrame(renderBackground);
     };
 
-    // Draw initial frame immediately
-    renderBackground(performance.now());
+    // Pause canvas loop when tab is hidden to keep reload & switching snappy
+    document.addEventListener('visibilitychange', () => {
+      isVisible = !document.hidden;
+      if (isVisible && !animationFrameId) {
+        lastTime = performance.now();
+        animationFrameId = requestAnimationFrame(renderBackground);
+      } else if (!isVisible && animationFrameId) {
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = null;
+      }
+    });
+
+    // Defer canvas startup slightly so first paint & UI interactions stay instant
+    setTimeout(() => {
+      if (!document.hidden) {
+        lastTime = performance.now();
+        animationFrameId = requestAnimationFrame(renderBackground);
+      }
+    }, 60);
   }
 
   /* ==========================================================================
      9. SCROLL REVEAL OBSERVER
      ========================================================================== */
-  const revealElements = document.querySelectorAll('.reveal-on-scroll');
+  const revealElements = Array.from(document.querySelectorAll('.reveal-on-scroll'));
+  const pendingReveals = new Set(revealElements);
+
+  const markRevealed = (el) => {
+    if (!pendingReveals.has(el)) return;
+    el.classList.add('revealed');
+    pendingReveals.delete(el);
+    revealObserver.unobserve(el);
+  };
+
   const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting || entry.intersectionRatio > 0) {
-        entry.target.classList.add('revealed');
-        revealObserver.unobserve(entry.target);
+        markRevealed(entry.target);
       }
     });
   }, {
     root: null,
-    rootMargin: '50px 0px 50px 0px',
+    rootMargin: '80px 0px 80px 0px',
     threshold: 0.01
   });
 
   revealElements.forEach(el => revealObserver.observe(el));
 
-  // Immediate check for elements in viewport or fast scroll
+  let revealRafScheduled = false;
   const checkVisibleReveals = () => {
-    revealElements.forEach(el => {
+    revealRafScheduled = false;
+    if (pendingReveals.size === 0) {
+      window.removeEventListener('scroll', onRevealScroll);
+      return;
+    }
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    pendingReveals.forEach(el => {
       const rect = el.getBoundingClientRect();
-      if (rect.top < (window.innerHeight || document.documentElement.clientHeight) + 100 && rect.bottom > -100) {
-        el.classList.add('revealed');
+      if (rect.top < vh + 120 && rect.bottom > -120) {
+        markRevealed(el);
       }
     });
+    if (pendingReveals.size === 0) {
+      window.removeEventListener('scroll', onRevealScroll);
+    }
   };
+
+  const onRevealScroll = () => {
+    if (!revealRafScheduled) {
+      revealRafScheduled = true;
+      requestAnimationFrame(checkVisibleReveals);
+    }
+  };
+
   checkVisibleReveals();
-  setTimeout(checkVisibleReveals, 200);
-  window.addEventListener('scroll', checkVisibleReveals, { passive: true });
+  window.addEventListener('scroll', onRevealScroll, { passive: true });
 
   /* ==========================================================================
      10. BACK TO TOP BUTTON
