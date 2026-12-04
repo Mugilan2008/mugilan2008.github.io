@@ -128,6 +128,7 @@ body {
 
 a { color: inherit; text-decoration: none; }
 button { font-family: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+a, button, [role="button"] { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 img { display: block; max-width: 100%; height: auto; }
 ul { list-style: none; }
 .mono { font-family: var(--font-mono); }
@@ -1252,7 +1253,56 @@ dialog.apple-quicklook-sheet::backdrop { background: rgba(0, 0, 0, 0.65); backdr
 
 @media (max-width: 640px) {
   .audio-label, .ai-btn-text { display: none; }
-  .audio-pill-btn, .ai-assistant-pill-btn { padding: 0 12px; }
+  .audio-pill-btn, .ai-assistant-pill-btn { padding: 0 12px; height: 42px; }
+  .audio-controller-wrap { left: 14px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+  .ai-assistant-trigger-wrap { right: 14px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+  .ai-assistant-modal {
+    left: 12px;
+    right: 12px;
+    width: auto;
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+    height: min(520px, calc(100dvh - 96px - env(safe-area-inset-bottom, 0px)));
+  }
+  .ai-user-input { font-size: 16px; }
+
+  .nav-container { padding: 0 10px 0 12px; gap: 8px; }
+  .brand-tag { display: none; }
+
+  .hero-cta-group { width: 100%; flex-direction: column; align-items: stretch; }
+  .hero-cta-group .btn, .hero-cta-group .btn-chevron-link { justify-content: center; min-height: 44px; }
+  .stage-resume-strip { flex-direction: column; align-items: flex-start; gap: 10px; }
+
+  .project-filter-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .project-filter-bar::-webkit-scrollbar { display: none; }
+  .filter-tab { flex-shrink: 0; white-space: nowrap; }
+
+  .project-media-wrap { padding: 14px; }
+  .project-card-content { padding: 20px 18px; gap: 12px; }
+  .project-micro-specs { gap: 10px 12px; }
+
+  .skills-items-list { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .cert-grid { grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 12px; }
+  .contact-channels-grid { grid-template-columns: 1fr; }
+  .contact-tile { min-width: 0; }
+  .tile-val { overflow-wrap: anywhere; }
+
+  .site-toast-container { left: 12px; right: 12px; top: 70px; }
+  .site-toast { width: 100%; }
+
+  .lightbox-dialog { width: calc(100% - 20px); }
+  .lightbox-stage { position: relative; gap: 0; }
+  .lightbox-nav-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; background: rgba(0, 0, 0, 0.55); }
+  .lightbox-nav-btn.prev-btn { left: 8px; }
+  .lightbox-nav-btn.next-btn { right: 8px; }
+
+  .last-updated-popup-card { padding: 24px 18px 20px; }
+  .last-updated-ok-btn { width: 100%; min-height: 44px; }
 }
 
 /* ==========================================================================
@@ -1356,5 +1406,10 @@ dialog.apple-quicklook-sheet::backdrop { background: rgba(0, 0, 0, 0.65); backdr
   .cert-card,
   .skill-card {
     transform: none !important;
+  }
+  .aurora-orb {
+    filter: blur(55px);
+    opacity: 0.14;
+    animation: none;
   }
 }
