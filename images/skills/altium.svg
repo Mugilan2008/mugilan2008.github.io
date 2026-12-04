@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Altium Designer Logo">
+  <defs>
+    <linearGradient id="altGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e5b85c"/>
+      <stop offset="100%" stop-color="#a57c2e"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#151822"/>
+  <path d="M32 11 L50 51 H40.5 L36.8 42 H24.5 L20.2 51 H12 L32 11 Z M32 23.5 L27.3 35 H35.6 L32 23.5 Z" fill="url(#altGrad)"/>
+  <circle cx="49" cy="17" r="4" fill="#2997ff"/>
+</svg>

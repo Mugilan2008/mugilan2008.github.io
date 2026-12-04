@@ -330,6 +330,10 @@ window.portfolioTranslations = window.translations = {
     skill_kicad_meta: "PCB Design & ngspice",
     skill_kicad_desc: "Schematic capture, multilayer PCB layout, differential routing, and integrated SPICE simulation.",
     skill_kicad_badge: "Schematic & PCB",
+    skill_altium_title: "Altium Designer",
+    skill_altium_meta: "PCB & Embedded Systems Design",
+    skill_altium_desc: "Professional schematic capture, multi-layer PCB layout, design rule verification, and embedded hardware design.",
+    skill_altium_badge: "Certified",
 
     skills_cat_prog_title: "Programming",
     skills_cat_prog_sub: "Embedded firmware and computational scripts",
