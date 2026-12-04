@@ -1370,25 +1370,30 @@
     </button>
   </div>
 
-  <!-- Floating Last Updated Tab (Dynamic Island Status Tab) -->
-  <aside class="last-updated-tab" id="lastUpdatedTab" role="status" aria-live="polite" aria-label="Site last updated notice">
-    <span class="last-updated-pulse" aria-hidden="true"></span>
-    <span class="last-updated-icon" aria-hidden="true">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-        <line x1="16" y1="2" x2="16" y2="6"></line>
-        <line x1="8" y1="2" x2="8" y2="6"></line>
-        <line x1="3" y1="10" x2="21" y2="10"></line>
-      </svg>
-    </span>
-    <span class="last-updated-text" data-i18n="last_updated_notice">Last updated on 4th of December 2026</span>
-    <button type="button" class="last-updated-close-btn" id="lastUpdatedCloseBtn" aria-label="Close update notice" title="Dismiss" data-i18n-title="last_updated_dismiss">
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <line x1="18" y1="6" x2="6" y2="18"></line>
-        <line x1="6" y1="6" x2="18" y2="18"></line>
-      </svg>
-    </button>
-  </aside>
+  <!-- Automatic "Last Updated" Pop-up Message -->
+  <div class="last-updated-popup-overlay" id="lastUpdatedPopup" role="dialog" aria-modal="true" aria-labelledby="lastUpdatedPopupTitle" aria-describedby="lastUpdatedPopupDesc" aria-hidden="true">
+    <div class="last-updated-popup-backdrop" id="lastUpdatedBackdrop"></div>
+    <div class="last-updated-popup-card">
+      <button type="button" class="last-updated-close-btn" id="lastUpdatedCloseBtn" aria-label="Close update notice" title="Dismiss" data-i18n-title="last_updated_dismiss">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div class="last-updated-popup-badge" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+          <path d="M9 16l2 2 4-4"></path>
+        </svg>
+      </div>
+      <span class="last-updated-popup-eyebrow" id="lastUpdatedPopupTitle" data-i18n="last_updated_title">Portfolio Update</span>
+      <p class="last-updated-popup-message" id="lastUpdatedPopupDesc" data-i18n="last_updated_notice">Last updated on 4th of December 2026</p>
+      <button type="button" class="btn btn-primary last-updated-ok-btn" id="lastUpdatedOkBtn" data-i18n="last_updated_ok">Got it</button>
+    </div>
+  </div>
 
   <!-- Floating AI Assistant Trigger (Dynamic Island Pill) -->
   <div class="ai-assistant-trigger-wrap" id="aiAssistantTriggerWrap">

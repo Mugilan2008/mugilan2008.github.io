@@ -24,7 +24,9 @@ window.portfolioTranslations = window.translations = {
     theme_light: "Light Mode",
     toast_theme_dark: "Switched to Dark Mode 🌙",
     toast_theme_light: "Switched to Light Mode ☀️",
+    last_updated_title: "Portfolio Update",
     last_updated_notice: "Last updated on 4th of December 2026",
+    last_updated_ok: "Got it",
     last_updated_dismiss: "Dismiss",
 
     toast_copied_title: "Copied to Clipboard! ✨",
@@ -464,7 +466,9 @@ window.portfolioTranslations = window.translations = {
     theme_light: "பகல் முறை",
     toast_theme_dark: "இரவு முறைக்கு மாற்றப்பட்டது 🌙",
     toast_theme_light: "பகல் முறைக்கு மாற்றப்பட்டது ☀️",
+    last_updated_title: "தள புதுப்பிப்பு",
     last_updated_notice: "கடைசியாக புதுப்பிக்கப்பட்டது: 4 டிசம்பர் 2026",
+    last_updated_ok: "சரி",
     last_updated_dismiss: "மூடு",
 
     toast_copied_title: "நகலெடுக்கப்பட்டது! ✨",
@@ -887,7 +891,9 @@ window.portfolioTranslations = window.translations = {
     theme_light: "లైట్ మోడ్",
     toast_theme_dark: "డార్క్ మోడ్‌కి మార్చబడింది 🌙",
     toast_theme_light: "లైట్ మోడ్‌కి మార్చబడింది ☀️",
+    last_updated_title: "సైట్ అప్‌డేట్",
     last_updated_notice: "చివరిగా నవీకరించబడినది: 4 డిసెంబర్ 2026",
+    last_updated_ok: "సరే",
     last_updated_dismiss: "మూసివేయండి",
 
     toast_copied_title: "క్లిప్‌బోర్డ్‌కి కాపీ చేయబడింది! ✨",
@@ -1310,7 +1316,9 @@ window.portfolioTranslations = window.translations = {
     theme_light: "लाइट मोड",
     toast_theme_dark: "डार्क मोड पर सेट किया गया 🌙",
     toast_theme_light: "लाइट मोड पर सेट किया गया ☀️",
+    last_updated_title: "पोर्टफोलियो अपडेट",
     last_updated_notice: "अंतिम अपडेट: 4 दिसंबर 2026",
+    last_updated_ok: "ठीक है",
     last_updated_dismiss: "बंद करें",
 
     toast_copied_title: "क्लिपबोर्ड पर कॉपी हो गया! ✨",
@@ -1733,7 +1741,9 @@ window.portfolioTranslations = window.translations = {
     theme_light: "Mode Clair",
     toast_theme_dark: "Passé en mode sombre 🌙",
     toast_theme_light: "Passé en mode clair ☀️",
+    last_updated_title: "Mise à jour du site",
     last_updated_notice: "Dernière mise à jour le 4 décembre 2026",
+    last_updated_ok: "Compris",
     last_updated_dismiss: "Fermer",
 
     toast_copied_title: "Copié dans le presse-papiers ! ✨",
@@ -2156,7 +2166,9 @@ window.portfolioTranslations = window.translations = {
     theme_light: "Heller Modus",
     toast_theme_dark: "Dunkler Modus aktiviert 🌙",
     toast_theme_light: "Heller Modus aktiviert ☀️",
+    last_updated_title: "Website-Update",
     last_updated_notice: "Zuletzt aktualisiert am 4. Dezember 2026",
+    last_updated_ok: "Verstanden",
     last_updated_dismiss: "Schließen",
 
     toast_copied_title: "In die Zwischenablage kopiert! ✨",
@@ -2579,7 +2591,9 @@ window.portfolioTranslations = window.translations = {
     theme_light: "Светлая тема",
     toast_theme_dark: "Включена темная тема 🌙",
     toast_theme_light: "Включена светлая тема ☀️",
+    last_updated_title: "Обновление сайта",
     last_updated_notice: "Последнее обновление: 4 декабря 2026 г.",
+    last_updated_ok: "Понятно",
     last_updated_dismiss: "Закрыть",
 
     toast_copied_title: "Скопировано в буфер обмена! ✨",
@@ -3002,7 +3016,9 @@ window.portfolioTranslations = window.translations = {
     theme_light: "ライトモード",
     toast_theme_dark: "ダークモードに切り替えました 🌙",
     toast_theme_light: "ライトモードに切り替えました ☀️",
+    last_updated_title: "サイト更新情報",
     last_updated_notice: "最終更新日: 2026年12月4日",
+    last_updated_ok: "了解",
     last_updated_dismiss: "閉じる",
 
     toast_copied_title: "クリップボードにコピーしました！ ✨",
@@ -3425,7 +3441,9 @@ window.portfolioTranslations = window.translations = {
     theme_light: "浅色模式",
     toast_theme_dark: "已切换至深色模式 🌙",
     toast_theme_light: "已切换至浅色模式 ☀️",
+    last_updated_title: "网站更新提示",
     last_updated_notice: "最后更新于 2026年12月4日",
+    last_updated_ok: "知道了",
     last_updated_dismiss: "关闭",
 
     toast_copied_title: "已复制到剪贴板！ ✨",
@@ -3847,7 +3865,9 @@ window.portfolioTranslations = window.translations = {
     theme_light: "라이트 모드",
     toast_theme_dark: "다크 모드로 전환되었습니다 🌙",
     toast_theme_light: "라이트 모드로 전환되었습니다 ☀️",
+    last_updated_title: "사이트 업데이트",
     last_updated_notice: "마지막 업데이트: 2026년 12월 4일",
+    last_updated_ok: "확인",
     last_updated_dismiss: "닫기",
 
     "toast_copied_title": "클립보드에 복사되었습니다! ✨",

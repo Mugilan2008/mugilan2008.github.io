@@ -2459,32 +2459,46 @@ const handleSearch = debounce((query) => {
   }, true);
 
   /* ==========================================================================
-     17. AUTOMATIC "LAST UPDATED" FLOATING TAB ON PAGE OPEN
+     17. AUTOMATIC "LAST UPDATED" POP-UP MESSAGE ON PAGE OPEN
      ========================================================================== */
-  const lastUpdatedTab = document.getElementById('lastUpdatedTab');
+  const lastUpdatedPopup = document.getElementById('lastUpdatedPopup');
   const lastUpdatedCloseBtn = document.getElementById('lastUpdatedCloseBtn');
-  if (lastUpdatedTab) {
-    const revealLastUpdatedTab = () => {
-      lastUpdatedTab.classList.remove('is-dismissed');
-      lastUpdatedTab.classList.add('is-visible');
-      lastUpdatedTab.setAttribute('aria-hidden', 'false');
+  const lastUpdatedOkBtn = document.getElementById('lastUpdatedOkBtn');
+  const lastUpdatedBackdrop = document.getElementById('lastUpdatedBackdrop');
+
+  if (lastUpdatedPopup) {
+    const showLastUpdatedPopup = () => {
+      lastUpdatedPopup.classList.add('is-visible');
+      lastUpdatedPopup.setAttribute('aria-hidden', 'false');
+    };
+
+    const closeLastUpdatedPopup = () => {
+      lastUpdatedPopup.classList.remove('is-visible');
+      lastUpdatedPopup.setAttribute('aria-hidden', 'true');
     };
 
     if (reducedMotionTilt) {
-      revealLastUpdatedTab();
+      showLastUpdatedPopup();
     } else {
       requestAnimationFrame(() => {
-        setTimeout(revealLastUpdatedTab, 220);
+        setTimeout(showLastUpdatedPopup, 220);
       });
     }
 
     if (lastUpdatedCloseBtn) {
-      lastUpdatedCloseBtn.addEventListener('click', () => {
-        lastUpdatedTab.classList.remove('is-visible');
-        lastUpdatedTab.classList.add('is-dismissed');
-        lastUpdatedTab.setAttribute('aria-hidden', 'true');
-      });
+      lastUpdatedCloseBtn.addEventListener('click', closeLastUpdatedPopup);
     }
+    if (lastUpdatedOkBtn) {
+      lastUpdatedOkBtn.addEventListener('click', closeLastUpdatedPopup);
+    }
+    if (lastUpdatedBackdrop) {
+      lastUpdatedBackdrop.addEventListener('click', closeLastUpdatedPopup);
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lastUpdatedPopup.classList.contains('is-visible')) {
+        closeLastUpdatedPopup();
+      }
+    });
   }
 
   console.log('⚡ Mugilan Saravana Perumal Engineering Portfolio initialized successfully with 9 languages and AI Assistant.');
