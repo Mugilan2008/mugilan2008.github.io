@@ -2458,5 +2458,34 @@ const handleSearch = debounce((query) => {
     }
   }, true);
 
+  /* ==========================================================================
+     17. AUTOMATIC "LAST UPDATED" FLOATING TAB ON PAGE OPEN
+     ========================================================================== */
+  const lastUpdatedTab = document.getElementById('lastUpdatedTab');
+  const lastUpdatedCloseBtn = document.getElementById('lastUpdatedCloseBtn');
+  if (lastUpdatedTab) {
+    const revealLastUpdatedTab = () => {
+      lastUpdatedTab.classList.remove('is-dismissed');
+      lastUpdatedTab.classList.add('is-visible');
+      lastUpdatedTab.setAttribute('aria-hidden', 'false');
+    };
+
+    if (reducedMotionTilt) {
+      revealLastUpdatedTab();
+    } else {
+      requestAnimationFrame(() => {
+        setTimeout(revealLastUpdatedTab, 220);
+      });
+    }
+
+    if (lastUpdatedCloseBtn) {
+      lastUpdatedCloseBtn.addEventListener('click', () => {
+        lastUpdatedTab.classList.remove('is-visible');
+        lastUpdatedTab.classList.add('is-dismissed');
+        lastUpdatedTab.setAttribute('aria-hidden', 'true');
+      });
+    }
+  }
+
   console.log('⚡ Mugilan Saravana Perumal Engineering Portfolio initialized successfully with 9 languages and AI Assistant.');
 });
