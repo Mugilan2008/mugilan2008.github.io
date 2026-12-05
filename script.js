@@ -1705,9 +1705,9 @@ const handleSearch = debounce((query) => {
       }
 
       // Projects
-      if (q.includes('project') || q.includes('simulation') || q.includes('buck') || q.includes('boost') || q.includes('kicad') || q.includes('pcb') || q.includes('dc motor') || q.includes('pwm') || q.includes('wireless') || q.includes('idea lab') || q.includes('showcase')) {
+      if (q.includes('project') || q.includes('simulation') || q.includes('buck') || q.includes('boost') || q.includes('kicad') || q.includes('pcb') || q.includes('dc motor') || q.includes('pwm') || q.includes('efficiency') || q.includes('200v') || q.includes('wireless') || q.includes('idea lab') || q.includes('showcase')) {
         return `
-          <p>Mugilan has developed <strong>7 core engineering projects &amp; case studies</strong>:</p>
+          <p>Mugilan has developed <strong>8 core engineering projects &amp; case studies</strong>:</p>
           <ul>
             <li><strong>1. Buck Converter Simulation (LTspice):</strong> 12V→5V step-down with IRFZ44N MOSFET &amp; 1N5819 Schottky.</li>
             <li><strong>2. Boost Converter Simulation (LTspice):</strong> 5V→10V step-up with 100 kHz PWM switching.</li>
@@ -1715,7 +1715,8 @@ const handleSearch = debounce((query) => {
             <li><strong>4. Boost Converter PCB Design in KiCad:</strong> Hardware step-up switching converter with MC34063AP, 1N5822 Schottky, 100µH choke, and custom 2-layer PCB.</li>
             <li><strong>5. Smart Wireless EV Power Transfer (IDEA Lab):</strong> Contactless resonant inductive charging prototype with dual bays.</li>
             <li><strong>6. PWM Controlled DC Motor (Hardware):</strong> Breadboard PWM motor speed controller powered by 9V DC supply with discrete drive stage.</li>
-            <li><strong>7. Multilingual Engineering Portfolio:</strong> 10-language web engineering system with interactive visuals &amp; audio.</li>
+            <li><strong>7. DC-DC Converter with Efficiency Tracking (Hardware):</strong> 12.45V→~200V step-up converter with 91.8% efficiency, 16x2 LCD, and Wi-Fi Power System Monitor.</li>
+            <li><strong>8. Multilingual Engineering Portfolio:</strong> 10-language web engineering system with interactive visuals &amp; audio.</li>
           </ul>
           <div class="ai-action-btn-group">
             <button class="ai-action-btn" data-action="scroll-projects">🚀 Jump to Projects</button>
