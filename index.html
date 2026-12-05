@@ -411,234 +411,13 @@
 
           <div class="project-filter-bar reveal-on-scroll" role="tablist" aria-label="Project Categories">
             <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true" data-i18n="filter_all">All Projects</button>
-            <button class="filter-tab" data-filter="simulation" role="tab" aria-selected="false" data-i18n="filter_sim">Simulation Projects</button>
             <button class="filter-tab" data-filter="hardware" role="tab" aria-selected="false" data-i18n="filter_hw">Hardware &amp; PCB Projects</button>
+            <button class="filter-tab" data-filter="simulation" role="tab" aria-selected="false" data-i18n="filter_sim">Simulation Projects</button>
             <button class="filter-tab" data-filter="software" role="tab" aria-selected="false" data-i18n="filter_software">Software Projects</button>
           </div>
         </div>
 
         <div class="projects-chapters-stack" id="projectsGrid">
-          <!-- CHAPTER 1: BUCK CONVERTER SIMULATION -->
-          <article class="project-chapter project-item reveal-on-scroll" data-category="simulation" aria-labelledby="buckTitle">
-            <div class="project-media-wrap">
-              <div class="win11-window-bezel"><div class="win11-window-bar" aria-hidden="true"><div class="win11-title-left"><span class="win11-app-dot"></span><span class="win11-window-title">LTspice XVII — Buck_12V_6V.asc</span></div><div class="win11-controls"><span class="win11-btn">&#x2013;</span><span class="win11-btn">&#x25A1;</span><span class="win11-btn win11-close">&#x2715;</span></div></div><div class="project-main-image-frame" data-lightbox="images/cir1.webp" data-caption="Buck Converter LTspice Circuit Schematic Diagram" role="button" tabindex="0" aria-label="Enlarge Buck Converter Circuit Schematic">
-                <picture>
-                  <source srcset="images/cir1.webp" type="image/webp">
-                  <img src="images/cir1.jpg" alt="Buck Converter Circuit Schematic in LTspice with IRFZ44N MOSFET, 1N5819 Diode, and LC filter" class="project-img" width="1280" height="671" loading="lazy" decoding="async" data-fallback="circuit">
-                </picture>
-                <div class="zoom-cue" data-i18n="zoom_cue_circuit">Click to enlarge</div>
-              </div>
-              </div><div class="project-media-tabs" role="tablist" aria-label="Buck Converter Views">
-                <button class="media-tab active" data-target-src="images/cir1.webp" data-target-caption="Buck Converter LTspice Circuit Schematic Diagram" data-target-alt="Buck Converter Schematic" role="tab" aria-selected="true">
-                  <span data-i18n="tab_schematic">Schematic</span>
-                </button>
-                <button class="media-tab" data-target-src="images/out1.webp" data-target-caption="Buck Converter Output Voltage Waveform in LTspice (Stepped Down 6V DC Steady-State V(output))" data-target-alt="Buck Converter Output Voltage Waveform in LTspice (6V V(output))" role="tab" aria-selected="false">
-                  <span data-i18n="tab_waveform">Waveform</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="project-card-content">
-              <div class="case-study-tag-group">
-                <span class="project-badge category-badge" data-i18n="proj_cat_sim_badge">SIMULATION</span>
-                <span class="project-badge" data-i18n="buck_badge_type">DC-DC Step-Down</span>
-                <span class="project-badge" data-i18n="buck_badge_tool">LTspice Simulation</span>
-              </div>
-              <span class="chapter-num-index">CHAPTER 01 / 08</span><h3 class="case-study-title" id="buckTitle" data-i18n="buck_title">Buck Converter Simulation</h3>
-              <p class="case-study-subtitle" data-i18n="buck_subtitle">Learning Through Simulation: Designing a Buck Converter in LTspice</p>
-
-              <div class="project-micro-specs">
-                <div class="spec-pill"><span class="spec-pill-label" data-i18n="buck_spec_vin">Input</span><span class="spec-pill-val">12 V</span></div>
-                <div class="spec-pill"><span class="spec-pill-label" data-i18n="boost_spec_vout">Output</span><span class="spec-pill-val">6 V</span></div>
-                <div class="spec-pill"><span class="spec-pill-label" data-i18n="buck_spec_fsw">Freq</span><span class="spec-pill-val">25 kHz</span></div>
-                <div class="spec-pill"><span class="spec-pill-label" data-i18n="boost_spec_duty">Duty</span><span class="spec-pill-val">50%</span></div>
-              </div>
-
-              <p class="project-brief-text" data-i18n="buck_overview_p1">
-                Completed simulation of a Buck (Step-Down) DC-DC Converter in LTspice, stepping down 12V to 6V using PWM control to analyze transient and steady-state switching dynamics.
-              </p>
-
-              <div class="chapter-actions-row">
-                <button class="quicklook-trigger-btn" type="button">
-                  <span data-i18n="proj_btn_deep_dive">Quick Look &amp; Tech Specs</span>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                </button>
-              </div>
-            </div>
-
-            <div class="project-deepdive-source" aria-hidden="true">
-              <div class="tech-specs-card">
-                <div class="specs-header"><h4 data-i18n="buck_specs_title">Technical Specifications</h4></div>
-                <div class="specs-grid">
-                  <div class="spec-row"><span class="spec-name" data-i18n="buck_spec_vin">Input Voltage</span><span class="spec-value mono">12 V</span></div>
-                  <div class="spec-row"><span class="spec-name" data-i18n="boost_spec_vout">Output Voltage</span><span class="spec-value mono">6 V</span></div>
-                  <div class="spec-row"><span class="spec-name" data-i18n="boost_spec_duty">Duty Cycle</span><span class="spec-value mono">50%</span></div>
-                  <div class="spec-row"><span class="spec-name" data-i18n="buck_spec_fsw">Switching Frequency</span><span class="spec-value mono">25 kHz</span></div>
-                  <div class="spec-row"><span class="spec-name" data-i18n="buck_spec_mosfet">MOSFET</span><span class="spec-value mono">IRFZ44N</span></div>
-                  <div class="spec-row"><span class="spec-name" data-i18n="buck_spec_diode">Diode</span><span class="spec-value mono">1N5819 Schottky</span></div>
-                  <div class="spec-row"><span class="spec-name" data-i18n="buck_spec_ind">Inductor</span><span class="spec-value mono">143 µH</span></div>
-                  <div class="spec-row"><span class="spec-name" data-i18n="buck_spec_cap">Output Capacitor</span><span class="spec-value mono">200 µF</span></div>
-                  <div class="spec-row"><span class="spec-name" data-i18n="buck_spec_load">Load Resistance</span><span class="spec-value mono">10 Ω</span></div>
-                </div>
-              </div>
-              <div class="debugging-card">
-                <div class="debugging-header"><h4 data-i18n="buck_debug_title">Debugging &amp; Learning</h4></div>
-                <p class="debugging-text" data-i18n="buck_debug_p">
-                  During the process, I encountered an unexpected output waveform. Instead of accepting the result, I investigated the circuit, checked the component models, verified the switching operation, and analyzed the MOSFET gate drive. Debugging the simulation helped me understand the importance of correct device models, switching topology, and transient analysis in power electronics.
-                </p>
-              </div>
-              <div class="case-study-section-block">
-                <h4 class="block-title" data-i18n="buck_learn_title">Key Learnings</h4>
-                <ul class="learnings-list">
-                  <li><span class="bullet-icon">✓</span><span data-i18n="buck_learn_1">PWM-based voltage regulation</span></li>
-                  <li><span class="bullet-icon">✓</span><span data-i18n="buck_learn_2">Buck converter operating principles</span></li>
-                  <li><span class="bullet-icon">✓</span><span data-i18n="buck_learn_3">Transient response analysis in LTspice</span></li>
-                  <li><span class="bullet-icon">✓</span><span data-i18n="buck_learn_4">Troubleshooting simulation models and circuit behavior</span></li>
-                </ul>
-              </div>
-            </div>
-          </article>
-
-          <!-- CHAPTER 2: BOOST CONVERTER SIMULATION -->
-          <article class="project-chapter chapter-elevated chapter-reverse project-item reveal-on-scroll" data-category="simulation" aria-labelledby="boostTitle">
-            <div class="project-media-wrap">
-              <div class="win11-window-bezel"><div class="win11-window-bar" aria-hidden="true"><div class="win11-title-left"><span class="win11-app-dot"></span><span class="win11-window-title">LTspice XVII — Boost_5V_10V.asc</span></div><div class="win11-controls"><span class="win11-btn">&#x2013;</span><span class="win11-btn">&#x25A1;</span><span class="win11-btn win11-close">&#x2715;</span></div></div><div class="project-main-image-frame" data-lightbox="images/cir2.webp" data-caption="Boost Converter LTspice Circuit Schematic Diagram" role="button" tabindex="0" aria-label="Enlarge Boost Converter Circuit Schematic">
-                <picture>
-                  <source srcset="images/cir2.webp" type="image/webp">
-                  <img src="images/cir2.jpg" alt="Boost Converter Circuit Schematic in LTspice stepping up 5V to 10V" class="project-img" width="800" height="401" loading="lazy" decoding="async" data-fallback="circuit">
-                </picture>
-                <div class="zoom-cue" data-i18n="zoom_cue_circuit">Click to enlarge</div>
-              </div>
-              </div><div class="project-media-tabs" role="tablist" aria-label="Boost Converter Views">
-                <button class="media-tab active" data-target-src="images/cir2.webp" data-target-caption="Boost Converter LTspice Circuit Schematic Diagram" data-target-alt="Boost Converter Schematic" role="tab" aria-selected="true">
-                  <span data-i18n="tab_schematic">Schematic</span>
-                </button>
-                <button class="media-tab" data-target-src="images/out2.webp" data-target-caption="Boost Converter Output Step-Up Voltage Waveform" data-target-alt="Boost Converter Output Waveform" role="tab" aria-selected="false">
-                  <span data-i18n="tab_waveform">Waveform</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="project-card-content">
-              <div class="case-study-tag-group">
-                <span class="project-badge category-badge" data-i18n="proj_cat_sim_badge">SIMULATION</span>
-                <span class="project-badge" data-i18n="boost_badge_type">DC-DC Step-Up</span>
-                <span class="project-badge" data-i18n="boost_badge_tool">LTspice Simulation</span>
-              </div>
-              <span class="chapter-num-index">CHAPTER 02 / 08</span><h3 class="case-study-title" id="boostTitle" data-i18n="boost_title">Boost Converter Simulation</h3>
-              <p class="case-study-subtitle" data-i18n="boost_subtitle">Boost Converter Simulation using LTspice</p>
-
-              <div class="project-micro-specs">
-                <div class="spec-pill"><span class="spec-pill-label" data-i18n="boost_spec_vin">Input</span><span class="spec-pill-val">5 V</span></div>
-                <div class="spec-pill"><span class="spec-pill-label" data-i18n="boost_spec_vout">Output</span><span class="spec-pill-val">~10 V</span></div>
-                <div class="spec-pill"><span class="spec-pill-label" data-i18n="boost_spec_fsw">Freq</span><span class="spec-pill-val">100 kHz</span></div>
-                <div class="spec-pill"><span class="spec-pill-label" data-i18n="boost_spec_duty">Duty</span><span class="spec-pill-val">50%</span></div>
-              </div>
-
-              <p class="project-brief-text" data-i18n="boost_overview_p1">
-                Successfully simulated a Boost Converter in LTspice, strengthening practical understanding of PWM switching, energy storage in inductors, and step-up DC-DC conversion.
-              </p>
-
-              <div class="chapter-actions-row">
-                <button class="quicklook-trigger-btn" type="button">
-                  <span data-i18n="proj_btn_deep_dive">Quick Look &amp; Tech Specs</span>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                </button>
-              </div>
-            </div>
-
-            <div class="project-deepdive-source" aria-hidden="true">
-              <div class="tech-specs-card">
-                <div class="specs-header"><h4 data-i18n="boost_specs_title">Specifications</h4></div>
-                <div class="specs-grid">
-                  <div class="spec-row"><span class="spec-name" data-i18n="boost_spec_vin">Input</span><span class="spec-value mono">5 V</span></div>
-                  <div class="spec-row"><span class="spec-name" data-i18n="boost_spec_vout">Output</span><span class="spec-value mono">~10 V</span></div>
-                  <div class="spec-row"><span class="spec-name" data-i18n="boost_spec_fsw">Switching Frequency</span><span class="spec-value mono">100 kHz</span></div>
-                  <div class="spec-row"><span class="spec-name" data-i18n="boost_spec_duty">Duty Cycle</span><span class="spec-value mono">50%</span></div>
-                  <div class="spec-row"><span class="spec-name" data-i18n="boost_spec_ind">Inductor</span><span class="spec-value mono">100 µH</span></div>
-                  <div class="spec-row"><span class="spec-name" data-i18n="boost_spec_cap">Capacitor</span><span class="spec-value mono">100 µF</span></div>
-                </div>
-              </div>
-              <div class="boost-future-note">
-                <span aria-hidden="true">🚀</span>
-                <p data-i18n="boost_future">Looking forward to exploring more in Power Electronics and Circuit Simulation!</p>
-              </div>
-            </div>
-          </article>
-
-          <!-- CHAPTER 3: CLOSED-LOOP DC MOTOR SPEED CONTROL -->
-          <article class="project-chapter project-item reveal-on-scroll" data-category="simulation" aria-labelledby="motorTitle">
-            <div class="project-media-wrap">
-              <div class="win11-window-bezel"><div class="win11-window-bar" aria-hidden="true"><div class="win11-title-left"><span class="win11-app-dot"></span><span class="win11-window-title">Simulink — DC_Motor_ClosedLoop.slx</span></div><div class="win11-controls"><span class="win11-btn">&#x2013;</span><span class="win11-btn">&#x25A1;</span><span class="win11-btn win11-close">&#x2715;</span></div></div><div class="project-main-image-frame" data-lightbox="images/cir3.webp" data-caption="Closed-Loop DC Motor Speed Control Simulink Model with PI Controller & Buck Converter" role="button" tabindex="0" aria-label="Enlarge Simulink Closed-Loop DC Motor Model">
-                <picture>
-                  <source srcset="images/cir3.webp" type="image/webp">
-                  <img src="images/cir3.jpg" alt="Closed-Loop Speed Control of a DC Motor using a DC-DC Buck Converter in MATLAB Simulink" class="project-img" width="800" height="419" loading="lazy" decoding="async" data-fallback="circuit">
-                </picture>
-                <div class="zoom-cue" data-i18n="zoom_cue_circuit">Click to enlarge</div>
-              </div>
-              </div><div class="project-media-tabs" role="tablist" aria-label="Simulink Motor Views">
-                <button class="media-tab active" data-target-src="images/cir3.webp" data-target-caption="Closed-Loop DC Motor Speed Control Simulink Model with PI Controller" data-target-alt="Simulink Model" role="tab" aria-selected="true">
-                  <span data-i18n="tab_model">Simulink</span>
-                </button>
-                <button class="media-tab" data-target-src="images/out3.webp" data-target-caption="Dynamic Speed Step Response and Armature Current Waveforms in Simulink" data-target-alt="Scope Waveform" role="tab" aria-selected="false">
-                  <span data-i18n="tab_scope">Scope</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="project-card-content">
-              <div class="case-study-tag-group">
-                <span class="project-badge category-badge" data-i18n="proj_cat_sim_badge">SIMULATION</span>
-                <span class="project-badge" data-i18n="motor_badge_type">Closed-Loop Drive</span>
-                <span class="project-badge" data-i18n="motor_badge_tool">MATLAB &amp; Simulink</span>
-              </div>
-              <span class="chapter-num-index">CHAPTER 03 / 08</span><h3 class="case-study-title" id="motorTitle" data-i18n="motor_title">Closed-Loop DC Motor Speed Control in Simulink</h3>
-              <p class="case-study-subtitle" data-i18n="motor_subtitle">Dynamic feedback speed regulation under reference speed transitions and step load disturbances.</p>
-
-              <div class="project-micro-specs">
-                <div class="spec-pill"><span class="spec-pill-label">Control</span><span class="spec-pill-val">PI Feedback</span></div>
-                <div class="spec-pill"><span class="spec-pill-label">PWM</span><span class="spec-pill-val">50 kHz</span></div>
-                <div class="spec-pill"><span class="spec-pill-label">Converter</span><span class="spec-pill-val">Buck Stage</span></div>
-                <div class="spec-pill"><span class="spec-pill-label">Stability</span><span class="spec-pill-val">Fast Settling</span></div>
-              </div>
-
-              <p class="project-brief-text" data-i18n="motor_p1">
-                Simulated Closed-Loop Speed Control of a DC Motor using a DC-DC Buck Converter in MATLAB/Simulink to test dynamic regulation and disturbance rejection.
-              </p>
-
-              <div class="chapter-actions-row">
-                <button class="quicklook-trigger-btn" type="button">
-                  <span data-i18n="proj_btn_deep_dive">Quick Look &amp; Architecture</span>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                </button>
-              </div>
-            </div>
-
-            <div class="project-deepdive-source" aria-hidden="true">
-              <div class="control-diagram-card">
-                <div class="diagram-header"><h4 data-i18n="motor_diagram_title">Control Loop Architecture Flow</h4></div>
-                <div class="diagram-flow-visual" role="img" aria-label="Control Loop Diagram">
-                  <div class="flow-step"><span data-i18n="motor_diag_ref">Reference Speed (ω_ref)</span></div>
-                  <div class="flow-arrow">&darr;</div>
-                  <div class="flow-step"><span class="step-badge">TUNED GAINS</span><span data-i18n="motor_diag_pi">PI Controller</span></div>
-                  <div class="flow-arrow">&darr;</div>
-                  <div class="flow-step"><span class="step-badge">50 kHz</span><span data-i18n="motor_diag_pwm">PWM Generator</span></div>
-                  <div class="flow-arrow">&darr;</div>
-                  <div class="flow-step"><span class="step-badge">MOSFET + LC</span><span data-i18n="motor_diag_buck">Buck Converter</span></div>
-                  <div class="flow-arrow">&darr;</div>
-                  <div class="flow-step"><span class="step-badge">MECHANICAL LOAD</span><span data-i18n="motor_diag_dcmotor">DC Motor</span></div>
-                  <div class="feedback-loop-bar"><span data-i18n="motor_diag_feedback">&larr; Speed Feedback (ω_meas) &larr;</span></div>
-                </div>
-              </div>
-              <div class="system-design-grid">
-                <div class="system-item-box"><div class="item-icon-head"><span class="item-num">01</span><h5 data-i18n="motor_comp1_title">DC-DC Buck Converter</h5></div><p data-i18n="motor_comp1_desc">Regulates variable DC voltage applied to armature through PWM.</p></div>
-                <div class="system-item-box"><div class="item-icon-head"><span class="item-num">02</span><h5 data-i18n="motor_comp2_title">Feedback Control Loop</h5></div><p data-i18n="motor_comp2_desc">Compares speed against command and updates PWM duty cycle via tuned PI.</p></div>
-                <div class="system-item-box"><div class="item-icon-head"><span class="item-num">03</span><h5 data-i18n="motor_comp3_title">Dynamic Performance</h5></div><p data-i18n="motor_comp3_desc">Evaluated under sudden speed changes and step torque load disturbances.</p></div>
-                <div class="system-item-box"><div class="item-icon-head"><span class="item-num">04</span><h5 data-i18n="motor_comp4_title">Simulation Analysis</h5></div><p data-i18n="motor_comp4_desc">Simulink insights into voltage ripple, current dynamics, and regulation.</p></div>
-              </div>
-            </div>
-          </article>
-
           <!-- CHAPTER 4: BOOST CONVERTER PCB DESIGN IN KICAD -->
           <article class="project-chapter chapter-pro-dark chapter-reverse project-item reveal-on-scroll" data-category="hardware" aria-labelledby="kicadBoostTitle">
             <div class="project-media-wrap">
@@ -668,7 +447,7 @@
                 <span class="project-badge" data-i18n="kicad_boost_badge_type">DC-DC Step-Up PCB</span>
                 <span class="project-badge" data-i18n="kicad_boost_badge_tool">KiCad EDA v8</span>
               </div>
-              <span class="chapter-num-index">CHAPTER 04 / 08</span><h3 class="case-study-title" id="kicadBoostTitle" data-i18n="kicad_boost_title">Boost Converter PCB Design in KiCad</h3>
+              <span class="chapter-num-index">CHAPTER 01 / 08</span><h3 class="case-study-title" id="kicadBoostTitle" data-i18n="kicad_boost_title">Boost Converter PCB Design in KiCad</h3>
               <p class="case-study-subtitle" data-i18n="kicad_boost_subtitle">Custom DC-DC step-up switching regulator PCB designed, routed, and 3D modeled in KiCad.</p>
 
               <div class="project-micro-specs">
@@ -750,7 +529,7 @@
                 <span class="project-badge" data-i18n="wpt_badge_lab">IDEA LAB</span>
                 <span class="project-badge">EV Tech &bull; WPT</span>
               </div>
-              <span class="chapter-num-index">CHAPTER 05 / 08</span><h3 class="case-study-title" id="wptTitle" data-i18n="wpt_title">Smart Wireless Power Transfer System for Electric Vehicle Charging</h3>
+              <span class="chapter-num-index">CHAPTER 02 / 08</span><h3 class="case-study-title" id="wptTitle" data-i18n="wpt_title">Smart Wireless Power Transfer System for Electric Vehicle Charging</h3>
               <p class="case-study-subtitle" data-i18n="wpt_subtitle">Contactless inductive power transfer prototype concept for high-efficiency, cable-free EV battery charging.</p>
 
               <div class="project-micro-specs">
@@ -818,7 +597,7 @@
                 <span class="project-badge" data-i18n="pwm_hw_badge_ctrl">PWM Speed Control</span>
                 <span class="project-badge">9V DC &bull; Breadboard</span>
               </div>
-              <span class="chapter-num-index">CHAPTER 06 / 08</span><h3 class="case-study-title" id="pwmMotorHwTitle" data-i18n="pwm_hw_title">PWM Controlled DC Motor</h3>
+              <span class="chapter-num-index">CHAPTER 03 / 08</span><h3 class="case-study-title" id="pwmMotorHwTitle" data-i18n="pwm_hw_title">PWM Controlled DC Motor</h3>
               <p class="case-study-subtitle" data-i18n="pwm_hw_subtitle">Hardware PWM speed controller for a brushed DC motor using duty-cycle modulation and discrete drive circuitry.</p>
 
               <div class="project-micro-specs">
@@ -882,7 +661,7 @@
                 <span class="project-badge" data-i18n="dcdc_eff_badge_stepup">12.45V &rarr; ~200V Step-Up</span>
                 <span class="project-badge">Wi-Fi Telemetry &bull; 91.8%</span>
               </div>
-              <span class="chapter-num-index">CHAPTER 07 / 08</span><h3 class="case-study-title" id="dcdcEffHwTitle" data-i18n="dcdc_eff_title">DC-DC Converter with Efficiency Tracking</h3>
+              <span class="chapter-num-index">CHAPTER 04 / 08</span><h3 class="case-study-title" id="dcdcEffHwTitle" data-i18n="dcdc_eff_title">DC-DC Converter with Efficiency Tracking</h3>
               <p class="case-study-subtitle" data-i18n="dcdc_eff_subtitle">High-ratio step-up DC-DC converter (12.45 V to ~200 V) with real-time LCD &amp; Wi-Fi power system monitoring.</p>
 
               <div class="project-micro-specs">
@@ -922,6 +701,227 @@
                   <li><span class="bullet-icon check-green">✓</span><span data-i18n="dcdc_eff_feat3">Dual telemetry output: local 16x2 LCD plus smartphone browser dashboard</span></li>
                   <li><span class="bullet-icon check-green">✓</span><span data-i18n="dcdc_eff_feat4">Bench-verified 91.8% conversion efficiency</span></li>
                 </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- CHAPTER 1: BUCK CONVERTER SIMULATION -->
+          <article class="project-chapter project-item reveal-on-scroll" data-category="simulation" aria-labelledby="buckTitle">
+            <div class="project-media-wrap">
+              <div class="win11-window-bezel"><div class="win11-window-bar" aria-hidden="true"><div class="win11-title-left"><span class="win11-app-dot"></span><span class="win11-window-title">LTspice XVII — Buck_12V_6V.asc</span></div><div class="win11-controls"><span class="win11-btn">&#x2013;</span><span class="win11-btn">&#x25A1;</span><span class="win11-btn win11-close">&#x2715;</span></div></div><div class="project-main-image-frame" data-lightbox="images/cir1.webp" data-caption="Buck Converter LTspice Circuit Schematic Diagram" role="button" tabindex="0" aria-label="Enlarge Buck Converter Circuit Schematic">
+                <picture>
+                  <source srcset="images/cir1.webp" type="image/webp">
+                  <img src="images/cir1.jpg" alt="Buck Converter Circuit Schematic in LTspice with IRFZ44N MOSFET, 1N5819 Diode, and LC filter" class="project-img" width="1280" height="671" loading="lazy" decoding="async" data-fallback="circuit">
+                </picture>
+                <div class="zoom-cue" data-i18n="zoom_cue_circuit">Click to enlarge</div>
+              </div>
+              </div><div class="project-media-tabs" role="tablist" aria-label="Buck Converter Views">
+                <button class="media-tab active" data-target-src="images/cir1.webp" data-target-caption="Buck Converter LTspice Circuit Schematic Diagram" data-target-alt="Buck Converter Schematic" role="tab" aria-selected="true">
+                  <span data-i18n="tab_schematic">Schematic</span>
+                </button>
+                <button class="media-tab" data-target-src="images/out1.webp" data-target-caption="Buck Converter Output Voltage Waveform in LTspice (Stepped Down 6V DC Steady-State V(output))" data-target-alt="Buck Converter Output Voltage Waveform in LTspice (6V V(output))" role="tab" aria-selected="false">
+                  <span data-i18n="tab_waveform">Waveform</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="project-card-content">
+              <div class="case-study-tag-group">
+                <span class="project-badge category-badge" data-i18n="proj_cat_sim_badge">SIMULATION</span>
+                <span class="project-badge" data-i18n="buck_badge_type">DC-DC Step-Down</span>
+                <span class="project-badge" data-i18n="buck_badge_tool">LTspice Simulation</span>
+              </div>
+              <span class="chapter-num-index">CHAPTER 05 / 08</span><h3 class="case-study-title" id="buckTitle" data-i18n="buck_title">Buck Converter Simulation</h3>
+              <p class="case-study-subtitle" data-i18n="buck_subtitle">Learning Through Simulation: Designing a Buck Converter in LTspice</p>
+
+              <div class="project-micro-specs">
+                <div class="spec-pill"><span class="spec-pill-label" data-i18n="buck_spec_vin">Input</span><span class="spec-pill-val">12 V</span></div>
+                <div class="spec-pill"><span class="spec-pill-label" data-i18n="boost_spec_vout">Output</span><span class="spec-pill-val">6 V</span></div>
+                <div class="spec-pill"><span class="spec-pill-label" data-i18n="buck_spec_fsw">Freq</span><span class="spec-pill-val">25 kHz</span></div>
+                <div class="spec-pill"><span class="spec-pill-label" data-i18n="boost_spec_duty">Duty</span><span class="spec-pill-val">50%</span></div>
+              </div>
+
+              <p class="project-brief-text" data-i18n="buck_overview_p1">
+                Completed simulation of a Buck (Step-Down) DC-DC Converter in LTspice, stepping down 12V to 6V using PWM control to analyze transient and steady-state switching dynamics.
+              </p>
+
+              <div class="chapter-actions-row">
+                <button class="quicklook-trigger-btn" type="button">
+                  <span data-i18n="proj_btn_deep_dive">Quick Look &amp; Tech Specs</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="project-deepdive-source" aria-hidden="true">
+              <div class="tech-specs-card">
+                <div class="specs-header"><h4 data-i18n="buck_specs_title">Technical Specifications</h4></div>
+                <div class="specs-grid">
+                  <div class="spec-row"><span class="spec-name" data-i18n="buck_spec_vin">Input Voltage</span><span class="spec-value mono">12 V</span></div>
+                  <div class="spec-row"><span class="spec-name" data-i18n="boost_spec_vout">Output Voltage</span><span class="spec-value mono">6 V</span></div>
+                  <div class="spec-row"><span class="spec-name" data-i18n="boost_spec_duty">Duty Cycle</span><span class="spec-value mono">50%</span></div>
+                  <div class="spec-row"><span class="spec-name" data-i18n="buck_spec_fsw">Switching Frequency</span><span class="spec-value mono">25 kHz</span></div>
+                  <div class="spec-row"><span class="spec-name" data-i18n="buck_spec_mosfet">MOSFET</span><span class="spec-value mono">IRFZ44N</span></div>
+                  <div class="spec-row"><span class="spec-name" data-i18n="buck_spec_diode">Diode</span><span class="spec-value mono">1N5819 Schottky</span></div>
+                  <div class="spec-row"><span class="spec-name" data-i18n="buck_spec_ind">Inductor</span><span class="spec-value mono">143 µH</span></div>
+                  <div class="spec-row"><span class="spec-name" data-i18n="buck_spec_cap">Output Capacitor</span><span class="spec-value mono">200 µF</span></div>
+                  <div class="spec-row"><span class="spec-name" data-i18n="buck_spec_load">Load Resistance</span><span class="spec-value mono">10 Ω</span></div>
+                </div>
+              </div>
+              <div class="debugging-card">
+                <div class="debugging-header"><h4 data-i18n="buck_debug_title">Debugging &amp; Learning</h4></div>
+                <p class="debugging-text" data-i18n="buck_debug_p">
+                  During the process, I encountered an unexpected output waveform. Instead of accepting the result, I investigated the circuit, checked the component models, verified the switching operation, and analyzed the MOSFET gate drive. Debugging the simulation helped me understand the importance of correct device models, switching topology, and transient analysis in power electronics.
+                </p>
+              </div>
+              <div class="case-study-section-block">
+                <h4 class="block-title" data-i18n="buck_learn_title">Key Learnings</h4>
+                <ul class="learnings-list">
+                  <li><span class="bullet-icon">✓</span><span data-i18n="buck_learn_1">PWM-based voltage regulation</span></li>
+                  <li><span class="bullet-icon">✓</span><span data-i18n="buck_learn_2">Buck converter operating principles</span></li>
+                  <li><span class="bullet-icon">✓</span><span data-i18n="buck_learn_3">Transient response analysis in LTspice</span></li>
+                  <li><span class="bullet-icon">✓</span><span data-i18n="buck_learn_4">Troubleshooting simulation models and circuit behavior</span></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- CHAPTER 2: BOOST CONVERTER SIMULATION -->
+          <article class="project-chapter chapter-elevated chapter-reverse project-item reveal-on-scroll" data-category="simulation" aria-labelledby="boostTitle">
+            <div class="project-media-wrap">
+              <div class="win11-window-bezel"><div class="win11-window-bar" aria-hidden="true"><div class="win11-title-left"><span class="win11-app-dot"></span><span class="win11-window-title">LTspice XVII — Boost_5V_10V.asc</span></div><div class="win11-controls"><span class="win11-btn">&#x2013;</span><span class="win11-btn">&#x25A1;</span><span class="win11-btn win11-close">&#x2715;</span></div></div><div class="project-main-image-frame" data-lightbox="images/cir2.webp" data-caption="Boost Converter LTspice Circuit Schematic Diagram" role="button" tabindex="0" aria-label="Enlarge Boost Converter Circuit Schematic">
+                <picture>
+                  <source srcset="images/cir2.webp" type="image/webp">
+                  <img src="images/cir2.jpg" alt="Boost Converter Circuit Schematic in LTspice stepping up 5V to 10V" class="project-img" width="800" height="401" loading="lazy" decoding="async" data-fallback="circuit">
+                </picture>
+                <div class="zoom-cue" data-i18n="zoom_cue_circuit">Click to enlarge</div>
+              </div>
+              </div><div class="project-media-tabs" role="tablist" aria-label="Boost Converter Views">
+                <button class="media-tab active" data-target-src="images/cir2.webp" data-target-caption="Boost Converter LTspice Circuit Schematic Diagram" data-target-alt="Boost Converter Schematic" role="tab" aria-selected="true">
+                  <span data-i18n="tab_schematic">Schematic</span>
+                </button>
+                <button class="media-tab" data-target-src="images/out2.webp" data-target-caption="Boost Converter Output Step-Up Voltage Waveform" data-target-alt="Boost Converter Output Waveform" role="tab" aria-selected="false">
+                  <span data-i18n="tab_waveform">Waveform</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="project-card-content">
+              <div class="case-study-tag-group">
+                <span class="project-badge category-badge" data-i18n="proj_cat_sim_badge">SIMULATION</span>
+                <span class="project-badge" data-i18n="boost_badge_type">DC-DC Step-Up</span>
+                <span class="project-badge" data-i18n="boost_badge_tool">LTspice Simulation</span>
+              </div>
+              <span class="chapter-num-index">CHAPTER 06 / 08</span><h3 class="case-study-title" id="boostTitle" data-i18n="boost_title">Boost Converter Simulation</h3>
+              <p class="case-study-subtitle" data-i18n="boost_subtitle">Boost Converter Simulation using LTspice</p>
+
+              <div class="project-micro-specs">
+                <div class="spec-pill"><span class="spec-pill-label" data-i18n="boost_spec_vin">Input</span><span class="spec-pill-val">5 V</span></div>
+                <div class="spec-pill"><span class="spec-pill-label" data-i18n="boost_spec_vout">Output</span><span class="spec-pill-val">~10 V</span></div>
+                <div class="spec-pill"><span class="spec-pill-label" data-i18n="boost_spec_fsw">Freq</span><span class="spec-pill-val">100 kHz</span></div>
+                <div class="spec-pill"><span class="spec-pill-label" data-i18n="boost_spec_duty">Duty</span><span class="spec-pill-val">50%</span></div>
+              </div>
+
+              <p class="project-brief-text" data-i18n="boost_overview_p1">
+                Successfully simulated a Boost Converter in LTspice, strengthening practical understanding of PWM switching, energy storage in inductors, and step-up DC-DC conversion.
+              </p>
+
+              <div class="chapter-actions-row">
+                <button class="quicklook-trigger-btn" type="button">
+                  <span data-i18n="proj_btn_deep_dive">Quick Look &amp; Tech Specs</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="project-deepdive-source" aria-hidden="true">
+              <div class="tech-specs-card">
+                <div class="specs-header"><h4 data-i18n="boost_specs_title">Specifications</h4></div>
+                <div class="specs-grid">
+                  <div class="spec-row"><span class="spec-name" data-i18n="boost_spec_vin">Input</span><span class="spec-value mono">5 V</span></div>
+                  <div class="spec-row"><span class="spec-name" data-i18n="boost_spec_vout">Output</span><span class="spec-value mono">~10 V</span></div>
+                  <div class="spec-row"><span class="spec-name" data-i18n="boost_spec_fsw">Switching Frequency</span><span class="spec-value mono">100 kHz</span></div>
+                  <div class="spec-row"><span class="spec-name" data-i18n="boost_spec_duty">Duty Cycle</span><span class="spec-value mono">50%</span></div>
+                  <div class="spec-row"><span class="spec-name" data-i18n="boost_spec_ind">Inductor</span><span class="spec-value mono">100 µH</span></div>
+                  <div class="spec-row"><span class="spec-name" data-i18n="boost_spec_cap">Capacitor</span><span class="spec-value mono">100 µF</span></div>
+                </div>
+              </div>
+              <div class="boost-future-note">
+                <span aria-hidden="true">🚀</span>
+                <p data-i18n="boost_future">Looking forward to exploring more in Power Electronics and Circuit Simulation!</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- CHAPTER 3: CLOSED-LOOP DC MOTOR SPEED CONTROL -->
+          <article class="project-chapter project-item reveal-on-scroll" data-category="simulation" aria-labelledby="motorTitle">
+            <div class="project-media-wrap">
+              <div class="win11-window-bezel"><div class="win11-window-bar" aria-hidden="true"><div class="win11-title-left"><span class="win11-app-dot"></span><span class="win11-window-title">Simulink — DC_Motor_ClosedLoop.slx</span></div><div class="win11-controls"><span class="win11-btn">&#x2013;</span><span class="win11-btn">&#x25A1;</span><span class="win11-btn win11-close">&#x2715;</span></div></div><div class="project-main-image-frame" data-lightbox="images/cir3.webp" data-caption="Closed-Loop DC Motor Speed Control Simulink Model with PI Controller & Buck Converter" role="button" tabindex="0" aria-label="Enlarge Simulink Closed-Loop DC Motor Model">
+                <picture>
+                  <source srcset="images/cir3.webp" type="image/webp">
+                  <img src="images/cir3.jpg" alt="Closed-Loop Speed Control of a DC Motor using a DC-DC Buck Converter in MATLAB Simulink" class="project-img" width="800" height="419" loading="lazy" decoding="async" data-fallback="circuit">
+                </picture>
+                <div class="zoom-cue" data-i18n="zoom_cue_circuit">Click to enlarge</div>
+              </div>
+              </div><div class="project-media-tabs" role="tablist" aria-label="Simulink Motor Views">
+                <button class="media-tab active" data-target-src="images/cir3.webp" data-target-caption="Closed-Loop DC Motor Speed Control Simulink Model with PI Controller" data-target-alt="Simulink Model" role="tab" aria-selected="true">
+                  <span data-i18n="tab_model">Simulink</span>
+                </button>
+                <button class="media-tab" data-target-src="images/out3.webp" data-target-caption="Dynamic Speed Step Response and Armature Current Waveforms in Simulink" data-target-alt="Scope Waveform" role="tab" aria-selected="false">
+                  <span data-i18n="tab_scope">Scope</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="project-card-content">
+              <div class="case-study-tag-group">
+                <span class="project-badge category-badge" data-i18n="proj_cat_sim_badge">SIMULATION</span>
+                <span class="project-badge" data-i18n="motor_badge_type">Closed-Loop Drive</span>
+                <span class="project-badge" data-i18n="motor_badge_tool">MATLAB &amp; Simulink</span>
+              </div>
+              <span class="chapter-num-index">CHAPTER 07 / 08</span><h3 class="case-study-title" id="motorTitle" data-i18n="motor_title">Closed-Loop DC Motor Speed Control in Simulink</h3>
+              <p class="case-study-subtitle" data-i18n="motor_subtitle">Dynamic feedback speed regulation under reference speed transitions and step load disturbances.</p>
+
+              <div class="project-micro-specs">
+                <div class="spec-pill"><span class="spec-pill-label">Control</span><span class="spec-pill-val">PI Feedback</span></div>
+                <div class="spec-pill"><span class="spec-pill-label">PWM</span><span class="spec-pill-val">50 kHz</span></div>
+                <div class="spec-pill"><span class="spec-pill-label">Converter</span><span class="spec-pill-val">Buck Stage</span></div>
+                <div class="spec-pill"><span class="spec-pill-label">Stability</span><span class="spec-pill-val">Fast Settling</span></div>
+              </div>
+
+              <p class="project-brief-text" data-i18n="motor_p1">
+                Simulated Closed-Loop Speed Control of a DC Motor using a DC-DC Buck Converter in MATLAB/Simulink to test dynamic regulation and disturbance rejection.
+              </p>
+
+              <div class="chapter-actions-row">
+                <button class="quicklook-trigger-btn" type="button">
+                  <span data-i18n="proj_btn_deep_dive">Quick Look &amp; Architecture</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="project-deepdive-source" aria-hidden="true">
+              <div class="control-diagram-card">
+                <div class="diagram-header"><h4 data-i18n="motor_diagram_title">Control Loop Architecture Flow</h4></div>
+                <div class="diagram-flow-visual" role="img" aria-label="Control Loop Diagram">
+                  <div class="flow-step"><span data-i18n="motor_diag_ref">Reference Speed (ω_ref)</span></div>
+                  <div class="flow-arrow">&darr;</div>
+                  <div class="flow-step"><span class="step-badge">TUNED GAINS</span><span data-i18n="motor_diag_pi">PI Controller</span></div>
+                  <div class="flow-arrow">&darr;</div>
+                  <div class="flow-step"><span class="step-badge">50 kHz</span><span data-i18n="motor_diag_pwm">PWM Generator</span></div>
+                  <div class="flow-arrow">&darr;</div>
+                  <div class="flow-step"><span class="step-badge">MOSFET + LC</span><span data-i18n="motor_diag_buck">Buck Converter</span></div>
+                  <div class="flow-arrow">&darr;</div>
+                  <div class="flow-step"><span class="step-badge">MECHANICAL LOAD</span><span data-i18n="motor_diag_dcmotor">DC Motor</span></div>
+                  <div class="feedback-loop-bar"><span data-i18n="motor_diag_feedback">&larr; Speed Feedback (ω_meas) &larr;</span></div>
+                </div>
+              </div>
+              <div class="system-design-grid">
+                <div class="system-item-box"><div class="item-icon-head"><span class="item-num">01</span><h5 data-i18n="motor_comp1_title">DC-DC Buck Converter</h5></div><p data-i18n="motor_comp1_desc">Regulates variable DC voltage applied to armature through PWM.</p></div>
+                <div class="system-item-box"><div class="item-icon-head"><span class="item-num">02</span><h5 data-i18n="motor_comp2_title">Feedback Control Loop</h5></div><p data-i18n="motor_comp2_desc">Compares speed against command and updates PWM duty cycle via tuned PI.</p></div>
+                <div class="system-item-box"><div class="item-icon-head"><span class="item-num">03</span><h5 data-i18n="motor_comp3_title">Dynamic Performance</h5></div><p data-i18n="motor_comp3_desc">Evaluated under sudden speed changes and step torque load disturbances.</p></div>
+                <div class="system-item-box"><div class="item-icon-head"><span class="item-num">04</span><h5 data-i18n="motor_comp4_title">Simulation Analysis</h5></div><p data-i18n="motor_comp4_desc">Simulink insights into voltage ripple, current dynamics, and regulation.</p></div>
               </div>
             </div>
           </article>
