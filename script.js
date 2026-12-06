@@ -23,8 +23,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const langBtn = document.getElementById('langBtn');
   const langMenu = document.getElementById('langMenu');
   const currentLangLabel = document.getElementById('currentLangLabel');
-  const langOptions = document.querySelectorAll('.lang-option');
-  const mobileLangBtns = document.querySelectorAll('.mobile-lang-btn');
 
   // Filter Selectors
   const filterTabs = document.querySelectorAll('.filter-tab');
@@ -53,97 +51,172 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   /* ==========================================================================
-     2. MULTI-LANGUAGE TRANSLATION ENGINE (9 LANGUAGES)
+     2. LAZY MULTI-LANGUAGE TRANSLATION & ON-DEMAND FONT ENGINE (10 LANGUAGES)
      ========================================================================== */
   const SUPPORTED_LANGS = ['en', 'ta', 'te', 'hi', 'fr', 'de', 'ru', 'ja', 'zh', 'ko'];
+  const DEFAULT_EN_UI = {
+    theme_dark: 'Dark Mode',
+    theme_light: 'Light Mode',
+    toast_theme_dark: 'Switched to Dark Mode 🌙',
+    toast_theme_light: 'Switched to Light Mode ☀️',
+    copy_hint: 'Copy',
+    copied_hint: 'Copied!',
+    toast_copied_title: 'Copied to Clipboard! ✨',
+    bgm_label: 'BGM: Ambient Vibe',
+    bgm_pause: 'BGM: Playing',
+    ai_welcome_msg: "Hi! I am Mugilan's AI Assistant ⚡. How can I help you? Ask me anything about Mugilan's engineering projects, simulation models, skills, education, or contact info!"
+  };
+  const FONT_FAMILIES_BY_LANG = {
+    ta: 'Noto+Sans+Tamil:wght@400;600;700',
+    hi: 'Noto+Sans+Devanagari:wght@400;600;700',
+    te: 'Noto+Sans+Telugu:wght@400;600;700',
+    ja: 'Noto+Sans+JP:wght@400;500;700',
+    zh: 'Noto+Sans+SC:wght@400;500;700',
+    ko: 'Noto+Sans+KR:wght@400;500;700'
+  };
+  const loadedScriptCache = new Map();
+  const loadedFontLangs = new Set();
+  const originalEnDom = { html: new Map(), placeholder: new Map(), title: new Map(), pageTitle: document.title, captured: false };
   let currentLanguage = 'en';
+  window.currentPortfolioLanguage = 'en';
+
+  const captureOriginalEnDom = () => {
+    if (originalEnDom.captured) return;
+    document.querySelectorAll('[data-i18n]').forEach(el => originalEnDom.html.set(el, el.innerHTML));
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => originalEnDom.placeholder.set(el, el.placeholder));
+    document.querySelectorAll('[data-i18n-title]').forEach(el => originalEnDom.title.set(el, el.title));
+    originalEnDom.captured = true;
+  };
+
+  const ensureLangFontLoaded = (lang) => {
+    const family = FONT_FAMILIES_BY_LANG[lang];
+    if (!family || loadedFontLangs.has(lang)) return;
+    loadedFontLangs.add(lang);
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = `https://fonts.googleapis.com/css2?family=${family}&display=swap`;
+    document.head.appendChild(link);
+  };
+
+  const loadScriptOnce = (src) => {
+    if (loadedScriptCache.has(src)) return loadedScriptCache.get(src);
+    const promise = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = src;
+      s.async = true;
+      s.onload = () => resolve();
+      s.onerror = () => reject(new Error(`Failed to load ${src}`));
+      document.head.appendChild(s);
+    });
+    loadedScriptCache.set(src, promise);
+    return promise;
+  };
 
   const getTranslationDict = (lang) => {
     const all = window.portfolioTranslations || window.translations || (typeof translations !== 'undefined' ? translations : null);
-    if (!all) return {};
-    return all[lang] || all['en'] || {};
+    if (all && all[lang]) return all[lang];
+    if (lang === 'en') return DEFAULT_EN_UI;
+    return (all && all['en']) || DEFAULT_EN_UI;
   };
 
-  const setLanguage = (lang) => {
+  const ensureLangLoaded = async (lang) => {
+    if (lang === 'en') return;
+    ensureLangFontLoaded(lang);
+    const all = window.portfolioTranslations || window.translations;
+    if (all && all[lang]) return;
+    try {
+      await loadScriptOnce(`i18n/${lang}.js?v=20261206_opt`);
+    } catch (err) {
+      await loadScriptOnce('translations.js?v=20261204_fast').catch(() => {});
+    }
+  };
+
+  const applyLanguageUI = (lang, skipDomOverwrite = false) => {
+    currentLanguage = lang;
+    window.currentPortfolioLanguage = lang;
+    document.documentElement.lang = lang;
+
+    if (currentLangLabel) {
+      currentLangLabel.textContent = lang.toUpperCase();
+    }
+
+    document.querySelectorAll('.lang-option').forEach(opt => {
+      const active = opt.getAttribute('data-lang') === lang;
+      opt.classList.toggle('active', active);
+      opt.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+
+    document.querySelectorAll('.mobile-lang-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+    });
+
+    if (!skipDomOverwrite) {
+      if (lang === 'en' && originalEnDom.captured) {
+        originalEnDom.html.forEach((val, el) => { el.innerHTML = val; });
+        originalEnDom.placeholder.forEach((val, el) => { el.placeholder = val; });
+        originalEnDom.title.forEach((val, el) => { el.title = val; });
+        document.title = originalEnDom.pageTitle;
+      } else if (lang !== 'en') {
+        captureOriginalEnDom();
+        const dict = getTranslationDict(lang);
+        const defaultDict = getTranslationDict('en');
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (dict && dict[key] !== undefined) {
+            el.innerHTML = dict[key];
+          } else if (defaultDict && defaultDict[key] !== undefined) {
+            el.innerHTML = defaultDict[key];
+          }
+        });
+
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+          const key = el.getAttribute('data-i18n-placeholder');
+          if (dict && dict[key] !== undefined) {
+            el.placeholder = dict[key];
+          } else if (defaultDict && defaultDict[key] !== undefined) {
+            el.placeholder = defaultDict[key];
+          }
+        });
+
+        document.querySelectorAll('[data-i18n-title]').forEach(el => {
+          const key = el.getAttribute('data-i18n-title');
+          if (dict && dict[key] !== undefined) {
+            el.title = dict[key];
+          } else if (defaultDict && defaultDict[key] !== undefined) {
+            el.title = defaultDict[key];
+          }
+        });
+
+        if (dict && dict.page_title) {
+          document.title = dict.page_title;
+        }
+      }
+    }
+
+    window.dispatchEvent(new CustomEvent('languageChange', { detail: { lang } }));
+  };
+
+  const setLanguage = async (lang, isInitial = false) => {
     if (!SUPPORTED_LANGS.includes(lang)) {
       lang = 'en';
     }
-    currentLanguage = lang;
 
-    try {
-      localStorage.setItem('mugilan_portfolio_lang', lang);
-    } catch (err) {
-      console.warn('localStorage write failed:', err);
+    if (!isInitial) {
+      try {
+        localStorage.setItem('mugilan_portfolio_lang', lang);
+      } catch (err) {
+        console.warn('localStorage write failed:', err);
+      }
     }
 
-    document.documentElement.lang = lang;
-
-    // Update label in header dropdown
-    const currentLabel = document.getElementById('currentLangLabel');
-    if (currentLabel) {
-      currentLabel.textContent = lang.toUpperCase();
+    if (lang === 'en') {
+      applyLanguageUI('en', isInitial);
+      return;
     }
 
-    // Sync active classes in desktop dropdown
-    document.querySelectorAll('.lang-option').forEach(opt => {
-      const optLang = opt.getAttribute('data-lang');
-      if (optLang === lang) {
-        opt.classList.add('active');
-        opt.setAttribute('aria-selected', 'true');
-      } else {
-        opt.classList.remove('active');
-        opt.setAttribute('aria-selected', 'false');
-      }
-    });
-
-    // Sync active classes in mobile drawer
-    document.querySelectorAll('.mobile-lang-btn').forEach(btn => {
-      const btnLang = btn.getAttribute('data-lang');
-      if (btnLang === lang) {
-        btn.classList.add('active');
-      } else {
-        btn.classList.remove('active');
-      }
-    });
-
-    // Apply translations to all DOM elements with data-i18n
-    const dict = getTranslationDict(lang);
-    const defaultDict = getTranslationDict('en');
-
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      const key = el.getAttribute('data-i18n');
-      if (dict && dict[key] !== undefined) {
-        el.innerHTML = dict[key];
-      } else if (defaultDict && defaultDict[key] !== undefined) {
-        el.innerHTML = defaultDict[key];
-      }
-    });
-
-    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-      const key = el.getAttribute('data-i18n-placeholder');
-      if (dict && dict[key] !== undefined) {
-        el.placeholder = dict[key];
-      } else if (defaultDict && defaultDict[key] !== undefined) {
-        el.placeholder = defaultDict[key];
-      }
-    });
-
-    document.querySelectorAll('[data-i18n-title]').forEach(el => {
-      const key = el.getAttribute('data-i18n-title');
-      if (dict && dict[key] !== undefined) {
-        el.title = dict[key];
-      } else if (defaultDict && defaultDict[key] !== undefined) {
-        el.title = defaultDict[key];
-      }
-    });
-
-    // Update page title if key exists
-    if (dict && dict.page_title) {
-      document.title = dict.page_title;
-    }
-
-    console.log(`🌐 Language switched to: ${lang.toUpperCase()}`);
-    window.dispatchEvent(new CustomEvent('languageChange', { detail: { lang } }));
+    await ensureLangLoaded(lang);
+    applyLanguageUI(lang, false);
   };
 
   // Language Dropdown Event Handlers (using delegation for click safety)
@@ -211,21 +284,39 @@ document.addEventListener('DOMContentLoaded', () => {
     initialLang = 'en';
   }
 
-  setLanguage(initialLang);
+  setLanguage(initialLang, true);
 
   /* ==========================================================================
-     3. NAVBAR SCROLL EFFECT & ACTIVE LINK HIGHLIGHTING
+     3. NAVBAR SCROLL EFFECT, PROGRESS BAR & ACTIVE LINK HIGHLIGHTING
      ========================================================================== */
-  const handleNavbarScroll = () => {
-    if (window.scrollY > 30) {
-      siteHeader.classList.add('scrolled');
-    } else {
-      siteHeader.classList.remove('scrolled');
+  const scrollProgressBar = document.getElementById('scrollProgressBar');
+  let cachedScrollable = Math.max(1, document.documentElement.scrollHeight - document.documentElement.clientHeight);
+  const refreshScrollMetrics = () => {
+    cachedScrollable = Math.max(1, document.documentElement.scrollHeight - document.documentElement.clientHeight);
+  };
+  window.addEventListener('resize', refreshScrollMetrics, { passive: true });
+  window.addEventListener('load', refreshScrollMetrics, { once: true });
+
+  let scrollRafPending = false;
+  const syncScrollUI = () => {
+    scrollRafPending = false;
+    const y = window.scrollY;
+    if (siteHeader) {
+      siteHeader.classList.toggle('scrolled', y > 30);
+    }
+    if (scrollProgressBar) {
+      const ratio = Math.min(1, Math.max(0, y / cachedScrollable));
+      scrollProgressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
     }
   };
 
-  window.addEventListener('scroll', handleNavbarScroll, { passive: true });
-  handleNavbarScroll();
+  window.addEventListener('scroll', () => {
+    if (!scrollRafPending) {
+      scrollRafPending = true;
+      requestAnimationFrame(syncScrollUI);
+    }
+  }, { passive: true });
+  syncScrollUI();
 
   // Active section tracking via IntersectionObserver
   const navObserverOptions = {
@@ -334,6 +425,7 @@ document.addEventListener('DOMContentLoaded', () => {
             item.classList.add('hidden-by-filter');
           }
         });
+        requestAnimationFrame(refreshScrollMetrics);
       });
     });
   }
@@ -378,27 +470,6 @@ document.addEventListener('DOMContentLoaded', () => {
           }, 120);
         }
         collectLightboxItems();
-      }
-    });
-  });
-
-  // Project Deep Dive Drawer Toggle
-  document.querySelectorAll('.project-deepdive-toggle').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const card = btn.closest('.case-study-card');
-      if (!card) return;
-      const drawer = card.querySelector('.project-deepdive-drawer');
-      const isExpanded = btn.getAttribute('aria-expanded') === 'true';
-
-      btn.setAttribute('aria-expanded', !isExpanded);
-      card.classList.toggle('deepdive-expanded', !isExpanded);
-
-      if (drawer) {
-        if (!isExpanded) {
-          drawer.style.maxHeight = drawer.scrollHeight + 'px';
-        } else {
-          drawer.style.maxHeight = '0px';
-        }
       }
     });
   });
@@ -593,6 +664,7 @@ document.addEventListener('DOMContentLoaded', () => {
         - Seamless Adaptive Color Palette for Dark / Light Modes
      ========================================================================== */
   const waveformCanvas = document.getElementById('waveformBgCanvas');
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (waveformCanvas) {
     const ctx = waveformCanvas.getContext('2d');
     let width = 0;
@@ -601,55 +673,56 @@ document.addEventListener('DOMContentLoaded', () => {
     let animationFrameId = null;
     let time = 1.0;
     let lastTime = performance.now();
+    let lastDrawTime = 0;
     let mouseX = -9999;
     let mouseY = -9999;
     let targetMouseX = -9999;
     let targetMouseY = -9999;
     let mouseEnergy = 0;
-    let isVisible = true;
+    let isVisible = !document.hidden;
+    let isLightTheme = document.documentElement.getAttribute('data-theme') === 'light';
     let scrollY = window.scrollY || 0;
     let targetScrollY = scrollY;
+    let bgGradWave1Dark = null;
+    let bgGradWave1Light = null;
 
-    // Viewport & Retina DPR Resizing (capped for smooth 60fps performance)
-    const resizeCanvas = () => {
-      const vw = window.innerWidth || document.documentElement.clientWidth || 1280;
-      const vh = window.innerHeight || document.documentElement.clientHeight || 800;
-      dpr = vw < 768 ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
-      width = vw;
-      height = vh;
-      waveformCanvas.width = Math.round(width * dpr);
-      waveformCanvas.height = Math.round(height * dpr);
-      waveformCanvas.style.width = width + 'px';
-      waveformCanvas.style.height = height + 'px';
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      initCircuitElements();
-    };
-
-    window.addEventListener('resize', resizeCanvas, { passive: true });
-    window.addEventListener('orientationchange', resizeCanvas, { passive: true });
-
-    // Pointer Interactivity (Electromagnetic Field Perturbation)
-    const updatePointer = (clientX, clientY) => {
-      targetMouseX = clientX;
-      targetMouseY = clientY;
-      mouseEnergy = Math.min(mouseEnergy + 0.5, 1.5);
-    };
-
-    window.addEventListener('mousemove', (e) => updatePointer(e.clientX, e.clientY), { passive: true });
-    window.addEventListener('touchmove', (e) => {
-      if (e.touches && e.touches[0]) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
-    }, { passive: true });
-
-    window.addEventListener('scroll', () => { targetScrollY = window.scrollY || 0; }, { passive: true });
-
-    // Visibility API (Halt rendering when tab is blurred)
-    document.addEventListener('visibilitychange', () => {
-      isVisible = !document.hidden;
-      if (isVisible && !animationFrameId) {
-        lastTime = performance.now();
-        renderBackground(performance.now());
-      }
+    window.addEventListener('themeChange', (e) => {
+      isLightTheme = (e.detail && e.detail.theme === 'light');
     });
+
+    // Pre-bake radial glow sprites once so electron nodes render via fast drawImage
+    const glowSpriteCache = new Map();
+    const getGlowSprite = (rgbaColor) => {
+      if (glowSpriteCache.has(rgbaColor)) return glowSpriteCache.get(rgbaColor);
+      const size = 48;
+      const off = document.createElement('canvas');
+      off.width = size;
+      off.height = size;
+      const octx = off.getContext('2d');
+      const half = size / 2;
+      const grad = octx.createRadialGradient(half, half, 0, half, half, half);
+      grad.addColorStop(0, rgbaColor);
+      grad.addColorStop(0.35, rgbaColor);
+      grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      octx.fillStyle = grad;
+      octx.beginPath();
+      octx.arc(half, half, half, 0, Math.PI * 2);
+      octx.fill();
+      glowSpriteCache.set(rgbaColor, off);
+      return off;
+    };
+
+    const rebuildWaveGradients = () => {
+      bgGradWave1Dark = ctx.createLinearGradient(0, height * 0.38, 0, height * 0.95);
+      bgGradWave1Dark.addColorStop(0, 'rgba(41, 151, 255, 0.16)');
+      bgGradWave1Dark.addColorStop(0.5, 'rgba(41, 151, 255, 0.04)');
+      bgGradWave1Dark.addColorStop(1, 'rgba(7, 8, 10, 0)');
+
+      bgGradWave1Light = ctx.createLinearGradient(0, height * 0.38, 0, height * 0.95);
+      bgGradWave1Light.addColorStop(0, 'rgba(0, 102, 204, 0.09)');
+      bgGradWave1Light.addColorStop(0.5, 'rgba(0, 102, 204, 0.02)');
+      bgGradWave1Light.addColorStop(1, 'rgba(248, 250, 252, 0)');
+    };
 
     // ------------------------------------------------------------------------
     // 1. PCB CIRCUIT BOARD TRACES & SIGNAL PULSES
@@ -668,13 +741,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // Define standard 45-degree angled electrical bus lines
       const trackDefs = [
-        // Bus 1: Top power distribution rail
         [{ x: 0, y: h * 0.16 }, { x: w * 0.28, y: h * 0.16 }, { x: w * 0.36, y: h * 0.24 }, { x: w * 0.65, y: h * 0.24 }, { x: w * 0.72, y: h * 0.17 }, { x: w, y: h * 0.17 }],
-        // Bus 2: Mid-left sensor trace
         [{ x: 0, y: h * 0.38 }, { x: w * 0.20, y: h * 0.38 }, { x: w * 0.27, y: h * 0.45 }, { x: w * 0.48, y: h * 0.45 }, { x: w * 0.55, y: h * 0.38 }, { x: w * 0.88, y: h * 0.38 }, { x: w, y: h * 0.50 }],
-        // Bus 3: Main converter switching bus (center)
         [{ x: 0, y: h * 0.62 }, { x: w * 0.18, y: h * 0.62 }, { x: w * 0.25, y: h * 0.69 }, { x: w * 0.52, y: h * 0.69 }, { x: w * 0.60, y: h * 0.61 }, { x: w * 0.82, y: h * 0.61 }, { x: w * 0.89, y: h * 0.68 }, { x: w, y: h * 0.68 }],
-        // Bus 4: Bottom ground plane rail
         [{ x: 0, y: h * 0.86 }, { x: w * 0.32, y: h * 0.86 }, { x: w * 0.40, y: h * 0.79 }, { x: w * 0.70, y: h * 0.79 }, { x: w * 0.78, y: h * 0.87 }, { x: w, y: h * 0.87 }]
       ];
 
@@ -687,15 +756,11 @@ document.addEventListener('DOMContentLoaded', () => {
           const len = Math.hypot(p2.x - p1.x, p2.y - p1.y);
           segs.push({ p1, p2, len, startDist: totalLen });
           totalLen += len;
-
-          // Add solder vias at junctions
           if (i > 0 && i < pts.length - 1) {
-            pcbNodes.push({ x: p1.x, y: p1.y, r: 3.5, label: `TP${idx + 1}.${i}` });
+            pcbNodes.push({ x: p1.x, y: p1.y, r: 3.5 });
           }
         }
-        pcbTracks.push({ pts, segs, totalLen, color: idx % 2 === 0 ? '#2997ff' : '#64d2ff' });
-
-        // Add 2 electrical data pulses per track
+        pcbTracks.push({ pts, segs, totalLen });
         pcbPulses.push(
           { trackIdx: idx, progress: Math.random(), speed: 0.0018 + Math.random() * 0.0012, len: 45, color: '#64d2ff' },
           { trackIdx: idx, progress: Math.random(), speed: 0.0015 + Math.random() * 0.0010, len: 60, color: '#30d158' }
@@ -703,25 +768,58 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     };
 
+    // Viewport & Retina DPR Resizing (capped for smooth performance)
+    const resizeCanvas = () => {
+      const vw = window.innerWidth || document.documentElement.clientWidth || 1280;
+      const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+      dpr = vw < 768 ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
+      width = vw;
+      height = vh;
+      waveformCanvas.width = Math.round(width * dpr);
+      waveformCanvas.height = Math.round(height * dpr);
+      waveformCanvas.style.width = width + 'px';
+      waveformCanvas.style.height = height + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      rebuildWaveGradients();
+      initCircuitElements();
+    };
+
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas, { passive: true });
+    window.addEventListener('orientationchange', resizeCanvas, { passive: true });
+
+    // Pointer Interactivity (Electromagnetic Field Perturbation)
+    const updatePointer = (clientX, clientY) => {
+      targetMouseX = clientX;
+      targetMouseY = clientY;
+      mouseEnergy = Math.min(mouseEnergy + 0.5, 1.5);
+    };
+
+    window.addEventListener('mousemove', (e) => updatePointer(e.clientX, e.clientY), { passive: true });
+    window.addEventListener('touchmove', (e) => {
+      if (e.touches && e.touches[0]) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    window.addEventListener('scroll', () => { targetScrollY = window.scrollY || 0; }, { passive: true });
+
     // ------------------------------------------------------------------------
     // 2. ELECTRON CHARGE PACKETS ($e^-$)
     // ------------------------------------------------------------------------
     const electronNodes = [
-      { progress: 0.08, speed: 0.0024, layer: 1, radius: 4.8, color: '#2997ff', glow: 'rgba(41, 151, 255, 1.0)' },
-      { progress: 0.42, speed: 0.0028, layer: 1, radius: 4.2, color: '#64d2ff', glow: 'rgba(100, 210, 255, 1.0)' },
-      { progress: 0.76, speed: 0.0022, layer: 1, radius: 4.5, color: '#2997ff', glow: 'rgba(41, 151, 255, 1.0)' },
-      { progress: 0.22, speed: 0.0026, layer: 2, radius: 4.0, color: '#bf5af2', glow: 'rgba(191, 90, 242, 1.0)' },
-      { progress: 0.68, speed: 0.0021, layer: 2, radius: 3.8, color: '#da8fff', glow: 'rgba(218, 143, 255, 1.0)' },
-      { progress: 0.18, speed: 0.0032, layer: 4, radius: 4.0, color: '#30d158', glow: 'rgba(48, 209, 88, 1.0)' },
-      { progress: 0.85, speed: 0.0027, layer: 4, radius: 3.8, color: '#30d158', glow: 'rgba(48, 209, 88, 1.0)' },
-      { progress: 0.52, speed: 0.0019, layer: 3, radius: 4.5, color: '#ff9f0a', glow: 'rgba(255, 159, 10, 1.0)' }
+      { progress: 0.08, speed: 0.0024, layer: 1, radius: 4.8, glow: 'rgba(41, 151, 255, 1.0)' },
+      { progress: 0.42, speed: 0.0028, layer: 1, radius: 4.2, glow: 'rgba(100, 210, 255, 1.0)' },
+      { progress: 0.76, speed: 0.0022, layer: 1, radius: 4.5, glow: 'rgba(41, 151, 255, 1.0)' },
+      { progress: 0.22, speed: 0.0026, layer: 2, radius: 4.0, glow: 'rgba(191, 90, 242, 1.0)' },
+      { progress: 0.68, speed: 0.0021, layer: 2, radius: 3.8, glow: 'rgba(218, 143, 255, 1.0)' },
+      { progress: 0.18, speed: 0.0032, layer: 4, radius: 4.0, glow: 'rgba(48, 209, 88, 1.0)' },
+      { progress: 0.85, speed: 0.0027, layer: 4, radius: 3.8, glow: 'rgba(48, 209, 88, 1.0)' },
+      { progress: 0.52, speed: 0.0019, layer: 3, radius: 4.5, glow: 'rgba(255, 159, 10, 1.0)' }
     ];
 
     // ------------------------------------------------------------------------
     // 3. AMBIENT DIELECTRIC FIELD PARTICLES
     // ------------------------------------------------------------------------
     const particles = [];
-    for (let i = 0; i < 48; i++) {
+    for (let i = 0; i < 32; i++) {
       particles.push({
         x: Math.random() * 1440,
         y: Math.random() * 900,
@@ -733,7 +831,6 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    // Helper: Interpolate coordinate along polyline
     const getTrackPoint = (track, normProgress) => {
       const targetDist = ((normProgress % 1.0) + 1.0) % 1.0 * track.totalLen;
       for (let i = 0; i < track.segs.length; i++) {
@@ -749,8 +846,17 @@ document.addEventListener('DOMContentLoaded', () => {
       return track.pts[0];
     };
 
+    const drawWaveStroke = (strokeColor, glowColor, widthPx, glowWidthPx) => {
+      ctx.strokeStyle = glowColor;
+      ctx.lineWidth = glowWidthPx;
+      ctx.stroke();
+      ctx.strokeStyle = strokeColor;
+      ctx.lineWidth = widthPx;
+      ctx.stroke();
+    };
+
     // ------------------------------------------------------------------------
-    // 4. MAIN 60FPS EEE RENDER LOOP
+    // 4. MAIN EEE RENDER LOOP (zero shadowBlur, cached sprites & gradients)
     // ------------------------------------------------------------------------
     const renderBackground = (currentTime = performance.now()) => {
       if (!isVisible) {
@@ -758,68 +864,60 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
+      // Throttle mobile to ~30fps to save battery & GPU while desktop runs at full refresh
+      if (width < 768 && currentTime - lastDrawTime < 31) {
+        animationFrameId = requestAnimationFrame(renderBackground);
+        return;
+      }
+      lastDrawTime = currentTime;
+
       const delta = Math.min((currentTime - lastTime) / 1000, 0.1);
       lastTime = currentTime;
       time += delta * 1.5;
 
-      // Viewport dimension guard
-      const curW = Math.max(window.innerWidth || 0, document.documentElement.clientWidth || 0, 1280);
-      const curH = Math.max(window.innerHeight || 0, document.documentElement.clientHeight || 0, 800);
-      if (Math.abs(width - curW) > 10 || Math.abs(height - curH) > 10) {
-        resizeCanvas();
-      }
-
-      // Smooth mouse & scroll physics
       mouseX += (targetMouseX - mouseX) * 0.10;
       mouseY += (targetMouseY - mouseY) * 0.10;
       mouseEnergy *= 0.97;
       scrollY += (targetScrollY - scrollY) * 0.06;
 
-      // Theme detection
-      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      const isLight = isLightTheme;
 
-      // Clear frame across High-DPR buffer
       ctx.save();
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, waveformCanvas.width, waveformCanvas.height);
       ctx.restore();
 
-      // Audio & Electrical Surge Multiplier
-      const isMusicActive = (typeof isBgmPlaying !== 'undefined' && isBgmPlaying);
+      const isMusicActive = isBgmPlaying;
       const surgeMultiplier = isMusicActive ? (1.0 + Math.sin(time * 7) * 0.28 + Math.cos(time * 14) * 0.14) : 1.0;
 
-      // Helper: Electromagnetic induction perturbation from cursor
       const getEMOffset = (x, yRef) => {
         if (mouseEnergy < 0.01) return 0;
         const dx = x - mouseX;
         const dy = yRef - mouseY;
-        const dist = Math.hypot(dx, dy);
-        if (dist < 340) {
-          const factor = Math.exp(-(dist * dist) / (2 * 95 * 95));
+        const distSq = dx * dx + dy * dy;
+        if (distSq < 115600) { // 340^2
+          const dist = Math.sqrt(distSq);
+          const factor = Math.exp(-distSq / 18050); // 2 * 95^2
           return Math.sin(dist * 0.07 - time * 6) * 60 * factor * mouseEnergy;
         }
         return 0;
       };
 
-      // ----------------------------------------------------------------------
       // A. DRAW PCB CONDUCTIVE TRACES & SOLDER VIAS
-      // ----------------------------------------------------------------------
-      ctx.save();
       ctx.lineWidth = 1.6;
       ctx.strokeStyle = isLight ? 'rgba(0, 102, 204, 0.18)' : 'rgba(41, 151, 255, 0.14)';
-
-      pcbTracks.forEach(track => {
-        ctx.beginPath();
-        for (let i = 0; i < track.pts.length; i++) {
-          const p = track.pts[i];
-          if (i === 0) ctx.moveTo(p.x, p.y);
-          else ctx.lineTo(p.x, p.y);
+      ctx.beginPath();
+      for (let t = 0; t < pcbTracks.length; t++) {
+        const pts = pcbTracks[t].pts;
+        for (let i = 0; i < pts.length; i++) {
+          if (i === 0) ctx.moveTo(pts[i].x, pts[i].y);
+          else ctx.lineTo(pts[i].x, pts[i].y);
         }
-        ctx.stroke();
-      });
+      }
+      ctx.stroke();
 
-      // Draw Vias / Test Points
-      pcbNodes.forEach(node => {
+      for (let n = 0; n < pcbNodes.length; n++) {
+        const node = pcbNodes[n];
         ctx.beginPath();
         ctx.arc(node.x, node.y, node.r, 0, Math.PI * 2);
         ctx.fillStyle = isLight ? '#ffffff' : '#07080a';
@@ -832,44 +930,32 @@ document.addEventListener('DOMContentLoaded', () => {
         ctx.arc(node.x, node.y, node.r * 0.45, 0, Math.PI * 2);
         ctx.fillStyle = isLight ? 'rgba(0, 102, 204, 0.70)' : 'rgba(100, 210, 255, 0.6)';
         ctx.fill();
-      });
-      ctx.restore();
+      }
 
-      // ----------------------------------------------------------------------
-      // B. DRAW SIGNAL DATA PULSES TRAVELING ON PCB TRACES
-      // ----------------------------------------------------------------------
-      ctx.save();
-      pcbPulses.forEach(pulse => {
+      // B. DRAW SIGNAL DATA PULSES TRAVELING ON PCB TRACES (fast 2-pass glow)
+      ctx.lineCap = 'round';
+      for (let i = 0; i < pcbPulses.length; i++) {
+        const pulse = pcbPulses[i];
         const track = pcbTracks[pulse.trackIdx];
-        if (!track) return;
+        if (!track) continue;
         pulse.progress = (pulse.progress + pulse.speed * surgeMultiplier) % 1.0;
 
         const head = getTrackPoint(track, pulse.progress);
         const tail = getTrackPoint(track, pulse.progress - (pulse.len / track.totalLen));
+        const pulseColor = isLight ? (pulse.color === '#30d158' ? '#16a34a' : '#0066cc') : pulse.color;
 
-        const pulseColor = isLight 
-          ? (pulse.color === '#30d158' ? '#16a34a' : '#0066cc') 
-          : pulse.color;
-
-        const pulseGrad = ctx.createLinearGradient(tail.x, tail.y, head.x, head.y);
-        pulseGrad.addColorStop(0, isLight ? 'rgba(0, 102, 204, 0)' : 'rgba(41, 151, 255, 0)');
-        pulseGrad.addColorStop(0.7, pulseColor);
-        pulseGrad.addColorStop(1, isLight ? '#003366' : '#ffffff');
-
-        ctx.strokeStyle = pulseGrad;
-        ctx.lineWidth = 2.4;
-        ctx.shadowColor = pulseColor;
-        ctx.shadowBlur = isLight ? 6 : 10;
         ctx.beginPath();
         ctx.moveTo(tail.x, tail.y);
         ctx.lineTo(head.x, head.y);
+        ctx.strokeStyle = isLight ? 'rgba(0, 102, 204, 0.18)' : 'rgba(100, 210, 255, 0.22)';
+        ctx.lineWidth = 6;
         ctx.stroke();
-      });
-      ctx.restore();
+        ctx.strokeStyle = pulseColor;
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+      }
 
-      // ----------------------------------------------------------------------
       // C. OSCILLOSCOPE VOLTAGE REFERENCE GRID & LEVEL RETICLES
-      // ----------------------------------------------------------------------
       const centerTop = height * 0.25 + Math.sin(time * 0.35) * 12;
       const center1 = height * 0.50 + Math.sin(time * 0.4) * 18 - (scrollY % 600) * 0.05;
       const center2 = height * 0.56 - Math.cos(time * 0.3) * 15 - (scrollY % 600) * 0.04;
@@ -879,120 +965,102 @@ document.addEventListener('DOMContentLoaded', () => {
       ctx.strokeStyle = isLight ? 'rgba(0, 102, 204, 0.08)' : 'rgba(41, 151, 255, 0.05)';
       ctx.lineWidth = 1.0;
       ctx.setLineDash([4, 14]);
-      [centerTop, center1, centerBottom].forEach(yLvl => {
-        ctx.beginPath();
-        ctx.moveTo(0, yLvl);
-        ctx.lineTo(width, yLvl);
-        ctx.stroke();
-      });
+      ctx.beginPath();
+      ctx.moveTo(0, centerTop); ctx.lineTo(width, centerTop);
+      ctx.moveTo(0, center1); ctx.lineTo(width, center1);
+      ctx.moveTo(0, centerBottom); ctx.lineTo(width, centerBottom);
+      ctx.stroke();
       ctx.restore();
 
-      // ----------------------------------------------------------------------
       // D. 3-PHASE AC POWER GRID & CONVERTER WAVEFORMS
-      // ----------------------------------------------------------------------
       const f1 = 0.0095;
+      const stepX = width < 768 ? 6 : 4;
 
       // 1. Fundamental AC Voltage Wave (Electric Blue - Phase A)
       const wave1Points = [];
       ctx.beginPath();
-      for (let x = 0; x <= width; x += 3) {
-        const y = center1 + 
-                  Math.sin(x * f1 + time * 1.4) * 68 * surgeMultiplier + 
-                  Math.sin(x * 0.019 - time * 0.7) * 26 + 
+      for (let x = 0; x <= width; x += stepX) {
+        const y = center1 +
+                  Math.sin(x * f1 + time * 1.4) * 68 * surgeMultiplier +
+                  Math.sin(x * 0.019 - time * 0.7) * 26 +
                   getEMOffset(x, center1);
-        wave1Points.push({ x, y });
+        wave1Points.push(x, y);
         if (x === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       }
-      
-      // Gradient glow fill under Phase A
+
       ctx.lineTo(width, height);
       ctx.lineTo(0, height);
       ctx.closePath();
-      const gradWave1 = ctx.createLinearGradient(0, center1 - 70, 0, height * 0.95);
-      gradWave1.addColorStop(0, isLight ? 'rgba(0, 102, 204, 0.09)' : 'rgba(41, 151, 255, 0.16)');
-      gradWave1.addColorStop(0.5, isLight ? 'rgba(0, 102, 204, 0.02)' : 'rgba(41, 151, 255, 0.04)');
-      gradWave1.addColorStop(1, isLight ? 'rgba(248, 250, 252, 0)' : 'rgba(7, 8, 10, 0)');
-      ctx.fillStyle = gradWave1;
+      ctx.fillStyle = isLight ? bgGradWave1Light : bgGradWave1Dark;
       ctx.fill();
 
-      // Stroke Phase A
       ctx.beginPath();
-      for (let i = 0; i < wave1Points.length; i++) {
-        if (i === 0) ctx.moveTo(wave1Points[i].x, wave1Points[i].y);
-        else ctx.lineTo(wave1Points[i].x, wave1Points[i].y);
+      for (let i = 0; i < wave1Points.length; i += 2) {
+        if (i === 0) ctx.moveTo(wave1Points[i], wave1Points[i + 1]);
+        else ctx.lineTo(wave1Points[i], wave1Points[i + 1]);
       }
-      ctx.save();
-      ctx.strokeStyle = isLight ? 'rgba(0, 102, 204, 0.95)' : 'rgba(41, 151, 255, 0.92)';
-      ctx.lineWidth = 3.0;
-      ctx.shadowColor = isLight ? 'rgba(0, 102, 204, 0.45)' : 'rgba(41, 151, 255, 1.0)';
-      ctx.shadowBlur = isLight ? 8 : 18;
-      ctx.stroke();
-      ctx.restore();
+      drawWaveStroke(
+        isLight ? 'rgba(0, 102, 204, 0.95)' : 'rgba(41, 151, 255, 0.92)',
+        isLight ? 'rgba(0, 102, 204, 0.16)' : 'rgba(41, 151, 255, 0.24)',
+        3.0, 9.0
+      );
 
       // 2. 3-Phase Polyphase Wave (Violet - Phase B 120°)
       ctx.beginPath();
-      for (let x = 0; x <= width; x += 3) {
-        const y = center1 + 
-                  Math.sin(x * f1 + time * 1.4 + (2 * Math.PI / 3)) * 60 * surgeMultiplier + 
-                  Math.cos(x * 0.015 + time * 0.8) * 22 + 
+      for (let x = 0; x <= width; x += stepX) {
+        const y = center1 +
+                  Math.sin(x * f1 + time * 1.4 + (2 * Math.PI / 3)) * 60 * surgeMultiplier +
+                  Math.cos(x * 0.015 + time * 0.8) * 22 +
                   getEMOffset(x, center1);
         if (x === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       }
-      ctx.save();
-      ctx.strokeStyle = isLight ? 'rgba(124, 58, 237, 0.90)' : 'rgba(191, 90, 242, 0.85)';
-      ctx.lineWidth = 2.4;
-      ctx.shadowColor = isLight ? 'rgba(124, 58, 237, 0.40)' : 'rgba(191, 90, 242, 0.95)';
-      ctx.shadowBlur = isLight ? 6 : 14;
-      ctx.stroke();
-      ctx.restore();
+      drawWaveStroke(
+        isLight ? 'rgba(124, 58, 237, 0.90)' : 'rgba(191, 90, 242, 0.85)',
+        isLight ? 'rgba(124, 58, 237, 0.14)' : 'rgba(191, 90, 242, 0.20)',
+        2.4, 7.5
+      );
 
       // 3. 3-Phase Polyphase Wave (Amber Gold - Phase C 240°)
       ctx.beginPath();
-      for (let x = 0; x <= width; x += 4) {
-        const y = center1 + 
-                  Math.sin(x * f1 + time * 1.4 + (4 * Math.PI / 3)) * 54 * surgeMultiplier + 
-                  Math.sin(x * 0.013 - time * 0.9) * 19 + 
+      for (let x = 0; x <= width; x += stepX + 1) {
+        const y = center1 +
+                  Math.sin(x * f1 + time * 1.4 + (4 * Math.PI / 3)) * 54 * surgeMultiplier +
+                  Math.sin(x * 0.013 - time * 0.9) * 19 +
                   getEMOffset(x, center1);
         if (x === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       }
-      ctx.save();
-      ctx.strokeStyle = isLight ? 'rgba(217, 119, 6, 0.88)' : 'rgba(255, 159, 10, 0.80)';
-      ctx.lineWidth = 2.0;
-      ctx.shadowColor = isLight ? 'rgba(217, 119, 6, 0.35)' : 'rgba(255, 159, 10, 0.90)';
-      ctx.shadowBlur = isLight ? 6 : 12;
-      ctx.stroke();
-      ctx.restore();
+      drawWaveStroke(
+        isLight ? 'rgba(217, 119, 6, 0.88)' : 'rgba(255, 159, 10, 0.80)',
+        isLight ? 'rgba(217, 119, 6, 0.12)' : 'rgba(255, 159, 10, 0.18)',
+        2.0, 6.5
+      );
 
-      // 4. Inverter Switching PWM Harmonics (Emerald #30d158 / #15803d)
+      // 4. Inverter Switching PWM Harmonics (Emerald)
       ctx.beginPath();
-      for (let x = 0; x <= width; x += 2) {
-        const y = center2 + 
-                  Math.sin(x * 0.008 + time * 1.2) * 40 * surgeMultiplier + 
-                  Math.sin(x * 0.038 + time * 3.5) * 16 + 
-                  Math.sin(x * 0.095 - time * 6.0) * 6 + 
+      for (let x = 0; x <= width; x += stepX) {
+        const y = center2 +
+                  Math.sin(x * 0.008 + time * 1.2) * 40 * surgeMultiplier +
+                  Math.sin(x * 0.038 + time * 3.5) * 16 +
+                  Math.sin(x * 0.095 - time * 6.0) * 6 +
                   getEMOffset(x, center2);
         if (x === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       }
-      ctx.save();
-      ctx.strokeStyle = isLight ? 'rgba(21, 128, 61, 0.92)' : 'rgba(48, 209, 88, 0.88)';
-      ctx.lineWidth = 2.0;
-      ctx.shadowColor = isLight ? 'rgba(21, 128, 61, 0.35)' : 'rgba(48, 209, 88, 1.0)';
-      ctx.shadowBlur = isLight ? 6 : 12;
-      ctx.stroke();
-      ctx.restore();
+      drawWaveStroke(
+        isLight ? 'rgba(21, 128, 61, 0.92)' : 'rgba(48, 209, 88, 0.88)',
+        isLight ? 'rgba(21, 128, 61, 0.14)' : 'rgba(48, 209, 88, 0.20)',
+        2.0, 6.5
+      );
 
-      // ----------------------------------------------------------------------
-      // E. TRAVELING ELECTRON CHARGE NODES
-      // ----------------------------------------------------------------------
+      // E. TRAVELING ELECTRON CHARGE NODES (cached sprite drawImage)
       for (let i = 0; i < electronNodes.length; i++) {
         const node = electronNodes[i];
         node.progress = (node.progress + node.speed * (isMusicActive ? 1.5 : 1.0)) % 1.0;
         const sampleX = node.progress * width;
-        
+
         let targetY = center1;
         if (node.layer === 1) {
           targetY = center1 + Math.sin(sampleX * f1 + time * 1.4) * 68 * surgeMultiplier + Math.sin(sampleX * 0.019 - time * 0.7) * 26;
@@ -1007,28 +1075,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const pulse = 1.0 + Math.sin(time * 6 + i) * 0.35;
         const currentRadius = node.radius * pulse;
-
-        ctx.save();
-        const radGrad = ctx.createRadialGradient(sampleX, targetY, 0, sampleX, targetY, currentRadius * 5.0);
-        radGrad.addColorStop(0, node.glow);
-        radGrad.addColorStop(0.35, node.glow);
-        radGrad.addColorStop(1, isLight ? 'rgba(248, 250, 252, 0)' : 'rgba(0, 0, 0, 0)');
-        ctx.fillStyle = radGrad;
-        ctx.beginPath();
-        ctx.arc(sampleX, targetY, currentRadius * 5.0, 0, Math.PI * 2);
-        ctx.fill();
+        const glowSize = currentRadius * 10;
+        const sprite = getGlowSprite(node.glow);
+        ctx.drawImage(sprite, sampleX - glowSize * 0.5, targetY - glowSize * 0.5, glowSize, glowSize);
 
         ctx.fillStyle = isLight ? '#0f172a' : '#ffffff';
         ctx.beginPath();
         ctx.arc(sampleX, targetY, currentRadius * 0.85, 0, Math.PI * 2);
         ctx.fill();
-        ctx.restore();
       }
 
-      // ----------------------------------------------------------------------
       // F. DIELECTRIC FIELD PARTICLES & HIGH-VOLTAGE SPARK CONNECTIONS
-      // ----------------------------------------------------------------------
-      for (let i = 0; i < particles.length; i++) {
+      const activeParticleCount = width < 768 ? 16 : particles.length;
+      for (let i = 0; i < activeParticleCount; i++) {
         const p = particles[i];
         p.x += p.vx * (isMusicActive ? 1.4 : 1.0);
         p.y += p.vy * (isMusicActive ? 1.4 : 1.0);
@@ -1043,16 +1102,16 @@ document.addEventListener('DOMContentLoaded', () => {
         ctx.fillStyle = isLight ? `rgba(0, 102, 204, ${p.alpha * 0.7})` : `rgba(${p.color}, ${p.alpha})`;
         ctx.fill();
 
-        for (let j = i + 1; j < particles.length; j++) {
+        for (let j = i + 1; j < activeParticleCount; j++) {
           const p2 = particles[j];
           const dx = p.x - p2.x;
           const dy = p.y - p2.y;
           const distSq = dx * dx + dy * dy;
-          if (distSq < 16900) { // 130px
+          if (distSq < 16900) {
             const dist = Math.sqrt(distSq);
             ctx.beginPath();
-            ctx.strokeStyle = isLight 
-              ? `rgba(0, 102, 204, ${0.20 * (1 - dist / 130)})` 
+            ctx.strokeStyle = isLight
+              ? `rgba(0, 102, 204, ${0.20 * (1 - dist / 130)})`
               : `rgba(${p.color}, ${0.24 * (1 - dist / 130)})`;
             ctx.lineWidth = 1.1;
             ctx.moveTo(p.x, p.y);
@@ -1062,13 +1121,15 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
 
-      animationFrameId = requestAnimationFrame(renderBackground);
+      if (!prefersReducedMotion) {
+        animationFrameId = requestAnimationFrame(renderBackground);
+      }
     };
 
-    // Pause canvas loop when tab is hidden to keep reload & switching snappy
+    // Single visibilitychange handler to pause/resume canvas cleanly
     document.addEventListener('visibilitychange', () => {
       isVisible = !document.hidden;
-      if (isVisible && !animationFrameId) {
+      if (isVisible && !animationFrameId && !prefersReducedMotion) {
         lastTime = performance.now();
         animationFrameId = requestAnimationFrame(renderBackground);
       } else if (!isVisible && animationFrameId) {
@@ -1081,7 +1142,11 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => {
       if (!document.hidden) {
         lastTime = performance.now();
-        animationFrameId = requestAnimationFrame(renderBackground);
+        if (prefersReducedMotion) {
+          renderBackground(lastTime);
+        } else {
+          animationFrameId = requestAnimationFrame(renderBackground);
+        }
       }
     }, 60);
   }
@@ -1159,8 +1224,6 @@ document.addEventListener('DOMContentLoaded', () => {
      ========================================================================== */
   const bgmAudio = document.getElementById('bgmAudio');
   const audioToggleBtn = document.getElementById('audioToggleBtn');
-  const navAudioBtn = document.getElementById('navAudioBtn');
-  const mobileAudioBtn = document.getElementById('mobileAudioBtn');
   const audioControllerWrap = document.getElementById('audioControllerWrap');
   const audioLabel = document.getElementById('audioLabel');
 
@@ -1169,7 +1232,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const setAudioUIState = (playing) => {
     isBgmPlaying = playing;
-    const targets = [audioToggleBtn, navAudioBtn, mobileAudioBtn, audioControllerWrap];
+    const targets = [audioToggleBtn, audioControllerWrap];
     targets.forEach(el => {
       if (!el) return;
       if (playing) {
@@ -1182,8 +1245,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     if (audioLabel) {
-      const currentLang = window.currentPortfolioLanguage || 'en';
-      const dict = (window.portfolioTranslations && window.portfolioTranslations[currentLang]) || {};
+      const dict = getTranslationDict(currentLanguage);
       audioLabel.textContent = playing ? (dict.bgm_pause || 'BGM: Playing') : (dict.bgm_label || 'BGM: Ambient Vibe');
     }
   };
@@ -1243,8 +1305,6 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   if (audioToggleBtn) audioToggleBtn.addEventListener('click', toggleBgm);
-  if (navAudioBtn) navAudioBtn.addEventListener('click', toggleBgm);
-  if (mobileAudioBtn) mobileAudioBtn.addEventListener('click', toggleBgm);
 
   // Auto-play on first user interaction if user had previously enabled or first interaction
   const onFirstInteraction = () => {
@@ -1909,13 +1969,13 @@ const handleSearch = debounce((query) => {
           el.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
       } else if (action === 'filter-sim') {
-        const simFilterBtn = document.querySelector('.filter-btn[data-filter="simulation"]');
+        const simFilterBtn = document.querySelector('.filter-tab[data-filter="simulation"]');
         if (simFilterBtn) simFilterBtn.click();
         const projEl = document.getElementById('projects');
         if (projEl) projEl.scrollIntoView({ behavior: 'smooth' });
         if (window.innerWidth < 768) closeModal();
       } else if (action === 'filter-hw') {
-        const hwFilterBtn = document.querySelector('.filter-btn[data-filter="hardware"]');
+        const hwFilterBtn = document.querySelector('.filter-tab[data-filter="hardware"]');
         if (hwFilterBtn) hwFilterBtn.click();
         const projEl = document.getElementById('projects');
         if (projEl) projEl.scrollIntoView({ behavior: 'smooth' });
@@ -2091,15 +2151,12 @@ const handleSearch = debounce((query) => {
       }
     });
 
-    // Language switch hook: update welcome greeting if only welcome message is displayed
+    // Language switch hook: update welcome greeting only if already rendered
     window.addEventListener('languageChange', () => {
-      if (messagesContainer.querySelectorAll('.ai-msg-row').length <= 1) {
+      if (messagesContainer.children.length > 0 && messagesContainer.querySelectorAll('.ai-msg-row').length <= 1) {
         renderWelcomeMessage();
       }
     });
-
-    // Initial render
-    renderWelcomeMessage();
   };
 
 
@@ -2423,46 +2480,80 @@ const handleSearch = debounce((query) => {
     });
   }
 
-  // Top Scroll Progress Bar & Interactive Cursor Spotlight
-  const scrollProgressBar = document.getElementById('scrollProgressBar');
-  if (scrollProgressBar) {
-    const updateScrollProgress = () => {
-      const doc = document.documentElement;
-      const scrollable = doc.scrollHeight - doc.clientHeight;
-      const pct = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
-      scrollProgressBar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
-    };
-    window.addEventListener('scroll', updateScrollProgress, { passive: true });
-    updateScrollProgress();
-  }
-
+  // Interactive Cursor Spotlight, 3D Tilt & Magnetic CTA (single rAF-coalesced handler)
   const reducedMotionTilt = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.addEventListener('mousemove', (e) => {
-    const card = e.target.closest('.bento-tile, .skill-card, .contact-tile, .cert-card');
+  let lastPointerEvent = null;
+  let pointerRafPending = false;
+  let activeTiltCard = null;
+  let activeMagBtn = null;
+
+  const processPointerFrame = () => {
+    pointerRafPending = false;
+    const e = lastPointerEvent;
+    if (!e || window.innerWidth < 768) return;
+
+    const card = e.target.closest && e.target.closest('.bento-tile, .skill-card, .contact-tile, .cert-card');
+    if (activeTiltCard && activeTiltCard !== card) {
+      activeTiltCard.style.setProperty('--tilt-x', '0deg');
+      activeTiltCard.style.setProperty('--tilt-y', '0deg');
+    }
+    activeTiltCard = card || null;
+
     if (card) {
       const rect = card.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
-      card.style.setProperty('--mouse-x', `${x}px`);
-      card.style.setProperty('--mouse-y', `${y}px`);
-      if (!reducedMotionTilt && window.innerWidth >= 768) {
+      card.style.setProperty('--mouse-x', `${x.toFixed(0)}px`);
+      card.style.setProperty('--mouse-y', `${y.toFixed(0)}px`);
+      if (!reducedMotionTilt) {
         const tiltY = ((x / rect.width) - 0.5) * 5;
         const tiltX = ((y / rect.height) - 0.5) * -5;
         card.style.setProperty('--tilt-x', `${tiltX.toFixed(2)}deg`);
         card.style.setProperty('--tilt-y', `${tiltY.toFixed(2)}deg`);
       }
     }
+
+    if (!reducedMotionTilt) {
+      const btn = e.target.closest && e.target.closest('.btn-primary, .quicklook-trigger-btn');
+      if (activeMagBtn && activeMagBtn !== btn) {
+        activeMagBtn.style.setProperty('--mag-x', '0px');
+        activeMagBtn.style.setProperty('--mag-y', '0px');
+      }
+      activeMagBtn = btn || null;
+      if (btn) {
+        const r = btn.getBoundingClientRect();
+        const dx = (e.clientX - (r.left + r.width / 2)) * 0.16;
+        const dy = (e.clientY - (r.top + r.height / 2)) * 0.2;
+        btn.style.setProperty('--mag-x', `${dx.toFixed(1)}px`);
+        btn.style.setProperty('--mag-y', `${dy.toFixed(1)}px`);
+      }
+    }
+  };
+
+  document.addEventListener('mousemove', (e) => {
+    lastPointerEvent = e;
+    if (!pointerRafPending) {
+      pointerRafPending = true;
+      requestAnimationFrame(processPointerFrame);
+    }
   }, { passive: true });
 
-  document.addEventListener('mouseleave', (e) => {
+  document.addEventListener('mouseout', (e) => {
     const card = e.target.closest && e.target.closest('.bento-tile, .skill-card, .contact-tile, .cert-card');
-    if (card) {
+    if (card && (!e.relatedTarget || !card.contains(e.relatedTarget))) {
       card.style.setProperty('--tilt-x', '0deg');
       card.style.setProperty('--tilt-y', '0deg');
+      if (activeTiltCard === card) activeTiltCard = null;
     }
-  }, true);
+    const btn = e.target.closest && e.target.closest('.btn-primary, .quicklook-trigger-btn');
+    if (btn && (!e.relatedTarget || !btn.contains(e.relatedTarget))) {
+      btn.style.setProperty('--mag-x', '0px');
+      btn.style.setProperty('--mag-y', '0px');
+      if (activeMagBtn === btn) activeMagBtn = null;
+    }
+  }, { passive: true });
 
-  // Animated Count-Up for Hero Metric Callouts + Magnetic CTA Micro-Interactions
+  // Animated Count-Up for Hero Metric Callouts
   const countUpEls = document.querySelectorAll('[data-countup]');
   if (countUpEls.length > 0 && !reducedMotionTilt) {
     const countObserver = new IntersectionObserver((entries, obs) => {
@@ -2486,25 +2577,6 @@ const handleSearch = debounce((query) => {
     }, { threshold: 0.4 });
     countUpEls.forEach((el) => countObserver.observe(el));
   }
-
-  document.addEventListener('mousemove', (e) => {
-    if (reducedMotionTilt || window.innerWidth < 768) return;
-    const btn = e.target.closest('.btn-primary, .quicklook-trigger-btn');
-    if (btn) {
-      const r = btn.getBoundingClientRect();
-      const dx = (e.clientX - (r.left + r.width / 2)) * 0.16;
-      const dy = (e.clientY - (r.top + r.height / 2)) * 0.2;
-      btn.style.setProperty('--mag-x', `${dx.toFixed(1)}px`);
-      btn.style.setProperty('--mag-y', `${dy.toFixed(1)}px`);
-    }
-  }, { passive: true });
-  document.addEventListener('mouseleave', (e) => {
-    const btn = e.target.closest && e.target.closest('.btn-primary, .quicklook-trigger-btn');
-    if (btn) {
-      btn.style.setProperty('--mag-x', '0px');
-      btn.style.setProperty('--mag-y', '0px');
-    }
-  }, true);
 
   /* ==========================================================================
      17. AUTOMATIC "LAST UPDATED" POP-UP MESSAGE ON PAGE OPEN

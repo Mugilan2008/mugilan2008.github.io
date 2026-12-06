@@ -24,19 +24,22 @@
   <meta property="og:description" content="Exploring power electronics, simulation, embedded systems, and sustainable energy through hands-on engineering.">
   <meta property="og:site_name" content="Mugilan Engineering Portfolio">
 
-  <!-- Theme Color -->
+  <!-- Theme Color & Inline SVG Favicon (avoids /favicon.ico 404) -->
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232997ff'/%3E%3Cpath d='M17.5 4L8 18h7l-1.5 10L24 14h-7l.5-10z' fill='%23fff'/%3E%3C/svg%3E">
+
+  <!-- Synchronous Theme Init (prevents light-mode FOUC before paint) -->
+  <script>!function(){try{var t=localStorage.getItem('mugilan_portfolio_theme_v3');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){}}();</script>
 
   <!-- Stylesheet (Apple Design System Overhaul) -->
-  <link rel="stylesheet" href="style.css?v=20261205_proj_opt">
+  <link rel="stylesheet" href="style.css?v=20261206_opt">
 
-
-  <!-- Google Fonts: Non-blocking load so first paint is instant -->
+  <!-- Google Fonts: Load Inter & JetBrains Mono non-blocking; regional Noto fonts load on demand -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
   <link rel="preload" as="image" href="images/pro1.webp" type="image/webp" fetchpriority="high">
 </head>
 <body><div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div><div class="site-aurora-orbs" aria-hidden="true"><span class="aurora-orb orb-1"></span><span class="aurora-orb orb-2"></span><span class="aurora-orb orb-3"></span></div>
@@ -235,8 +238,8 @@
                 alt="Mugilan Saravana Perumal - Electrical and Electronics Engineering Student"
                 class="profile-img"
                 id="profileImg"
-                width="800"
-                height="844"
+                width="560"
+                height="591"
                 fetchpriority="high"
                 decoding="async"
                 data-fallback="profile"
@@ -580,12 +583,15 @@
           <!-- CHAPTER 6: PWM CONTROLLED DC MOTOR SPEED CONTROLLER (HARDWARE) -->
           <article class="project-chapter chapter-elevated chapter-reverse project-item reveal-on-scroll" data-category="hardware" aria-labelledby="pwmMotorHwTitle">
             <div class="project-media-wrap">
-              <div class="win11-window-bezel"><div class="win11-window-bar" aria-hidden="true"><div class="win11-title-left"><span class="win11-app-dot"></span><span class="win11-window-title">Hardware Bench — PWM_DC_Motor_Controller.jpg</span></div><div class="win11-controls"><span class="win11-btn">&#x2013;</span><span class="win11-btn">&#x25A1;</span><span class="win11-btn win11-close">&#x2715;</span></div></div><div class="project-main-image-frame" data-lightbox="images/pwm_dc_motor_hw.jpg" data-caption="PWM Controlled DC Motor Speed Controller — Breadboard Hardware Prototype" role="button" tabindex="0" aria-label="Enlarge PWM Controlled DC Motor Hardware Prototype">
-                <img src="images/pwm_dc_motor_hw.jpg" alt="PWM Controlled DC Motor Speed Controller breadboard prototype powered by a 9V battery driving a brushed DC motor" class="project-img" width="1024" height="576" loading="lazy" decoding="async" data-fallback="hardware">
+              <div class="win11-window-bezel"><div class="win11-window-bar" aria-hidden="true"><div class="win11-title-left"><span class="win11-app-dot"></span><span class="win11-window-title">Hardware Bench — PWM_DC_Motor_Controller.jpg</span></div><div class="win11-controls"><span class="win11-btn">&#x2013;</span><span class="win11-btn">&#x25A1;</span><span class="win11-btn win11-close">&#x2715;</span></div></div><div class="project-main-image-frame" data-lightbox="images/pwm_dc_motor_hw.webp" data-caption="PWM Controlled DC Motor Speed Controller — Breadboard Hardware Prototype" role="button" tabindex="0" aria-label="Enlarge PWM Controlled DC Motor Hardware Prototype">
+                <picture>
+                  <source srcset="images/pwm_dc_motor_hw.webp" type="image/webp">
+                  <img src="images/pwm_dc_motor_hw.jpg" alt="PWM Controlled DC Motor Speed Controller breadboard prototype powered by a 9V battery driving a brushed DC motor" class="project-img" width="1024" height="575" loading="lazy" decoding="async" data-fallback="hardware">
+                </picture>
                 <div class="zoom-cue" data-i18n="zoom_cue_concept">Click to enlarge</div>
               </div>
               </div><div class="project-media-tabs" role="tablist" aria-label="PWM DC Motor Hardware Views">
-                <button class="media-tab active" data-target-src="images/pwm_dc_motor_hw.jpg" data-target-caption="PWM Controlled DC Motor Speed Controller — Breadboard Hardware Prototype" data-target-alt="PWM Controlled DC Motor Hardware Prototype" role="tab" aria-selected="true">
+                <button class="media-tab active" data-target-src="images/pwm_dc_motor_hw.webp" data-target-caption="PWM Controlled DC Motor Speed Controller — Breadboard Hardware Prototype" data-target-alt="PWM Controlled DC Motor Hardware Prototype" role="tab" aria-selected="true">
                   <span data-i18n="tab_prototype">Hardware</span>
                 </button>
               </div>
@@ -644,12 +650,15 @@
           <!-- CHAPTER 7: DC-DC STEP-UP CONVERTER WITH EFFICIENCY TRACKING (HARDWARE) -->
           <article class="project-chapter project-item reveal-on-scroll" data-category="hardware" aria-labelledby="dcdcEffHwTitle">
             <div class="project-media-wrap">
-              <div class="win11-window-bezel"><div class="win11-window-bar" aria-hidden="true"><div class="win11-title-left"><span class="win11-app-dot"></span><span class="win11-window-title">Hardware Bench — DC_DC_Efficiency_Tracker.jpg</span></div><div class="win11-controls"><span class="win11-btn">&#x2013;</span><span class="win11-btn">&#x25A1;</span><span class="win11-btn win11-close">&#x2715;</span></div></div><div class="project-main-image-frame" data-lightbox="images/dcdc_efficiency_hw.jpg" data-caption="DC-DC Step-Up Converter (12.45V to ~200V) with Live Efficiency Tracking — 91.8% Efficiency" role="button" tabindex="0" aria-label="Enlarge DC-DC Converter with Efficiency Tracking Hardware Prototype">
-                <img src="images/dcdc_efficiency_hw.jpg" alt="DC-DC Step-Up Converter hardware prototype stepping 12.45V up to 201.16V with 16x2 LCD and Wi-Fi smartphone Power System Monitor showing 91.8% efficiency" class="project-img" width="1024" height="632" loading="lazy" decoding="async" data-fallback="hardware">
+              <div class="win11-window-bezel"><div class="win11-window-bar" aria-hidden="true"><div class="win11-title-left"><span class="win11-app-dot"></span><span class="win11-window-title">Hardware Bench — DC_DC_Efficiency_Tracker.jpg</span></div><div class="win11-controls"><span class="win11-btn">&#x2013;</span><span class="win11-btn">&#x25A1;</span><span class="win11-btn win11-close">&#x2715;</span></div></div><div class="project-main-image-frame" data-lightbox="images/dcdc_efficiency_hw.webp" data-caption="DC-DC Step-Up Converter (12.45V to ~200V) with Live Efficiency Tracking — 91.8% Efficiency" role="button" tabindex="0" aria-label="Enlarge DC-DC Converter with Efficiency Tracking Hardware Prototype">
+                <picture>
+                  <source srcset="images/dcdc_efficiency_hw.webp" type="image/webp">
+                  <img src="images/dcdc_efficiency_hw.jpg" alt="DC-DC Step-Up Converter hardware prototype stepping 12.45V up to 201.16V with 16x2 LCD and Wi-Fi smartphone Power System Monitor showing 91.8% efficiency" class="project-img" width="1024" height="656" loading="lazy" decoding="async" data-fallback="hardware">
+                </picture>
                 <div class="zoom-cue" data-i18n="zoom_cue_concept">Click to enlarge</div>
               </div>
               </div><div class="project-media-tabs" role="tablist" aria-label="DC-DC Efficiency Tracker Views">
-                <button class="media-tab active" data-target-src="images/dcdc_efficiency_hw.jpg" data-target-caption="DC-DC Step-Up Converter (12.45V to ~200V) with Live Efficiency Tracking" data-target-alt="DC-DC Converter Hardware Prototype" role="tab" aria-selected="true">
+                <button class="media-tab active" data-target-src="images/dcdc_efficiency_hw.webp" data-target-caption="DC-DC Step-Up Converter (12.45V to ~200V) with Live Efficiency Tracking" data-target-alt="DC-DC Converter Hardware Prototype" role="tab" aria-selected="true">
                   <span data-i18n="tab_prototype">Hardware</span>
                 </button>
               </div>
@@ -1023,7 +1032,7 @@
             <div class="skills-items-list">
               <div class="skill-card">
                 <div class="skill-icon-header">
-                  <div class="skill-icon-wrap"><img src="images/skills/matlab.png" alt="MATLAB &amp; Simulink Official Logo" class="skill-logo-img" width="26" height="26" loading="lazy" decoding="async"></div>
+                  <div class="skill-icon-wrap"><picture><source srcset="images/skills/matlab.webp" type="image/webp"><img src="images/skills/matlab.png" alt="MATLAB &amp; Simulink Official Logo" class="skill-logo-img" width="26" height="26" loading="lazy" decoding="async"></picture></div>
                   <span class="skill-badge-tag cert-tag" data-i18n="skill_simulink_badge">Certified</span>
                 </div>
                 <h4 class="skill-title" data-i18n="skill_simulink_title">Simulink &amp; MATLAB</h4>
@@ -1053,7 +1062,7 @@
 
               <div class="skill-card">
                 <div class="skill-icon-header">
-                  <div class="skill-icon-wrap"><img src="images/skills/proteus.png" alt="Proteus Design Suite Official Logo" class="skill-logo-img" width="26" height="26" loading="lazy" decoding="async"></div>
+                  <div class="skill-icon-wrap"><picture><source srcset="images/skills/proteus.webp" type="image/webp"><img src="images/skills/proteus.png" alt="Proteus Design Suite Official Logo" class="skill-logo-img" width="26" height="26" loading="lazy" decoding="async"></picture></div>
                   <span class="skill-badge-tag" data-i18n="skill_proteus_badge">Schematic</span>
                 </div>
                 <h4 class="skill-title" data-i18n="skill_proteus_title">Proteus</h4>
@@ -1217,7 +1226,7 @@
             <div class="cert-grid">
               <div class="cert-card">
                 <div class="cert-image-frame" data-lightbox="images/cer1.webp" data-caption="Learn Fusion for CAD in 90 minutes — Autodesk (August 2026)" role="button" tabindex="0" aria-label="View Autodesk Fusion 360 Certificate in fullscreen">
-                  <picture><source srcset="images/cer1.webp" type="image/webp"><img src="images/cer1.jpg" alt="Certification in Fusion 360 - Learn Fusion for CAD in 90 minutes by Autodesk" class="cert-img" width="1600" height="1236" loading="lazy" decoding="async" data-fallback="cert"></picture>
+                  <picture><source srcset="images/cer1.webp" type="image/webp"><img src="images/cer1.jpg" alt="Certification in Fusion 360 - Learn Fusion for CAD in 90 minutes by Autodesk" class="cert-img" width="1400" height="1082" loading="lazy" decoding="async" data-fallback="cert"></picture>
                   <div class="cert-fallback-overlay"></div>
                   <div class="cert-zoom-overlay" aria-hidden="true"><span data-i18n="cert_click_expand">Click to expand</span></div>
                 </div>
@@ -1230,7 +1239,7 @@
 
               <div class="cert-card">
                 <div class="cert-image-frame" data-lightbox="images/cer2.webp" data-caption="MATLAB Certified: Simulink Onramp — MathWorks (February 2026)" role="button" tabindex="0" aria-label="View MATLAB Certified Simulink Onramp Certificate in fullscreen">
-                  <picture><source srcset="images/cer2.webp" type="image/webp"><img src="images/cer2.jpg" alt="MATLAB Certified - Simulink Onramp Certificate by MathWorks" class="cert-img" width="1600" height="1131" loading="lazy" decoding="async" data-fallback="cert"></picture>
+                  <picture><source srcset="images/cer2.webp" type="image/webp"><img src="images/cer2.jpg" alt="MATLAB Certified - Simulink Onramp Certificate by MathWorks" class="cert-img" width="1400" height="990" loading="lazy" decoding="async" data-fallback="cert"></picture>
                   <div class="cert-fallback-overlay"></div>
                   <div class="cert-zoom-overlay" aria-hidden="true"><span data-i18n="cert_click_expand">Click to expand</span></div>
                 </div>
@@ -1243,7 +1252,7 @@
 
               <div class="cert-card">
                 <div class="cert-image-frame" data-lightbox="images/cer3.webp" data-caption="Recognition of Participation — Skill Development Awareness Program (29 June 2026)" role="button" tabindex="0" aria-label="View Recognition of Participation Certificate in fullscreen">
-                  <picture><source srcset="images/cer3.webp" type="image/webp"><img src="images/cer3.jpg" alt="Recognition of Participation for successfully completing Skill Development Awareness Program" class="cert-img" width="1600" height="1132" loading="lazy" decoding="async" data-fallback="cert"></picture>
+                  <picture><source srcset="images/cer3.webp" type="image/webp"><img src="images/cer3.jpg" alt="Recognition of Participation for successfully completing Skill Development Awareness Program" class="cert-img" width="1400" height="990" loading="lazy" decoding="async" data-fallback="cert"></picture>
                   <div class="cert-fallback-overlay"></div>
                   <div class="cert-zoom-overlay" aria-hidden="true"><span data-i18n="cert_click_expand">Click to expand</span></div>
                 </div>
@@ -1256,7 +1265,7 @@
 
               <div class="cert-card">
                 <div class="cert-image-frame" data-lightbox="images/cer4.webp" data-caption="Certificate of Traineeship — Artificial Intelligence Traineeship (11 Sep 2026, Credential ID: MYMAIT1922)" role="button" tabindex="0" aria-label="View Artificial Intelligence Traineeship Certificate in fullscreen">
-                  <picture><source srcset="images/cer4.webp" type="image/webp"><img src="images/cer4.jpg" alt="Certificate of Traineeship - Artificial Intelligence Traineeship presented to Mugilan S" class="cert-img" width="1600" height="1130" loading="lazy" decoding="async" data-fallback="cert"></picture>
+                  <picture><source srcset="images/cer4.webp" type="image/webp"><img src="images/cer4.jpg" alt="Certificate of Traineeship - Artificial Intelligence Traineeship presented to Mugilan S" class="cert-img" width="1024" height="723" loading="lazy" decoding="async" data-fallback="cert"></picture>
                   <div class="cert-fallback-overlay"></div>
                   <div class="cert-zoom-overlay" aria-hidden="true"><span data-i18n="cert_click_expand">Click to expand</span></div>
                 </div>
@@ -1269,7 +1278,7 @@
 
               <div class="cert-card">
                 <div class="cert-image-frame" data-lightbox="images/cer5.webp" data-caption="Course Completion Certificate: Simscape Onramp — MathWorks (27 September 2026)" role="button" tabindex="0" aria-label="View MathWorks Simscape Onramp Certificate in fullscreen">
-                  <picture><source srcset="images/cer5.webp" type="image/webp"><img src="images/cer5.jpg" alt="MathWorks Training Services - Simscape Onramp Course Completion Certificate for Mugilan S" class="cert-img" width="1600" height="1131" loading="lazy" decoding="async" data-fallback="cert"></picture>
+                  <picture><source srcset="images/cer5.webp" type="image/webp"><img src="images/cer5.jpg" alt="MathWorks Training Services - Simscape Onramp Course Completion Certificate for Mugilan S" class="cert-img" width="1400" height="990" loading="lazy" decoding="async" data-fallback="cert"></picture>
                   <div class="cert-fallback-overlay"></div>
                   <div class="cert-zoom-overlay" aria-hidden="true"><span data-i18n="cert_click_expand">Click to expand</span></div>
                 </div>
@@ -1281,8 +1290,8 @@
               </div>
 
               <div class="cert-card">
-                <div class="cert-image-frame" data-lightbox="images/cer6.jpg" data-caption="Altium Designer: Basic Embedded Systems Design — Altium (26 October 2026, Unique ID: jezqbmxb34)" role="button" tabindex="0" aria-label="View Altium Designer Basic Embedded Systems Design Certificate in fullscreen">
-                  <img src="images/cer6.jpg" alt="Altium Designer Certificate - Basic Embedded Systems Design for Mugilan S" class="cert-img" width="1600" height="1131" loading="lazy" decoding="async" data-fallback="cert">
+                <div class="cert-image-frame" data-lightbox="images/cer6.webp" data-caption="Altium Designer: Basic Embedded Systems Design — Altium (26 October 2026, Unique ID: jezqbmxb34)" role="button" tabindex="0" aria-label="View Altium Designer Basic Embedded Systems Design Certificate in fullscreen">
+                  <picture><source srcset="images/cer6.webp" type="image/webp"><img src="images/cer6.jpg" alt="Altium Designer Certificate - Basic Embedded Systems Design for Mugilan S" class="cert-img" width="1024" height="734" loading="lazy" decoding="async" data-fallback="cert"></picture>
                   <div class="cert-fallback-overlay"></div>
                   <div class="cert-zoom-overlay" aria-hidden="true"><span data-i18n="cert_click_expand">Click to expand</span></div>
                 </div>
@@ -1294,8 +1303,8 @@
               </div>
 
               <div class="cert-card">
-                <div class="cert-image-frame" data-lightbox="images/cer7.jpg" data-caption="Altium Designer: Basic Printed Circuit Board Design — Altium (25 November 2026, Unique ID: m3whnefxl3)" role="button" tabindex="0" aria-label="View Altium Designer Basic Printed Circuit Board Design Certificate in fullscreen">
-                  <img src="images/cer7.jpg" alt="Altium Designer Certificate - Basic Printed Circuit Board Design for Mugilan S" class="cert-img" width="1600" height="1131" loading="lazy" decoding="async" data-fallback="cert">
+                <div class="cert-image-frame" data-lightbox="images/cer7.webp" data-caption="Altium Designer: Basic Printed Circuit Board Design — Altium (25 November 2026, Unique ID: m3whnefxl3)" role="button" tabindex="0" aria-label="View Altium Designer Basic Printed Circuit Board Design Certificate in fullscreen">
+                  <picture><source srcset="images/cer7.webp" type="image/webp"><img src="images/cer7.jpg" alt="Altium Designer Certificate - Basic Printed Circuit Board Design for Mugilan S" class="cert-img" width="1024" height="734" loading="lazy" decoding="async" data-fallback="cert"></picture>
                   <div class="cert-fallback-overlay"></div>
                   <div class="cert-zoom-overlay" aria-hidden="true"><span data-i18n="cert_click_expand">Click to expand</span></div>
                 </div>
@@ -1307,8 +1316,8 @@
               </div>
 
               <div class="cert-card">
-                <div class="cert-image-frame" data-lightbox="images/cer8.jpg" data-caption="Python Developer Certification — freeCodeCamp (4 December 2026, 300 hours)" role="button" tabindex="0" aria-label="View freeCodeCamp Python Developer Certification in fullscreen">
-                  <img src="images/cer8.jpg" alt="freeCodeCamp Python Developer Certification for Mugilan S" class="cert-img" width="1600" height="1120" loading="lazy" decoding="async" data-fallback="cert">
+                <div class="cert-image-frame" data-lightbox="images/cer8.webp" data-caption="Python Developer Certification — freeCodeCamp (4 December 2026, 300 hours)" role="button" tabindex="0" aria-label="View freeCodeCamp Python Developer Certification in fullscreen">
+                  <picture><source srcset="images/cer8.webp" type="image/webp"><img src="images/cer8.jpg" alt="freeCodeCamp Python Developer Certification for Mugilan S" class="cert-img" width="956" height="644" loading="lazy" decoding="async" data-fallback="cert"></picture>
                   <div class="cert-fallback-overlay"></div>
                   <div class="cert-zoom-overlay" aria-hidden="true"><span data-i18n="cert_click_expand">Click to expand</span></div>
                 </div>
@@ -1627,16 +1636,7 @@
     </form>
   </div>
 
-  <!-- Multi-language and Script Logic -->
-
-
-  <script defer src="translations.js?v=20261204_fast"></script>
-  <script defer src="script.js?v=20261204_fast"></script>
-
-
-
-
-
-
+  <!-- Interactive Controller (per-language i18n bundles load on demand) -->
+  <script defer src="script.js?v=20261206_opt"></script>
 </body>
 </html>
