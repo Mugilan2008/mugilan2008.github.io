@@ -1409,3 +1409,101 @@ dialog.apple-quicklook-sheet::backdrop { background: rgba(0, 0, 0, 0.65); backdr
     animation: none;
   }
 }
+
+/* ==========================================================================
+   15. UNIVERSAL HOVER MICRO-INTERACTIONS (APPLE SPRING FEEL)
+   ========================================================================== */
+@media (hover: hover) and (pointer: fine) {
+  .nav-brand,
+  .nav-link,
+  .theme-toggle-btn,
+  .lang-btn,
+  .nav-cta-btn,
+  .lang-option,
+  .hero-eyebrow-pill,
+  .stage-status-pill,
+  .stage-metrics-strip > div,
+  .stage-spec-tile,
+  .domain-pill,
+  .capability-card,
+  .topic-icon-wrap,
+  .filter-tab,
+  .media-tab,
+  .project-badge,
+  .spec-pill,
+  .skill-group-bento,
+  .skill-icon-wrap,
+  .skill-badge-tag,
+  .edu-spec-entry,
+  .gallery-item,
+  .contact-tile,
+  .contact-icon-box,
+  .tile-arrow,
+  .contact-cta-card,
+  .footer-nav-links a,
+  .back-to-top-btn,
+  .domain-marquee-item,
+  .ai-prompt-chip,
+  .ai-action-btn,
+  .ai-ctrl-btn,
+  .ai-send-btn,
+  .lightbox-zoom-toggle-btn,
+  .lightbox-close-btn,
+  .lightbox-nav-btn,
+  .sheet-close-btn,
+  .last-updated-popup-badge {
+    transition: transform 0.28s var(--ease-apple), box-shadow 0.28s var(--ease-apple), border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease;
+  }
+
+  /* Header & Navigation */
+  .nav-brand:hover { transform: translateY(-1px) scale(1.03); }
+  .nav-brand:hover .brand-logo-mark { transform: rotate(-8deg) scale(1.1); box-shadow: 0 4px 16px rgba(41, 151, 255, 0.55); }
+  .brand-logo-mark { transition: transform 0.3s var(--ease-apple), box-shadow 0.3s var(--ease-apple); }
+  .nav-link:hover { transform: translateY(-1px) scale(1.04); }
+  .theme-toggle-btn:hover { transform: translateY(-1px) scale(1.08); border-color: var(--accent); }
+  .theme-toggle-btn:hover svg { transform: rotate(22deg) scale(1.1); transition: transform 0.3s var(--ease-apple); }
+  .lang-btn:hover, .nav-cta-btn:hover { transform: translateY(-1px) scale(1.04); }
+  .lang-option:hover { transform: translateX(4px); }
+
+  /* Hero & About */
+  .hero-eyebrow-pill:hover, .stage-status-pill:hover { transform: translateY(-2px) scale(1.03); border-color: var(--accent); box-shadow: 0 6px 20px rgba(41, 151, 255, 0.18); }
+  .hero-stage-card:hover { transform: translateY(-3px); border-color: var(--hairline-strong); }
+  .hero-portrait-frame .profile-img { transition: transform 0.55s var(--ease-apple); }
+  .hero-portrait-frame:hover .profile-img { transform: scale(1.04); }
+  .stage-metrics-strip > div:hover,
+  .stage-spec-tile:hover { transform: translateY(-3px) scale(1.02); border-color: var(--accent); box-shadow: 0 8px 24px rgba(41, 151, 255, 0.14); }
+  .domain-pill:hover { transform: translateY(-2px) scale(1.04); background: var(--accent-soft); color: var(--accent); border-color: rgba(41, 151, 255, 0.35); }
+  .capability-card:hover { transform: translateY(-4px) scale(1.015); border-color: var(--accent); }
+  .capability-card:hover .topic-icon-wrap { transform: scale(1.14) rotate(-5deg); }
+  .domain-marquee-item:hover { transform: scale(1.06); color: var(--text-primary); }
+
+  /* Projects, Tabs, Badges & Specs */
+  .filter-tab:hover, .media-tab:hover { transform: translateY(-1px) scale(1.03); }
+  .project-badge:hover { transform: translateY(-1px) scale(1.05); }
+  .spec-pill:hover { transform: translateY(-2px); }
+  .spec-pill:hover .spec-pill-val { color: var(--accent); transition: color 0.2s ease; }
+
+  /* Skills, Education, Gallery & Contact */
+  .skill-group-bento:hover { border-color: var(--hairline-strong); box-shadow: var(--specular-top), var(--card-hover-shadow); }
+  .skill-card:hover .skill-icon-wrap { transform: scale(1.14) rotate(-5deg); }
+  .skill-badge-tag:hover { transform: scale(1.06); }
+  .edu-spec-entry:hover { transform: translateX(5px); border-bottom-color: var(--accent); }
+  .gallery-item:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: var(--card-hover-shadow); }
+  .contact-tile:hover { transform: translateY(-3px) scale(1.01); border-color: var(--accent); }
+  .contact-tile:hover .contact-icon-box { transform: scale(1.12) rotate(-4deg); background: var(--accent); color: #ffffff; }
+  .contact-tile:hover .tile-arrow { transform: translateX(4px); color: var(--accent); }
+  .contact-cta-card:hover { transform: translateY(-3px); border-color: var(--hairline-strong); }
+
+  /* Footer & Floating Controls */
+  .footer-nav-links a:hover { transform: translateX(4px); color: var(--accent); }
+  .back-to-top-btn:hover { transform: translateY(-2px) scale(1.04); }
+  .ai-prompt-chip:hover,
+  .ai-action-btn:hover,
+  .ai-ctrl-btn:hover,
+  .ai-send-btn:not(:disabled):hover { transform: translateY(-1px) scale(1.06); }
+  .lightbox-zoom-toggle-btn:hover,
+  .lightbox-close-btn:hover,
+  .lightbox-nav-btn:hover,
+  .sheet-close-btn:hover { transform: scale(1.1); background: rgba(255, 255, 255, 0.24); }
+  .last-updated-popup-card:hover .last-updated-popup-badge { transform: scale(1.08) rotate(-4deg); }
+}

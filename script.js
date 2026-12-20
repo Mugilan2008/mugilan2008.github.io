@@ -2438,14 +2438,14 @@ const handleSearch = debounce((query) => {
 
   const reducedMotionTilt = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.addEventListener('mousemove', (e) => {
-    const card = e.target.closest('.bento-tile, .skill-card, .contact-tile, .cert-card');
+    const card = e.target.closest('.bento-tile, .skill-card, .contact-tile, .cert-card, .project-chapter, .capability-card, .stage-spec-tile, .skill-group-bento');
     if (card) {
       const rect = card.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
       card.style.setProperty('--mouse-x', `${x}px`);
       card.style.setProperty('--mouse-y', `${y}px`);
-      if (!reducedMotionTilt && window.innerWidth >= 768) {
+      if (!reducedMotionTilt && window.innerWidth >= 768 && card.matches('.bento-tile, .skill-card, .contact-tile, .cert-card')) {
         const tiltY = ((x / rect.width) - 0.5) * 5;
         const tiltX = ((y / rect.height) - 0.5) * -5;
         card.style.setProperty('--tilt-x', `${tiltX.toFixed(2)}deg`);
