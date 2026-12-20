@@ -2482,10 +2482,6 @@ const handleSearch = debounce((query) => {
 
   // Interactive Cursor Spotlight, 3D Tilt & Magnetic CTA (single rAF-coalesced handler)
   const reducedMotionTilt = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-<<<<<<< HEAD
-  document.addEventListener('mousemove', (e) => {
-    const card = e.target.closest('.bento-tile, .skill-card, .contact-tile, .cert-card, .project-chapter, .capability-card, .stage-spec-tile, .skill-group-bento');
-=======
   let lastPointerEvent = null;
   let pointerRafPending = false;
   let activeTiltCard = null;
@@ -2496,27 +2492,20 @@ const handleSearch = debounce((query) => {
     const e = lastPointerEvent;
     if (!e || window.innerWidth < 768) return;
 
-    const card = e.target.closest && e.target.closest('.bento-tile, .skill-card, .contact-tile, .cert-card');
+    const card = e.target.closest && e.target.closest('.bento-tile, .skill-card, .contact-tile, .cert-card, .project-chapter, .capability-card, .stage-spec-tile, .skill-group-bento');
     if (activeTiltCard && activeTiltCard !== card) {
       activeTiltCard.style.setProperty('--tilt-x', '0deg');
       activeTiltCard.style.setProperty('--tilt-y', '0deg');
     }
     activeTiltCard = card || null;
 
->>>>>>> ac3bc5e2c9c61200673bd51ef1be6cd67f76d807
     if (card) {
       const rect = card.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
-<<<<<<< HEAD
-      card.style.setProperty('--mouse-x', `${x}px`);
-      card.style.setProperty('--mouse-y', `${y}px`);
-      if (!reducedMotionTilt && window.innerWidth >= 768 && card.matches('.bento-tile, .skill-card, .contact-tile, .cert-card')) {
-=======
       card.style.setProperty('--mouse-x', `${x.toFixed(0)}px`);
       card.style.setProperty('--mouse-y', `${y.toFixed(0)}px`);
-      if (!reducedMotionTilt) {
->>>>>>> ac3bc5e2c9c61200673bd51ef1be6cd67f76d807
+      if (!reducedMotionTilt && card.matches('.bento-tile, .skill-card, .contact-tile, .cert-card')) {
         const tiltY = ((x / rect.width) - 0.5) * 5;
         const tiltX = ((y / rect.height) - 0.5) * -5;
         card.style.setProperty('--tilt-x', `${tiltX.toFixed(2)}deg`);
