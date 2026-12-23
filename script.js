@@ -321,7 +321,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Active page highlighting for multi-page navigation (+ section fallback)
   const currentPageFile = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
   const markActivePageLinks = () => {
-    const allNavLinks = document.querySelectorAll('.desktop-nav .nav-link, .mobile-nav-link, .nav-cta-btn, .footer-nav-links a');
+    const allNavLinks = document.querySelectorAll('.desktop-nav .nav-link, .mobile-nav-link, .nav-cta-btn, .footer-nav-links a, .dock-item, .journey-pill');
     allNavLinks.forEach(link => {
       const href = (link.getAttribute('href') || '').split('#')[0].toLowerCase();
       if (!href) return;
@@ -2679,7 +2679,7 @@ const handleSearch = debounce((query) => {
     '.capability-card', '.bento-tile', '.project-chapter', '.filter-tab',
     '.media-tab', '.project-badge', '.spec-pill', '.skill-card',
     '.skill-badge-tag', '.edu-spec-entry', '.cert-card', '.gallery-item',
-    '.contact-tile', '.explore-page-card', '.btn', '.btn-chevron-link', '.quicklook-trigger-btn',
+    '.contact-tile', '.explore-page-card', '.hero-dir-pill', '.journey-pill', '.journey-step-btn', '.dock-item', '.btn', '.btn-chevron-link', '.quicklook-trigger-btn',
     '.audio-pill-btn', '.ai-assistant-pill-btn', '.ai-prompt-chip',
     '.ai-action-btn', '.ai-ctrl-btn', '.ai-send-btn', '.footer-nav-links a',
     '.back-to-top-btn', '.lightbox-zoom-toggle-btn', '.lightbox-close-btn',

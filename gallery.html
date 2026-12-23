@@ -43,7 +43,7 @@
   <script>!function(){try{var t=localStorage.getItem('mugilan_portfolio_theme_v3');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){}}();</script>
 
   <!-- Stylesheet (Apple Design System Overhaul) -->
-  <link rel="stylesheet" href="style.css?v=20261223_pages">
+  <link rel="stylesheet" href="style.css?v=20261223_nav">
 
   <!-- Google Fonts: Non-blocking Inter & JetBrains Mono -->
   <link rel="dns-prefetch" href="https://fonts.googleapis.com">
@@ -74,12 +74,13 @@
       </a>
 
       <nav class="desktop-nav" aria-label="Main Navigation">
-        <ul class="nav-list">
+                <ul class="nav-list">
+          <li><a href="index.html" class="nav-link" data-i18n="nav_home">Home</a></li>
           <li><a href="about.html" class="nav-link" data-i18n="nav_about">About</a></li>
-          <li><a href="projects.html" class="nav-link" data-i18n="nav_projects">Projects</a></li>
-          <li><a href="skills.html" class="nav-link" data-i18n="nav_skills">Skills</a></li>
-          <li><a href="credentials.html" class="nav-link" data-i18n="nav_certifications">Credentials</a></li>
-          <li><a href="gallery.html" class="nav-link active" data-i18n="nav_gallery">Gallery</a></li>
+          <li><a href="projects.html" class="nav-link"><span data-i18n="nav_projects">Projects</span><span class="nav-count-badge">8</span></a></li>
+          <li><a href="skills.html" class="nav-link"><span data-i18n="nav_skills">Skills</span><span class="nav-count-badge">12</span></a></li>
+          <li><a href="credentials.html" class="nav-link"><span data-i18n="nav_certifications">Credentials</span><span class="nav-count-badge">8</span></a></li>
+          <li><a href="gallery.html" class="nav-link active"><span data-i18n="nav_gallery">Gallery</span><span class="nav-count-badge">8</span></a></li>
         </ul>
       </nav>
 
@@ -282,7 +283,25 @@
       </div>
     </section>
 
-      </main>
+        <div class="container page-journey-bar">
+      <div class="page-journey-card" aria-label="Explore other pages">
+        <div class="page-journey-top">
+          <span class="page-journey-heading">Continue Exploring All Pages</span>
+          <div class="page-journey-pills"><a href="index.html" class="journey-pill">Home</a><a href="about.html" class="journey-pill">About</a><a href="projects.html" class="journey-pill">Projects (8)</a><a href="skills.html" class="journey-pill">Skills (12)</a><a href="credentials.html" class="journey-pill">Credentials (8)</a><a href="gallery.html" class="journey-pill active">Gallery (8)</a><a href="contact.html" class="journey-pill">Contact</a></div>
+        </div>
+        <div class="page-journey-nav">
+          <a href="credentials.html" class="journey-step-btn prev">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            <span class="journey-step-meta"><small>Previous</small><span>Credentials (8)</span></span>
+          </a>
+          <a href="contact.html" class="journey-step-btn next">
+            <span class="journey-step-meta"><small>Next Page</small><span>Contact</span></span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
 
   <!-- 9. APPLE-STYLE MINIMALIST FOOTER -->
   <footer class="site-footer">
@@ -443,7 +462,17 @@
     </form>
   </div>
 
+
+  <!-- Mobile App-Style Bottom Navigation Dock -->
+  <nav class="mobile-bottom-dock" aria-label="Quick Mobile Navigation">
+    <a href="index.html" class="dock-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
+    <a href="projects.html" class="dock-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Projects</span></a>
+    <a href="skills.html" class="dock-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span>Skills</span></a>
+    <a href="credentials.html" class="dock-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg><span>Creds</span></a>
+    <a href="gallery.html" class="dock-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg><span>Gallery</span></a>
+    <a href="contact.html" class="dock-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>Contact</span></a>
+  </nav>
   <!-- Interactive Controller (per-language i18n bundles load on demand) -->
-  <script defer src="script.js?v=20261223_pages"></script>
+  <script defer src="script.js?v=20261223_nav"></script>
 </body>
 </html>
