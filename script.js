@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const desktopNavLinks = document.querySelectorAll('.desktop-nav .nav-link');
   const backToTopBtn = document.getElementById('backToTopBtn');
   const sections = document.querySelectorAll('section[id]');
-
+  
   // Language Selectors
   const langSelector = document.getElementById('langSelector');
   const langBtn = document.getElementById('langBtn');
@@ -127,7 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       await loadScriptOnce(`i18n/${lang}.js?v=20261223`);
     } catch (err) {
-      await loadScriptOnce('translations.js?v=20261204_fast').catch(() => { });
+      await loadScriptOnce('translations.js?v=20261204_fast').catch(() => {});
     }
   };
 
@@ -318,62 +318,23 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { passive: true });
   syncScrollUI();
 
-  // Active page highlighting for multi-page navigation (+ aria-current & section fallback)
-  const currentPageFile = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
-  const markActivePageLinks = () => {
-    const allNavLinks = document.querySelectorAll('.desktop-nav .nav-link, .mobile-nav-link, .nav-cta-btn, .footer-nav-links a, .dock-item, .journey-pill');
-    allNavLinks.forEach(link => {
-      const rawHref = (link.getAttribute('href') || '').toLowerCase();
-      const href = rawHref.split('#')[0];
-      const hasHash = rawHref.includes('#');
-      if (!href) return;
-      if (href === currentPageFile || (currentPageFile === '' && href === 'index.html')) {
-        if (!hasHash || (window.location.hash && rawHref.endsWith(window.location.hash.toLowerCase()))) {
-          link.classList.add('active');
-          link.setAttribute('aria-current', 'page');
-        }
+  // Active section tracking via IntersectionObserver
+  const navObserverOptions = {
+    root: null,
+    rootMargin: '-20% 0px -60% 0px',
+    threshold: 0
+  };
+
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const currentId = entry.target.getAttribute('id');
+        updateActiveNavLinks(currentId);
       }
     });
-  };
-  markActivePageLinks();
+  }, navObserverOptions);
 
-  // Instant Multi-Page Prefetching on Hover/Touch (makes page switches feel instantaneous)
-  const prefetchedPages = new Set([currentPageFile || 'index.html']);
-  const canPrefetch = !(navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || '')));
-  const prefetchPage = (href) => {
-    if (!canPrefetch || !href) return;
-    const clean = href.split('#')[0].split('?')[0].trim();
-    if (!clean || !/^[a-z0-9_-]+\.html$/i.test(clean) || prefetchedPages.has(clean.toLowerCase())) return;
-    prefetchedPages.add(clean.toLowerCase());
-    const link = document.createElement('link');
-    link.rel = 'prefetch';
-    link.as = 'document';
-    link.href = clean;
-    document.head.appendChild(link);
-  };
-  if (canPrefetch) {
-    document.addEventListener('pointerenter', (e) => {
-      const a = e.target && e.target.closest ? e.target.closest('a[href$=".html"], a[href*=".html#"], a[href*=".html?"]') : null;
-      if (a) prefetchPage(a.getAttribute('href'));
-    }, { capture: true, passive: true });
-    document.addEventListener('touchstart', (e) => {
-      const a = e.target && e.target.closest ? e.target.closest('a[href$=".html"], a[href*=".html#"], a[href*=".html?"]') : null;
-      if (a) prefetchPage(a.getAttribute('href'));
-    }, { capture: true, passive: true });
-  }
-
-  // Active section tracking via IntersectionObserver (only when same-page hash nav links exist)
-  const hasSamePageHashNav = Array.from(desktopNavLinks).some(l => (l.getAttribute('href') || '').startsWith('#'));
-  if (hasSamePageHashNav && sections.length > 0) {
-    const navObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          updateActiveNavLinks(entry.target.getAttribute('id'));
-        }
-      });
-    }, { root: null, rootMargin: '-20% 0px -60% 0px', threshold: 0 });
-    sections.forEach(section => navObserver.observe(section));
-  }
+  sections.forEach(section => navObserver.observe(section));
 
   function updateActiveNavLinks(activeId) {
     desktopNavLinks.forEach(link => {
@@ -467,16 +428,6 @@ document.addEventListener('DOMContentLoaded', () => {
         requestAnimationFrame(refreshScrollMetrics);
       });
     });
-
-    // Auto-apply ?filter= query parameter when arriving from another page or AI Assistant
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const initialFilter = (params.get('filter') || '').toLowerCase();
-      if (initialFilter && ['all', 'hardware', 'simulation', 'software'].includes(initialFilter)) {
-        const matchTab = document.querySelector(`.filter-tab[data-filter="${initialFilter}"]`);
-        if (matchTab) matchTab.click();
-      }
-    } catch (err) { }
   }
 
   // Project Media Tab Switchers
@@ -691,7 +642,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const allImages = document.querySelectorAll('img[data-fallback]');
   allImages.forEach(img => {
     const parentContainer = img.closest('.profile-image-container, .cert-image-frame, .image-showcase-item, .gallery-item');
-
+    
     if (img.complete && img.naturalHeight !== 0) {
       if (parentContainer) parentContainer.classList.add('image-loaded');
     } else {
@@ -1030,9 +981,9 @@ document.addEventListener('DOMContentLoaded', () => {
       ctx.beginPath();
       for (let x = 0; x <= width; x += stepX) {
         const y = center1 +
-          Math.sin(x * f1 + time * 1.4) * 68 * surgeMultiplier +
-          Math.sin(x * 0.019 - time * 0.7) * 26 +
-          getEMOffset(x, center1);
+                  Math.sin(x * f1 + time * 1.4) * 68 * surgeMultiplier +
+                  Math.sin(x * 0.019 - time * 0.7) * 26 +
+                  getEMOffset(x, center1);
         wave1Points.push(x, y);
         if (x === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
@@ -1059,9 +1010,9 @@ document.addEventListener('DOMContentLoaded', () => {
       ctx.beginPath();
       for (let x = 0; x <= width; x += stepX) {
         const y = center1 +
-          Math.sin(x * f1 + time * 1.4 + (2 * Math.PI / 3)) * 60 * surgeMultiplier +
-          Math.cos(x * 0.015 + time * 0.8) * 22 +
-          getEMOffset(x, center1);
+                  Math.sin(x * f1 + time * 1.4 + (2 * Math.PI / 3)) * 60 * surgeMultiplier +
+                  Math.cos(x * 0.015 + time * 0.8) * 22 +
+                  getEMOffset(x, center1);
         if (x === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       }
@@ -1075,9 +1026,9 @@ document.addEventListener('DOMContentLoaded', () => {
       ctx.beginPath();
       for (let x = 0; x <= width; x += stepX + 1) {
         const y = center1 +
-          Math.sin(x * f1 + time * 1.4 + (4 * Math.PI / 3)) * 54 * surgeMultiplier +
-          Math.sin(x * 0.013 - time * 0.9) * 19 +
-          getEMOffset(x, center1);
+                  Math.sin(x * f1 + time * 1.4 + (4 * Math.PI / 3)) * 54 * surgeMultiplier +
+                  Math.sin(x * 0.013 - time * 0.9) * 19 +
+                  getEMOffset(x, center1);
         if (x === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       }
@@ -1091,10 +1042,10 @@ document.addEventListener('DOMContentLoaded', () => {
       ctx.beginPath();
       for (let x = 0; x <= width; x += stepX) {
         const y = center2 +
-          Math.sin(x * 0.008 + time * 1.2) * 40 * surgeMultiplier +
-          Math.sin(x * 0.038 + time * 3.5) * 16 +
-          Math.sin(x * 0.095 - time * 6.0) * 6 +
-          getEMOffset(x, center2);
+                  Math.sin(x * 0.008 + time * 1.2) * 40 * surgeMultiplier +
+                  Math.sin(x * 0.038 + time * 3.5) * 16 +
+                  Math.sin(x * 0.095 - time * 6.0) * 6 +
+                  getEMOffset(x, center2);
         if (x === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       }
@@ -1382,7 +1333,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     } else {
       if (isBgmPlaying && bgmAudio) {
-        bgmAudio.play().catch(() => { });
+        bgmAudio.play().catch(() => {});
       }
     }
   });
@@ -1409,7 +1360,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const formatMarkdown = (raw) => {
       if (!raw) return '';
       let html = raw;
-
+      
       // Code blocks with language
       html = html.replace(/```([a-zA-Z0-9_\-#+]*)\n([\s\S]*?)```/g, (match, lang, code) => {
         return `<pre><code class="lang-${lang}">${escapeHtml(code.trim())}</code></pre>`;
@@ -1462,7 +1413,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- 2. Math & Formula Evaluator ---
     const solveMathQuery = (query) => {
       const q = query.toLowerCase().trim();
-
+      
       // Check for Ohm's Law or basic formulas explicitly
       if (q.includes('ohm') && (q.includes('law') || q.includes('formula'))) {
         return `
@@ -1985,7 +1936,7 @@ const handleSearch = debounce((query) => {
       const avatar = document.createElement('div');
       avatar.className = 'ai-msg-avatar';
       avatar.setAttribute('aria-hidden', 'true');
-      avatar.innerHTML = sender === 'user'
+      avatar.innerHTML = sender === 'user' 
         ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>'
         : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path></svg>';
 
@@ -2010,16 +1961,7 @@ const handleSearch = debounce((query) => {
       });
     };
 
-    // Handle interactive in-chat action buttons (supports both same-page scroll & multi-page navigation)
-    const ACTION_PAGE_MAP = {
-      'projects': 'projects.html',
-      'skills': 'skills.html',
-      'education': 'credentials.html',
-      'certifications': 'credentials.html#certifications',
-      'gallery': 'gallery.html',
-      'contact': 'contact.html',
-      'about': 'about.html'
-    };
+    // Handle interactive in-chat action buttons
     const handleAction = (action) => {
       if (action.startsWith('scroll-')) {
         const targetId = action.replace('scroll-', '');
@@ -2029,29 +1971,19 @@ const handleSearch = debounce((query) => {
             closeModal();
           }
           el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        } else if (ACTION_PAGE_MAP[targetId]) {
-          window.location.href = ACTION_PAGE_MAP[targetId];
         }
       } else if (action === 'filter-sim') {
         const simFilterBtn = document.querySelector('.filter-tab[data-filter="simulation"]');
-        if (simFilterBtn) {
-          simFilterBtn.click();
-          const projEl = document.getElementById('projects');
-          if (projEl) projEl.scrollIntoView({ behavior: 'smooth' });
-          if (window.innerWidth < 768) closeModal();
-        } else {
-          window.location.href = 'projects.html?filter=simulation';
-        }
+        if (simFilterBtn) simFilterBtn.click();
+        const projEl = document.getElementById('projects');
+        if (projEl) projEl.scrollIntoView({ behavior: 'smooth' });
+        if (window.innerWidth < 768) closeModal();
       } else if (action === 'filter-hw') {
         const hwFilterBtn = document.querySelector('.filter-tab[data-filter="hardware"]');
-        if (hwFilterBtn) {
-          hwFilterBtn.click();
-          const projEl = document.getElementById('projects');
-          if (projEl) projEl.scrollIntoView({ behavior: 'smooth' });
-          if (window.innerWidth < 768) closeModal();
-        } else {
-          window.location.href = 'projects.html?filter=hardware';
-        }
+        if (hwFilterBtn) hwFilterBtn.click();
+        const projEl = document.getElementById('projects');
+        if (projEl) projEl.scrollIntoView({ behavior: 'smooth' });
+        if (window.innerWidth < 768) closeModal();
       }
     };
 
@@ -2123,7 +2055,7 @@ const handleSearch = debounce((query) => {
       messagesContainer.innerHTML = '';
       const dict = getTranslationDict(currentLanguage);
       const welcomeText = dict.ai_welcome_msg || "Hi! I am Mugilan's AI Assistant ⚡. I can answer any question about Mugilan's engineering projects, simulation models, mathematics, coding, or science!";
-
+      
       appendMessage('bot', `
         <p>${welcomeText}</p>
         <div class="ai-action-btn-group">
@@ -2232,11 +2164,11 @@ const handleSearch = debounce((query) => {
   };
 
 
-  // Initialize AI Assistant
+    // Initialize AI Assistant
   initAiAssistant();
 
   // Log successful initialization
-
+  
   /* ==========================================================================
      15. ONE-CLICK CLIPBOARD COPY & TOAST NOTIFICATION ENGINE
      ========================================================================== */
@@ -2342,7 +2274,7 @@ const handleSearch = debounce((query) => {
     targetEl.classList.add('copied');
     const badgeLabel = targetEl.querySelector('.copy-badge-label');
     const origLabel = badgeLabel ? badgeLabel.textContent : '';
-
+    
     const dict = getTranslationDict(currentLanguage);
     if (badgeLabel) {
       badgeLabel.textContent = dict.copied_hint || 'Copied!';
@@ -2379,7 +2311,7 @@ const handleSearch = debounce((query) => {
   });
 
 
-
+  
   /* ==========================================================================
      16. DYNAMIC DARK / LIGHT THEME ENGINE (10-LANG SYNC & SYSTEM PREFERENCES)
      ========================================================================== */
@@ -2406,11 +2338,11 @@ const handleSearch = debounce((query) => {
       const isLight = theme === 'light';
       const dict = getTranslationDict(currentLanguage);
 
-      const targetTitle = isLight
-        ? (dict.theme_dark || 'Dark Mode')
+      const targetTitle = isLight 
+        ? (dict.theme_dark || 'Dark Mode') 
         : (dict.theme_light || 'Light Mode');
-      const switchAction = isLight
-        ? (dict.theme_dark ? `${dict.theme_dark}` : 'Switch to Dark Mode')
+      const switchAction = isLight 
+        ? (dict.theme_dark ? `${dict.theme_dark}` : 'Switch to Dark Mode') 
         : (dict.theme_light ? `${dict.theme_light}` : 'Switch to Light Mode');
 
       if (themeToggleBtn) {
@@ -2421,8 +2353,8 @@ const handleSearch = debounce((query) => {
         mobileThemeToggleBtn.setAttribute('aria-label', switchAction);
       }
       if (mobileThemeText) {
-        mobileThemeText.textContent = isLight
-          ? (dict.theme_light || 'Light Mode')
+        mobileThemeText.textContent = isLight 
+          ? (dict.theme_light || 'Light Mode') 
           : (dict.theme_dark || 'Dark Mode');
       }
     };
@@ -2430,7 +2362,7 @@ const handleSearch = debounce((query) => {
     const setTheme = (theme, notify = false) => {
       const activeTheme = (theme === 'light') ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', activeTheme);
-
+      
       try {
         localStorage.setItem(THEME_STORAGE_KEY, activeTheme);
       } catch (err) {
@@ -2441,7 +2373,7 @@ const handleSearch = debounce((query) => {
 
       if (notify) {
         const dict = getTranslationDict(currentLanguage);
-        const toastTitle = activeTheme === 'light'
+        const toastTitle = activeTheme === 'light' 
           ? (dict.toast_theme_light || 'Switched to Light Mode ☀️')
           : (dict.toast_theme_dark || 'Switched to Dark Mode 🌙');
         showToast(toastTitle, '', 'info', 2800);
@@ -2470,7 +2402,7 @@ const handleSearch = debounce((query) => {
           if (!localStorage.getItem(THEME_STORAGE_KEY)) {
             setTheme(e.matches ? 'dark' : 'light', false);
           }
-        } catch (err) { }
+        } catch (err) {}
       });
     }
 
@@ -2702,7 +2634,7 @@ const handleSearch = debounce((query) => {
     '.capability-card', '.bento-tile', '.project-chapter', '.filter-tab',
     '.media-tab', '.project-badge', '.spec-pill', '.skill-card',
     '.skill-badge-tag', '.edu-spec-entry', '.cert-card', '.gallery-item',
-    '.contact-tile', '.explore-page-card', '.hero-dir-pill', '.journey-pill', '.journey-step-btn', '.dock-item', '.breadcrumb-home-link', '.btn', '.btn-chevron-link', '.quicklook-trigger-btn',
+    '.contact-tile', '.btn', '.btn-chevron-link', '.quicklook-trigger-btn',
     '.audio-pill-btn', '.ai-assistant-pill-btn', '.ai-prompt-chip',
     '.ai-action-btn', '.ai-ctrl-btn', '.ai-send-btn', '.footer-nav-links a',
     '.back-to-top-btn', '.lightbox-zoom-toggle-btn', '.lightbox-close-btn',
