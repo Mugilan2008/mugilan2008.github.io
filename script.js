@@ -1138,17 +1138,21 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    // Defer canvas startup slightly so first paint & UI interactions stay instant
-    setTimeout(() => {
-      if (!document.hidden) {
-        lastTime = performance.now();
-        if (prefersReducedMotion) {
-          renderBackground(lastTime);
-        } else {
-          animationFrameId = requestAnimationFrame(renderBackground);
-        }
+    // Defer canvas startup until idle so first paint, LCP & UI interactions stay instant
+    const startCanvas = () => {
+      if (document.hidden || animationFrameId) return;
+      lastTime = performance.now();
+      if (prefersReducedMotion) {
+        renderBackground(lastTime);
+      } else {
+        animationFrameId = requestAnimationFrame(renderBackground);
       }
-    }, 60);
+    };
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(startCanvas, { timeout: 900 });
+    } else {
+      setTimeout(startCanvas, 300);
+    }
   }
 
   /* ==========================================================================

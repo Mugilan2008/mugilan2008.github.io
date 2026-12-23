@@ -1,13 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QQ6GD4W19J"></script>
+  <!-- Google tag (gtag.js) — deferred until idle after load so first paint & LCP stay instant -->
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com">
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-QQ6GD4W19J');
+    window.addEventListener('load', function () {
+      var loadGtag = function () {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-QQ6GD4W19J';
+        document.head.appendChild(s);
+      };
+      if ('requestIdleCallback' in window) requestIdleCallback(loadGtag, { timeout: 2500 });
+      else setTimeout(loadGtag, 1200);
+    }, { once: true });
   </script>
 
   <meta charset="UTF-8">
@@ -33,9 +43,11 @@
   <script>!function(){try{var t=localStorage.getItem('mugilan_portfolio_theme_v3');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){}}();</script>
 
   <!-- Stylesheet (Apple Design System Overhaul) -->
-  <link rel="stylesheet" href="style.css?v=20261223_mobile">
+  <link rel="stylesheet" href="style.css?v=20261223_speed">
 
-  <!-- Google Fonts: Load Inter & JetBrains Mono non-blocking; regional Noto fonts load on demand -->
+  <!-- Google Fonts: Non-blocking Inter & JetBrains Mono -->
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+  <link rel="dns-prefetch" href="https://fonts.gstatic.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -241,7 +253,7 @@
                 width="560"
                 height="591"
                 fetchpriority="high"
-                decoding="async"
+                decoding="sync"
                 data-fallback="profile"
               >
             </picture>
@@ -1351,31 +1363,31 @@
 
           <div class="workshop-gallery-grid" id="eeeWorkshopGrid">
             <div class="gallery-item workshop-item workshop-featured" data-lightbox="images/ws_eee_1.jpg" data-caption="Basic Electrical &amp; Electronics Workshop — Lecture on Types of Rectifiers and Testing of Electrolytic Capacitors" role="button" tabindex="0" aria-label="View Workshop Photo 1 in gallery modal">
-              <img src="images/ws_eee_1.jpg" alt="Workshop lecture session covering Types of Rectifier and Testing of Electrolytic Capacitor" class="gallery-img" width="1280" height="960" loading="lazy" decoding="async" data-fallback="gallery">
+              <img src="images/ws_eee_1.jpg" alt="Workshop lecture session covering Types of Rectifier and Testing of Electrolytic Capacitor" class="gallery-img" width="960" height="720" loading="lazy" decoding="async" fetchpriority="low" data-fallback="gallery">
               <div class="gallery-fallback-overlay"></div>
               <div class="gallery-hover-overlay"><span class="gallery-hover-caption">Rectifiers &amp; Electrolytic Capacitor Testing</span></div>
             </div>
 
             <div class="gallery-item workshop-item workshop-featured" data-lightbox="images/ws_eee_3.jpg" data-caption="Basic Electrical &amp; Electronics Workshop — Hands-on Breadboard Relay, Transistor &amp; Automatic Street Light Circuit Testing" role="button" tabindex="0" aria-label="View Workshop Photo 2 in gallery modal">
-              <img src="images/ws_eee_3.jpg" alt="Hands-on breadboard testing of relays, NPN/PNP transistors, and automatic street light circuit" class="gallery-img" width="1280" height="960" loading="lazy" decoding="async" data-fallback="gallery">
+              <img src="images/ws_eee_3.jpg" alt="Hands-on breadboard testing of relays, NPN/PNP transistors, and automatic street light circuit" class="gallery-img" width="960" height="720" loading="lazy" decoding="async" fetchpriority="low" data-fallback="gallery">
               <div class="gallery-fallback-overlay"></div>
               <div class="gallery-hover-overlay"><span class="gallery-hover-caption">Breadboard, Relay &amp; Transistor Testing</span></div>
             </div>
 
             <div class="gallery-item workshop-item" data-lightbox="images/ws_eee_2.jpg" data-caption="Basic Electrical &amp; Electronics Workshop — House Wiring Trainer (MCB/RCCB, Meter &amp; Inverter) and Sensor Display Boards" role="button" tabindex="0" aria-label="View Workshop Photo 3 in gallery modal">
-              <img src="images/ws_eee_2.jpg" alt="House wiring trainer panel with MCB/RCCB, energy meter, inverter mockup, and sensor boards" class="gallery-img" width="1280" height="960" loading="lazy" decoding="async" data-fallback="gallery">
+              <img src="images/ws_eee_2.jpg" alt="House wiring trainer panel with MCB/RCCB, energy meter, inverter mockup, and sensor boards" class="gallery-img" width="960" height="720" loading="lazy" decoding="async" fetchpriority="low" data-fallback="gallery">
               <div class="gallery-fallback-overlay"></div>
               <div class="gallery-hover-overlay"><span class="gallery-hover-caption">House Wiring Panel &amp; Sensor Boards</span></div>
             </div>
 
             <div class="gallery-item workshop-item" data-lightbox="images/ws_eee_4.jpg" data-caption="Basic Electrical &amp; Electronics Workshop — Multimeter Diagnostics, Transformers, Relays &amp; Electronic Sensor Modules" role="button" tabindex="0" aria-label="View Workshop Photo 4 in gallery modal">
-              <img src="images/ws_eee_4.jpg" alt="Testing bench with digital multimeter, diodes, transformers, relays, and sensor modules" class="gallery-img" width="1280" height="960" loading="lazy" decoding="async" data-fallback="gallery">
+              <img src="images/ws_eee_4.jpg" alt="Testing bench with digital multimeter, diodes, transformers, relays, and sensor modules" class="gallery-img" width="960" height="720" loading="lazy" decoding="async" fetchpriority="low" data-fallback="gallery">
               <div class="gallery-fallback-overlay"></div>
               <div class="gallery-hover-overlay"><span class="gallery-hover-caption">Multimeter &amp; Device Testing Bench</span></div>
             </div>
 
             <div class="gallery-item workshop-item" data-lightbox="images/ws_eee_5.jpg" data-caption="Basic Electrical &amp; Electronics Workshop — Disassembled Monitor Driver/SMPS &amp; Computer Hardware Trainer Board" role="button" tabindex="0" aria-label="View Workshop Photo 5 in gallery modal">
-              <img src="images/ws_eee_5.jpg" alt="Open-frame educational display of monitor driver boards, motherboard, SMPS, HDD, and optical drive" class="gallery-img" width="1280" height="960" loading="lazy" decoding="async" data-fallback="gallery">
+              <img src="images/ws_eee_5.jpg" alt="Open-frame educational display of monitor driver boards, motherboard, SMPS, HDD, and optical drive" class="gallery-img" width="960" height="720" loading="lazy" decoding="async" fetchpriority="low" data-fallback="gallery">
               <div class="gallery-fallback-overlay"></div>
               <div class="gallery-hover-overlay"><span class="gallery-hover-caption">Monitor &amp; Computer Hardware Trainer</span></div>
             </div>
@@ -1677,6 +1689,6 @@
   </div>
 
   <!-- Interactive Controller (per-language i18n bundles load on demand) -->
-  <script defer src="script.js?v=20261223_mobile"></script>
+  <script defer src="script.js?v=20261223_speed"></script>
 </body>
 </html>
