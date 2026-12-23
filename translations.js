@@ -25,7 +25,7 @@ window.portfolioTranslations = window.translations = {
     toast_theme_dark: "Switched to Dark Mode 🌙",
     toast_theme_light: "Switched to Light Mode ☀️",
     last_updated_title: "Portfolio Update",
-    last_updated_notice: "Last updated on 6th of December 2026",
+    last_updated_notice: "Last updated on 23 December 2026",
     last_updated_ok: "Got it",
     last_updated_dismiss: "Dismiss",
 
@@ -520,7 +520,7 @@ window.portfolioTranslations = window.translations = {
     toast_theme_dark: "இரவு முறைக்கு மாற்றப்பட்டது 🌙",
     toast_theme_light: "பகல் முறைக்கு மாற்றப்பட்டது ☀️",
     last_updated_title: "தள புதுப்பிப்பு",
-    last_updated_notice: "கடைசியாக புதுப்பிக்கப்பட்டது: 6 டிசம்பர் 2026",
+    last_updated_notice: "கடைசியாக புதுப்பிக்கப்பட்டது: 23 டிசம்பர் 2026",
     last_updated_ok: "சரி",
     last_updated_dismiss: "மூடு",
 
@@ -945,7 +945,7 @@ window.portfolioTranslations = window.translations = {
     toast_theme_dark: "డార్క్ మోడ్‌కి మార్చబడింది 🌙",
     toast_theme_light: "లైట్ మోడ్‌కి మార్చబడింది ☀️",
     last_updated_title: "సైట్ అప్‌డేట్",
-    last_updated_notice: "చివరిగా నవీకరించబడినది: 6 డిసెంబర్ 2026",
+    last_updated_notice: "చివరిగా నవీకరించబడినది: 23 డిసెంబర్ 2026",
     last_updated_ok: "సరే",
     last_updated_dismiss: "మూసివేయండి",
 
@@ -1370,7 +1370,7 @@ window.portfolioTranslations = window.translations = {
     toast_theme_dark: "डार्क मोड पर सेट किया गया 🌙",
     toast_theme_light: "लाइट मोड पर सेट किया गया ☀️",
     last_updated_title: "पोर्टफोलियो अपडेट",
-    last_updated_notice: "अंतिम अपडेट: 6 दिसंबर 2026",
+    last_updated_notice: "अंतिम अपडेट: 23 दिसंबर 2026",
     last_updated_ok: "ठीक है",
     last_updated_dismiss: "बंद करें",
 
@@ -1795,7 +1795,7 @@ window.portfolioTranslations = window.translations = {
     toast_theme_dark: "Passé en mode sombre 🌙",
     toast_theme_light: "Passé en mode clair ☀️",
     last_updated_title: "Mise à jour du site",
-    last_updated_notice: "Dernière mise à jour le 6 décembre 2026",
+    last_updated_notice: "Dernière mise à jour le 23 décembre 2026",
     last_updated_ok: "Compris",
     last_updated_dismiss: "Fermer",
 
@@ -2220,7 +2220,7 @@ window.portfolioTranslations = window.translations = {
     toast_theme_dark: "Dunkler Modus aktiviert 🌙",
     toast_theme_light: "Heller Modus aktiviert ☀️",
     last_updated_title: "Website-Update",
-    last_updated_notice: "Zuletzt aktualisiert am 6. Dezember 2026",
+    last_updated_notice: "Zuletzt aktualisiert am 23. Dezember 2026",
     last_updated_ok: "Verstanden",
     last_updated_dismiss: "Schließen",
 
@@ -2645,7 +2645,7 @@ window.portfolioTranslations = window.translations = {
     toast_theme_dark: "Включена темная тема 🌙",
     toast_theme_light: "Включена светлая тема ☀️",
     last_updated_title: "Обновление сайта",
-    last_updated_notice: "Последнее обновление: 6 декабря 2026 г.",
+    last_updated_notice: "Последнее обновление: 23 декабря 2026 г.",
     last_updated_ok: "Понятно",
     last_updated_dismiss: "Закрыть",
 
@@ -3070,7 +3070,7 @@ window.portfolioTranslations = window.translations = {
     toast_theme_dark: "ダークモードに切り替えました 🌙",
     toast_theme_light: "ライトモードに切り替えました ☀️",
     last_updated_title: "サイト更新情報",
-    last_updated_notice: "最終更新日: 2026年12月6日",
+    last_updated_notice: "最終更新日: 2026年12月23日",
     last_updated_ok: "了解",
     last_updated_dismiss: "閉じる",
 
@@ -3495,7 +3495,7 @@ window.portfolioTranslations = window.translations = {
     toast_theme_dark: "已切换至深色模式 🌙",
     toast_theme_light: "已切换至浅色模式 ☀️",
     last_updated_title: "网站更新提示",
-    last_updated_notice: "最后更新于 2026年12月6日",
+    last_updated_notice: "最后更新于 2026年12月23日",
     last_updated_ok: "知道了",
     last_updated_dismiss: "关闭",
 
@@ -3919,7 +3919,7 @@ window.portfolioTranslations = window.translations = {
     toast_theme_dark: "다크 모드로 전환되었습니다 🌙",
     toast_theme_light: "라이트 모드로 전환되었습니다 ☀️",
     last_updated_title: "사이트 업데이트",
-    last_updated_notice: "마지막 업데이트: 2026년 12월 6일",
+    last_updated_notice: "마지막 업데이트: 2026년 12월 23일",
     last_updated_ok: "확인",
     last_updated_dismiss: "닫기",
 
