@@ -2621,5 +2621,98 @@ const handleSearch = debounce((query) => {
     });
   }
 
+  /* ==========================================================================
+     18. MOBILE TOUCH-HOVER ENGINE (SMOOTH SPRING FEEDBACK WITHOUT STUCK HOVER)
+     ========================================================================== */
+  if (!reducedMotionTilt && ('ontouchstart' in window || navigator.maxTouchPoints > 0)) {
+    const TOUCH_HOVER_SELECTOR = [
+      '.nav-brand', '.nav-link', '.theme-toggle-btn', '.lang-btn', '.nav-cta-btn',
+      '.lang-option', '.mobile-lang-btn', '.mobile-nav-link',
+      '.btn-primary', '.btn-secondary', '.quicklook-trigger-btn',
+      '.hero-eyebrow-pill', '.stage-status-pill', '.hero-portrait-frame',
+      '.stage-metrics-strip > div', '.stage-spec-tile',
+      '.domain-pill', '.capability-card', '.bento-tile',
+      '.filter-tab', '.media-tab', '.project-badge', '.spec-pill',
+      '.project-main-image-frame', '.project-chapter',
+      '.skill-card', '.skill-badge-tag', '.skill-group-bento',
+      '.edu-spec-entry', '.cert-image-frame', '.cert-card',
+      '.gallery-item', '.contact-tile', '.contact-cta-card',
+      '.footer-nav-links a', '.back-to-top-btn',
+      '.audio-pill-btn', '.ai-assistant-pill-btn',
+      '.ai-prompt-chip', '.ai-action-btn', '.ai-ctrl-btn', '.ai-send-btn',
+      '.lightbox-zoom-toggle-btn', '.lightbox-close-btn', '.lightbox-nav-btn',
+      '.sheet-close-btn', '.last-updated-popup-card'
+    ].join(', ');
+
+    let activeTouchEls = [];
+    let touchClearTimer = null;
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    const clearTouchHover = () => {
+      if (touchClearTimer) {
+        clearTimeout(touchClearTimer);
+        touchClearTimer = null;
+      }
+      if (activeTouchEls.length > 0) {
+        for (let i = 0; i < activeTouchEls.length; i++) {
+          activeTouchEls[i].classList.remove('is-touch-hover');
+        }
+        activeTouchEls = [];
+      }
+    };
+
+    const scheduleClearTouchHover = (delay = 190) => {
+      if (touchClearTimer) clearTimeout(touchClearTimer);
+      touchClearTimer = setTimeout(clearTouchHover, delay);
+    };
+
+    document.addEventListener('touchstart', (e) => {
+      const touch = e.touches && e.touches[0];
+      if (!touch || !e.target || !e.target.closest) return;
+
+      clearTouchHover();
+      touchStartX = touch.clientX;
+      touchStartY = touch.clientY;
+
+      const primary = e.target.closest(TOUCH_HOVER_SELECTOR);
+      if (!primary) return;
+
+      const targets = [primary];
+      // Also illuminate enclosing card for nested spotlight/sheen feedback
+      const parentCard = primary.parentElement && primary.parentElement.closest('.project-chapter, .cert-card, .bento-tile, .skill-group-bento');
+      if (parentCard && parentCard !== primary) {
+        targets.push(parentCard);
+      }
+
+      for (let i = 0; i < targets.length; i++) {
+        const el = targets[i];
+        const rect = el.getBoundingClientRect();
+        el.style.setProperty('--mouse-x', `${Math.round(touch.clientX - rect.left)}px`);
+        el.style.setProperty('--mouse-y', `${Math.round(touch.clientY - rect.top)}px`);
+        el.classList.add('is-touch-hover');
+      }
+      activeTouchEls = targets;
+    }, { passive: true });
+
+    document.addEventListener('touchmove', (e) => {
+      if (activeTouchEls.length === 0) return;
+      const touch = e.touches && e.touches[0];
+      if (!touch) return;
+      const dx = touch.clientX - touchStartX;
+      const dy = touch.clientY - touchStartY;
+      if (dx * dx + dy * dy > 100) {
+        clearTouchHover();
+      }
+    }, { passive: true });
+
+    document.addEventListener('touchend', () => {
+      if (activeTouchEls.length > 0) scheduleClearTouchHover(190);
+    }, { passive: true });
+
+    document.addEventListener('touchcancel', clearTouchHover, { passive: true });
+    window.addEventListener('scroll', clearTouchHover, { passive: true });
+  }
+
   console.log('⚡ Mugilan Saravana Perumal Engineering Portfolio initialized successfully with 9 languages and AI Assistant.');
 });
