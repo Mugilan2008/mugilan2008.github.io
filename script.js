@@ -318,7 +318,21 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { passive: true });
   syncScrollUI();
 
-  // Active section tracking via IntersectionObserver
+  // Active page highlighting for multi-page navigation (+ section fallback)
+  const currentPageFile = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  const markActivePageLinks = () => {
+    const allNavLinks = document.querySelectorAll('.desktop-nav .nav-link, .mobile-nav-link, .nav-cta-btn, .footer-nav-links a');
+    allNavLinks.forEach(link => {
+      const href = (link.getAttribute('href') || '').split('#')[0].toLowerCase();
+      if (!href) return;
+      if (href === currentPageFile || (currentPageFile === '' && href === 'index.html')) {
+        link.classList.add('active');
+      }
+    });
+  };
+  markActivePageLinks();
+
+  // Active section tracking via IntersectionObserver (for hash links on same page)
   const navObserverOptions = {
     root: null,
     rootMargin: '-20% 0px -60% 0px',
@@ -329,7 +343,9 @@ document.addEventListener('DOMContentLoaded', () => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         const currentId = entry.target.getAttribute('id');
-        updateActiveNavLinks(currentId);
+        if (document.querySelector(`.desktop-nav .nav-link[href="#${currentId}"]`)) {
+          updateActiveNavLinks(currentId);
+        }
       }
     });
   }, navObserverOptions);
@@ -428,6 +444,16 @@ document.addEventListener('DOMContentLoaded', () => {
         requestAnimationFrame(refreshScrollMetrics);
       });
     });
+
+    // Auto-apply ?filter= query parameter when arriving from another page or AI Assistant
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const initialFilter = (params.get('filter') || '').toLowerCase();
+      if (initialFilter && ['all', 'hardware', 'simulation', 'software'].includes(initialFilter)) {
+        const matchTab = document.querySelector(`.filter-tab[data-filter="${initialFilter}"]`);
+        if (matchTab) matchTab.click();
+      }
+    } catch (err) {}
   }
 
   // Project Media Tab Switchers
@@ -1961,7 +1987,16 @@ const handleSearch = debounce((query) => {
       });
     };
 
-    // Handle interactive in-chat action buttons
+    // Handle interactive in-chat action buttons (supports both same-page scroll & multi-page navigation)
+    const ACTION_PAGE_MAP = {
+      'projects': 'projects.html',
+      'skills': 'skills.html',
+      'education': 'credentials.html',
+      'certifications': 'credentials.html#certifications',
+      'gallery': 'gallery.html',
+      'contact': 'contact.html',
+      'about': 'about.html'
+    };
     const handleAction = (action) => {
       if (action.startsWith('scroll-')) {
         const targetId = action.replace('scroll-', '');
@@ -1971,19 +2006,29 @@ const handleSearch = debounce((query) => {
             closeModal();
           }
           el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else if (ACTION_PAGE_MAP[targetId]) {
+          window.location.href = ACTION_PAGE_MAP[targetId];
         }
       } else if (action === 'filter-sim') {
         const simFilterBtn = document.querySelector('.filter-tab[data-filter="simulation"]');
-        if (simFilterBtn) simFilterBtn.click();
-        const projEl = document.getElementById('projects');
-        if (projEl) projEl.scrollIntoView({ behavior: 'smooth' });
-        if (window.innerWidth < 768) closeModal();
+        if (simFilterBtn) {
+          simFilterBtn.click();
+          const projEl = document.getElementById('projects');
+          if (projEl) projEl.scrollIntoView({ behavior: 'smooth' });
+          if (window.innerWidth < 768) closeModal();
+        } else {
+          window.location.href = 'projects.html?filter=simulation';
+        }
       } else if (action === 'filter-hw') {
         const hwFilterBtn = document.querySelector('.filter-tab[data-filter="hardware"]');
-        if (hwFilterBtn) hwFilterBtn.click();
-        const projEl = document.getElementById('projects');
-        if (projEl) projEl.scrollIntoView({ behavior: 'smooth' });
-        if (window.innerWidth < 768) closeModal();
+        if (hwFilterBtn) {
+          hwFilterBtn.click();
+          const projEl = document.getElementById('projects');
+          if (projEl) projEl.scrollIntoView({ behavior: 'smooth' });
+          if (window.innerWidth < 768) closeModal();
+        } else {
+          window.location.href = 'projects.html?filter=hardware';
+        }
       }
     };
 
@@ -2634,7 +2679,7 @@ const handleSearch = debounce((query) => {
     '.capability-card', '.bento-tile', '.project-chapter', '.filter-tab',
     '.media-tab', '.project-badge', '.spec-pill', '.skill-card',
     '.skill-badge-tag', '.edu-spec-entry', '.cert-card', '.gallery-item',
-    '.contact-tile', '.btn', '.btn-chevron-link', '.quicklook-trigger-btn',
+    '.contact-tile', '.explore-page-card', '.btn', '.btn-chevron-link', '.quicklook-trigger-btn',
     '.audio-pill-btn', '.ai-assistant-pill-btn', '.ai-prompt-chip',
     '.ai-action-btn', '.ai-ctrl-btn', '.ai-send-btn', '.footer-nav-links a',
     '.back-to-top-btn', '.lightbox-zoom-toggle-btn', '.lightbox-close-btn',

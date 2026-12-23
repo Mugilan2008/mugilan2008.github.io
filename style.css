@@ -253,6 +253,8 @@ main, header, footer { position: relative; z-index: 1; }
   transition: color var(--ease-fast), background-color var(--ease-fast);
 }
 .nav-link:hover { color: var(--text-primary); background: var(--bg-pill); }
+.nav-link.active { color: var(--text-primary); background: var(--accent-soft); }
+.nav-cta-btn.active { box-shadow: 0 0 0 2px var(--accent-hover), 0 8px 24px rgba(41, 151, 255, 0.35); }
 .nav-link.active { color: var(--text-primary); background: var(--bg-pill-hover); }
 
 .nav-actions { display: flex; align-items: center; gap: 8px; }
@@ -569,6 +571,86 @@ main, header, footer { position: relative; z-index: 1; }
   contain-intrinsic-size: auto 720px;
   transition: background-color var(--ease-smooth);
 }
+
+.subpage-main .section {
+  padding-top: clamp(36px, 5vw, 60px);
+  padding-bottom: clamp(64px, 8vw, 96px);
+  content-visibility: visible;
+  min-height: calc(100dvh - 180px);
+}
+
+/* Home Quick Explore Multi-Page Navigation Cards */
+.explore-pages-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+@media (max-width: 900px) {
+  .explore-pages-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .explore-pages-grid { grid-template-columns: 1fr; gap: 12px; }
+}
+.explore-page-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px 20px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-elevated-solid);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--specular-top), var(--card-shadow);
+  transition: transform 0.28s var(--ease-apple), border-color 0.22s ease, box-shadow 0.28s var(--ease-apple);
+}
+.explore-page-card:hover,
+.explore-page-card.is-touch-active {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: var(--specular-top), var(--card-hover-shadow);
+}
+.explore-page-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 1.05rem;
+  transition: transform 0.28s var(--ease-apple);
+}
+.explore-page-card:hover .explore-page-icon,
+.explore-page-card.is-touch-active .explore-page-icon {
+  transform: scale(1.1) rotate(-5deg);
+}
+.explore-page-title {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.explore-page-desc {
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+.explore-page-cta {
+  margin-top: auto;
+  padding-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+.explore-page-card:hover .explore-page-cta svg,
+.explore-page-card.is-touch-active .explore-page-cta svg {
+  transform: translateX(4px);
+}
+.explore-page-cta svg { transition: transform 0.22s var(--ease-apple); }
 
 .section-alt {
   background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
