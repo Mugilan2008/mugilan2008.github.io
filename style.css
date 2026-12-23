@@ -110,9 +110,9 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 84px;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  -webkit-text-size-adjust: 100%;
   text-rendering: optimizeLegibility;
 }
 
@@ -123,8 +123,8 @@ body {
   letter-spacing: -0.02em;
   color: var(--text-primary);
   background-color: var(--bg-primary);
-  overflow-x: hidden;
   overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
   transition: background-color var(--ease-smooth), color var(--ease-smooth);
 }
 
@@ -139,7 +139,7 @@ ul { list-style: none; }
   width: 100%;
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0 clamp(14px, 4vw, 32px);
+  padding: 0 clamp(20px, 4vw, 32px);
 }
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
@@ -601,15 +601,13 @@ main, header, footer { position: relative; z-index: 1; }
 
 .bento-tile::before,
 .skill-card::before,
-.contact-tile::before,
-.project-chapter::before,
-.cert-card::before {
+.contact-tile::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(360px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--spotlight-color), transparent 65%);
+  background: radial-gradient(420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--spotlight-color), transparent 65%);
   opacity: 0;
-  transition: opacity 0.28s ease;
+  transition: opacity 0.3s ease;
   pointer-events: none;
   z-index: 0;
 }
@@ -617,15 +615,11 @@ main, header, footer { position: relative; z-index: 1; }
 .bento-tile:hover::before,
 .skill-card:hover::before,
 .contact-tile:hover::before,
-.project-chapter:hover::before,
-.cert-card:hover::before,
-.bento-tile.is-touch-hover::before,
-.skill-card.is-touch-hover::before,
-.contact-tile.is-touch-hover::before,
-.project-chapter.is-touch-hover::before,
-.cert-card.is-touch-hover::before { opacity: 1; }
+.bento-tile.is-touch-active::before,
+.skill-card.is-touch-active::before,
+.contact-tile.is-touch-active::before { opacity: 1; }
 
-.bento-tile > *, .skill-card > *, .contact-tile > *, .project-chapter > *, .cert-card > * { position: relative; z-index: 1; }
+.bento-tile > *, .skill-card > *, .contact-tile > * { position: relative; z-index: 1; }
 
 /* ==========================================================================
    6. BENTO GRID ("AT A GLANCE")
@@ -1219,18 +1213,36 @@ dialog.apple-quicklook-sheet::backdrop { background: rgba(0, 0, 0, 0.65); backdr
 }
 
 @media (max-width: 640px) {
-  .section { padding: clamp(48px, 9vw, 72px) 0; }
+  .container { padding: 0 16px; }
+  .site-header {
+    top: calc(8px + env(safe-area-inset-top, 0px));
+    width: calc(100% - 18px);
+    height: 50px;
+    margin-top: calc(8px + env(safe-area-inset-top, 0px));
+  }
+  .mobile-nav {
+    width: min(320px, 88vw);
+    padding: calc(70px + env(safe-area-inset-top, 0px)) 20px calc(28px + env(safe-area-inset-bottom, 0px));
+    -webkit-overflow-scrolling: touch;
+  }
+  .mobile-nav-link { padding: 12px 14px; font-size: 1rem; }
+  .mobile-lang-btn { min-height: 38px; display: flex; align-items: center; }
+
+  .hero-section { padding: 28px 0 40px; }
+  .hero-stage-card { padding: 18px 16px; gap: 20px; border-radius: var(--radius-lg); }
+  .stage-metrics-strip { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stage-specs-row { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .stage-specs-row .stage-spec-tile:last-child { grid-column: 1 / -1; }
+
+  .section { padding: 52px 0; }
   .section-header { margin-bottom: 28px; }
-  .section-title { font-size: clamp(1.75rem, 7vw, 2.35rem); }
-  .site-header { top: calc(8px + env(safe-area-inset-top, 0px)); width: calc(100% - 16px); margin-top: 8px; }
-  .mobile-nav { padding: calc(68px + env(safe-area-inset-top, 0px)) 20px calc(28px + env(safe-area-inset-bottom, 0px)); overscroll-behavior-y: contain; }
-  .ai-messages-container { overscroll-behavior-y: contain; }
-  dialog.apple-quicklook-sheet { width: calc(100% - 16px); max-height: 88dvh; overscroll-behavior-y: contain; }
+  .section-title { font-size: clamp(1.75rem, 7.5vw, 2.25rem); margin-bottom: 10px; }
+  .section-subtitle { font-size: 0.95rem; }
 
   .audio-label, .ai-btn-text { display: none; }
-  .audio-pill-btn, .ai-assistant-pill-btn { padding: 0 12px; height: 44px; min-width: 44px; }
-  .audio-controller-wrap { left: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
-  .ai-assistant-trigger-wrap { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+  .audio-pill-btn, .ai-assistant-pill-btn { padding: 0 13px; height: 44px; min-width: 44px; justify-content: center; }
+  .audio-controller-wrap { left: 14px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+  .ai-assistant-trigger-wrap { right: 14px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
   .ai-assistant-modal {
     left: 12px;
     right: 12px;
@@ -1239,69 +1251,84 @@ dialog.apple-quicklook-sheet::backdrop { background: rgba(0, 0, 0, 0.65); backdr
     height: min(520px, calc(100dvh - 96px - env(safe-area-inset-bottom, 0px)));
   }
   .ai-user-input { font-size: 16px; }
+  .ai-prompt-chip { padding: 7px 12px; font-size: 0.76rem; }
 
-  .nav-container { padding: 0 10px 0 12px; gap: 6px; }
+  .nav-container { padding: 0 10px 0 12px; gap: 8px; }
+  .theme-toggle-btn, .menu-toggle { min-width: 36px; min-height: 36px; }
+  .lang-btn { min-height: 36px; padding: 0 10px; }
   .brand-tag { display: none; }
-  .theme-toggle-btn, .lang-btn, .menu-toggle { min-height: 36px; }
 
-  .hero-section { padding: 28px 0 40px; }
-  .hero-title { font-size: clamp(2.1rem, 9.5vw, 3rem); line-height: 1.06; }
-  .hero-stage-card { padding: 18px; gap: 20px; border-radius: var(--radius-lg); }
-  .hero-cta-group { width: 100%; flex-direction: column; align-items: stretch; }
+  .hero-cta-group { width: 100%; flex-direction: column; align-items: stretch; gap: 10px; }
   .hero-cta-group .btn, .hero-cta-group .btn-chevron-link { justify-content: center; min-height: 46px; }
-  .stage-metrics-strip { grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
   .stage-resume-strip { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .stage-resume-strip .btn { width: 100%; min-height: 44px; justify-content: center; }
 
   .project-filter-bar {
     flex-wrap: nowrap;
     overflow-x: auto;
     max-width: 100%;
+    width: 100%;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
   }
   .project-filter-bar::-webkit-scrollbar { display: none; }
-  .filter-tab { flex-shrink: 0; white-space: nowrap; min-height: 38px; }
+  .filter-tab { flex-shrink: 0; white-space: nowrap; min-height: 38px; display: inline-flex; align-items: center; }
+  .media-tab { min-height: 34px; display: inline-flex; align-items: center; }
+  .quicklook-trigger-btn { min-height: 42px; width: 100%; justify-content: center; }
 
-  .win11-btn { width: 28px; }
   .project-media-wrap { padding: 12px; }
-  .project-card-content { padding: 16px 16px 18px; gap: 10px; }
-  .project-micro-specs { gap: 8px 10px; }
-  .chapter-actions-row .quicklook-trigger-btn { width: 100%; justify-content: center; min-height: 44px; }
+  .project-card-content { padding: 18px 16px 20px; gap: 10px; }
+  .project-micro-specs { gap: 8px 12px; }
 
-  .skills-items-list { grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; }
+  .skills-items-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .skill-card { padding: 14px; }
-  .spec-sheet-entries { padding-left: 18px; }
-  .edu-spec-entry::before { left: -24px; }
-  .cert-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
-  .cert-info { padding: 12px; }
-  .gallery-event-block + .gallery-event-block { margin-top: 32px; padding-top: 28px; }
-  .gallery-event-desc { font-size: 0.875rem; margin-bottom: 16px; }
-  .workshop-gallery-grid { gap: 12px; }
-  .contact-cta-card { padding: 24px 18px; border-radius: var(--radius-lg); }
-  .contact-channels-grid { grid-template-columns: 1fr; }
-  .contact-tile { min-width: 0; padding: 14px; }
-  .tile-val { overflow-wrap: anywhere; }
-  .footer-bottom-row { flex-direction: column; align-items: flex-start; gap: 12px; }
-  .site-footer { padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)); }
+  .skill-group-bento { padding: 18px 14px; }
 
-  .site-toast-container { left: 12px; right: 12px; top: calc(66px + env(safe-area-inset-top, 0px)); }
+  .spec-sheet-entries { padding-left: 16px; }
+  .edu-spec-entry::before { left: -22px; }
+
+  .cert-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .cert-info { padding: 11px 12px; }
+  .cert-header-meta { flex-wrap: wrap; gap: 4px; }
+  .cert-title { font-size: 0.875rem; }
+
+  .gallery-event-block + .gallery-event-block { margin-top: 32px; padding-top: 26px; }
+  .gallery-hover-overlay { padding: 12px; }
+  .gallery-hover-caption { font-size: 0.78rem; }
+
+  .contact-cta-card { padding: 24px 18px; border-radius: var(--radius-lg); }
+  .contact-header-content { margin-bottom: 24px; }
+  .contact-channels-grid { grid-template-columns: 1fr; gap: 10px; }
+  .contact-tile { min-width: 0; padding: 14px 16px; gap: 12px; }
+  .tile-val { overflow-wrap: anywhere; font-size: 0.875rem; }
+
+  .site-footer { padding: 32px 0 calc(84px + env(safe-area-inset-bottom, 0px)); }
+  .footer-bottom-row { justify-content: space-between; gap: 12px; }
+  .back-to-top-btn { min-height: 36px; padding: 6px 16px; }
+
+  dialog.apple-quicklook-sheet { width: calc(100vw - 20px); max-height: 86dvh; border-radius: var(--radius-lg); }
+  .sheet-header { padding: 14px 16px; }
+  .sheet-body { padding: 16px; -webkit-overflow-scrolling: touch; }
+  .spec-row { flex-direction: column; gap: 2px; }
+  .spec-value { text-align: left; }
+
+  .site-toast-container { left: 12px; right: 12px; top: calc(68px + env(safe-area-inset-top, 0px)); }
   .site-toast { width: 100%; }
 
-  .lightbox-dialog { width: calc(100% - 16px); }
+  .lightbox-dialog { width: calc(100% - 16px); max-height: 92dvh; }
   .lightbox-stage { position: relative; gap: 0; }
-  .lightbox-nav-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 42px; height: 42px; background: rgba(0, 0, 0, 0.6); }
-  .lightbox-nav-btn.prev-btn { left: 8px; }
-  .lightbox-nav-btn.next-btn { right: 8px; }
+  .lightbox-nav-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 40px; height: 40px; background: rgba(0, 0, 0, 0.6); }
+  .lightbox-nav-btn.prev-btn { left: 6px; }
+  .lightbox-nav-btn.next-btn { right: 6px; }
+  .lightbox-zoom-toggle-btn, .lightbox-close-btn { width: 40px; height: 40px; }
 
   .last-updated-popup-card { padding: 24px 18px 20px; }
   .last-updated-ok-btn { width: 100%; min-height: 44px; }
 }
 
-@media (hover: none) {
-  .gallery-hover-overlay { opacity: 1; padding: 14px; background: linear-gradient(to top, rgba(0, 0, 0, 0.66) 0%, transparent 48%); }
-  .cert-zoom-overlay { opacity: 0; }
-  .cert-image-frame.is-touch-hover .cert-zoom-overlay,
-  .project-main-image-frame.is-touch-hover .zoom-cue { opacity: 1; transform: translateY(0); }
+@media (max-width: 390px) {
+  .stage-metrics-strip { grid-template-columns: 1fr; }
+  .skills-items-list, .cert-grid { grid-template-columns: 1fr; }
 }
 
 /* ==========================================================================
@@ -1380,8 +1407,7 @@ dialog.apple-quicklook-sheet::backdrop { background: rgba(0, 0, 0, 0.65); backdr
   background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.08) 50%, transparent 65%);
   transform: translateX(-110%); transition: transform 0.75s var(--ease-apple);
 }
-.project-chapter:hover .win11-window-bezel::before,
-.project-chapter.is-touch-hover .win11-window-bezel::before { transform: translateX(110%); }
+.project-chapter:hover .win11-window-bezel::before { transform: translateX(110%); }
 .capability-card:nth-child(1) .topic-icon-wrap { background: rgba(41, 151, 255, 0.18); color: #2997ff; }
 .capability-card:nth-child(2) .topic-icon-wrap { background: rgba(100, 210, 255, 0.18); color: #64d2ff; }
 .capability-card:nth-child(3) .topic-icon-wrap { background: rgba(255, 159, 10, 0.18); color: #ff9f0a; }
@@ -1397,10 +1423,10 @@ dialog.apple-quicklook-sheet::backdrop { background: rgba(0, 0, 0, 0.65); backdr
     backdrop-filter: blur(12px) saturate(150%);
     -webkit-backdrop-filter: blur(12px) saturate(150%);
   }
-  .bento-tile:not(.is-touch-hover),
-  .cert-card:not(.is-touch-hover),
-  .skill-card:not(.is-touch-hover) {
-    transform: none;
+  .bento-tile,
+  .cert-card,
+  .skill-card {
+    transform: none !important;
   }
   .aurora-orb {
     opacity: 0.12;
@@ -1409,128 +1435,54 @@ dialog.apple-quicklook-sheet::backdrop { background: rgba(0, 0, 0, 0.65); backdr
 }
 
 /* ==========================================================================
-   15. UNIVERSAL HOVER & MOBILE TOUCH-HOVER MICRO-INTERACTIONS (APPLE SPRING)
+   15. UNIVERSAL HOVER MICRO-INTERACTIONS (APPLE SPRING FEEL)
    ========================================================================== */
-.nav-brand,
-.nav-link,
-.theme-toggle-btn,
-.lang-btn,
-.nav-cta-btn,
-.lang-option,
-.mobile-lang-btn,
-.mobile-nav-link,
-.hero-eyebrow-pill,
-.stage-status-pill,
-.stage-metrics-strip > div,
-.stage-spec-tile,
-.domain-pill,
-.capability-card,
-.topic-icon-wrap,
-.filter-tab,
-.media-tab,
-.project-badge,
-.spec-pill,
-.skill-group-bento,
-.skill-icon-wrap,
-.skill-badge-tag,
-.edu-spec-entry,
-.gallery-item,
-.contact-tile,
-.contact-icon-box,
-.tile-arrow,
-.contact-cta-card,
-.footer-nav-links a,
-.back-to-top-btn,
-.domain-marquee-item,
-.ai-prompt-chip,
-.ai-action-btn,
-.ai-ctrl-btn,
-.ai-send-btn,
-.lightbox-zoom-toggle-btn,
-.lightbox-close-btn,
-.lightbox-nav-btn,
-.sheet-close-btn,
-.last-updated-popup-badge,
-.audio-pill-btn,
-.ai-assistant-pill-btn,
-.btn-primary,
-.btn-secondary,
-.quicklook-trigger-btn {
-  transition: transform 0.26s var(--ease-apple), box-shadow 0.26s var(--ease-apple), border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
-}
-
-.brand-logo-mark { transition: transform 0.3s var(--ease-apple), box-shadow 0.3s var(--ease-apple); }
-.hero-portrait-frame .profile-img { transition: transform 0.5s var(--ease-apple); }
-
-/* Mobile & Touch-Device Active/Touch-Hover Animations (.is-touch-hover) */
-.nav-brand.is-touch-hover { transform: translateY(-1px) scale(1.03); }
-.nav-brand.is-touch-hover .brand-logo-mark { transform: rotate(-8deg) scale(1.1); box-shadow: 0 4px 16px rgba(41, 151, 255, 0.55); }
-.nav-link.is-touch-hover,
-.lang-btn.is-touch-hover,
-.nav-cta-btn.is-touch-hover,
-.mobile-lang-btn.is-touch-hover { transform: scale(0.96); background: var(--bg-pill-hover); }
-.mobile-nav-link.is-touch-hover { transform: translateX(6px); background: var(--accent-soft); color: var(--accent); }
-.theme-toggle-btn.is-touch-hover { transform: scale(1.08); border-color: var(--accent); }
-.theme-toggle-btn.is-touch-hover svg { transform: rotate(22deg) scale(1.1); transition: transform 0.3s var(--ease-apple); }
-.lang-option.is-touch-hover { transform: translateX(4px); background: var(--bg-pill); }
-
-.btn-primary.is-touch-hover,
-.quicklook-trigger-btn.is-touch-hover,
-.audio-pill-btn.is-touch-hover,
-.ai-assistant-pill-btn.is-touch-hover { transform: scale(0.96); box-shadow: 0 10px 26px rgba(41, 151, 255, 0.4); }
-.btn-secondary.is-touch-hover { transform: scale(0.96); background: var(--bg-pill-hover); }
-
-.hero-eyebrow-pill.is-touch-hover,
-.stage-status-pill.is-touch-hover { transform: translateY(-2px) scale(1.03); border-color: var(--accent); box-shadow: 0 6px 20px rgba(41, 151, 255, 0.18); }
-.hero-stage-card.is-touch-hover { transform: translateY(-2px) scale(0.995); border-color: var(--hairline-strong); }
-.hero-portrait-frame.is-touch-hover .profile-img { transform: scale(1.04); }
-.stage-metrics-strip > div.is-touch-hover,
-.stage-spec-tile.is-touch-hover { transform: translateY(-3px) scale(1.03); border-color: var(--accent); box-shadow: 0 8px 22px rgba(41, 151, 255, 0.18); }
-.domain-pill.is-touch-hover { transform: translateY(-2px) scale(1.04); background: var(--accent-soft); color: var(--accent); border-color: rgba(41, 151, 255, 0.35); }
-.capability-card.is-touch-hover { transform: translateY(-3px) scale(1.015); border-color: var(--accent); box-shadow: var(--card-hover-shadow); }
-.capability-card.is-touch-hover .topic-icon-wrap { transform: scale(1.14) rotate(-5deg); }
-.bento-tile.is-touch-hover { transform: translateY(-3px) scale(1.008); border-color: var(--accent); box-shadow: var(--card-hover-shadow); }
-
-.filter-tab.is-touch-hover,
-.media-tab.is-touch-hover { transform: scale(1.05); }
-.project-chapter.is-touch-hover { transform: translateY(-3px) scale(1.008); border-color: var(--accent); box-shadow: var(--specular-top), var(--card-hover-shadow); }
-.project-chapter.is-touch-hover .project-img { transform: scale(1.03); }
-.project-badge.is-touch-hover { transform: scale(1.06); }
-.spec-pill.is-touch-hover { transform: translateY(-2px); }
-.spec-pill.is-touch-hover .spec-pill-val { color: var(--accent); }
-
-.skill-group-bento.is-touch-hover { border-color: var(--hairline-strong); box-shadow: var(--specular-top), var(--card-hover-shadow); }
-.skill-card.is-touch-hover { transform: translateY(-3px) scale(1.02); border-color: var(--accent); box-shadow: 0 10px 26px rgba(41, 151, 255, 0.16); }
-.skill-card.is-touch-hover .skill-icon-wrap { transform: scale(1.14) rotate(-5deg); }
-.skill-badge-tag.is-touch-hover { transform: scale(1.06); }
-
-.edu-spec-entry.is-touch-hover { transform: translateX(5px); border-bottom-color: var(--accent); }
-.cert-card.is-touch-hover { transform: translateY(-4px) scale(1.015); border-color: var(--accent); box-shadow: var(--card-hover-shadow); }
-.cert-card.is-touch-hover .cert-img { transform: scale(1.04); }
-.gallery-item.is-touch-hover { transform: translateY(-4px) scale(1.012); border-color: var(--accent); box-shadow: var(--card-hover-shadow); }
-.gallery-item.is-touch-hover .gallery-img { transform: scale(1.045); }
-
-.contact-tile.is-touch-hover { transform: translateY(-3px) scale(1.012); border-color: var(--accent); box-shadow: var(--card-hover-shadow); }
-.contact-tile.is-touch-hover .contact-icon-box { transform: scale(1.12) rotate(-4deg); background: var(--accent); color: #ffffff; }
-.contact-tile.is-touch-hover .tile-arrow { transform: translateX(4px); color: var(--accent); }
-.contact-cta-card.is-touch-hover { transform: translateY(-2px); border-color: var(--hairline-strong); }
-
-.footer-nav-links a.is-touch-hover { transform: translateX(4px); color: var(--accent); }
-.back-to-top-btn.is-touch-hover { transform: translateY(-2px) scale(1.05); background: var(--bg-pill-hover); }
-.ai-prompt-chip.is-touch-hover,
-.ai-action-btn.is-touch-hover,
-.ai-ctrl-btn.is-touch-hover,
-.ai-send-btn:not(:disabled).is-touch-hover { transform: scale(1.06); }
-.lightbox-zoom-toggle-btn.is-touch-hover,
-.lightbox-close-btn.is-touch-hover,
-.lightbox-nav-btn.is-touch-hover,
-.sheet-close-btn.is-touch-hover { transform: scale(1.1); background: rgba(255, 255, 255, 0.24); }
-.last-updated-popup-card.is-touch-hover .last-updated-popup-badge { transform: scale(1.08) rotate(-4deg); }
-
 @media (hover: hover) and (pointer: fine) {
+  .nav-brand,
+  .nav-link,
+  .theme-toggle-btn,
+  .lang-btn,
+  .nav-cta-btn,
+  .lang-option,
+  .hero-eyebrow-pill,
+  .stage-status-pill,
+  .stage-metrics-strip > div,
+  .stage-spec-tile,
+  .domain-pill,
+  .capability-card,
+  .topic-icon-wrap,
+  .filter-tab,
+  .media-tab,
+  .project-badge,
+  .spec-pill,
+  .skill-group-bento,
+  .skill-icon-wrap,
+  .skill-badge-tag,
+  .edu-spec-entry,
+  .gallery-item,
+  .contact-tile,
+  .contact-icon-box,
+  .tile-arrow,
+  .contact-cta-card,
+  .footer-nav-links a,
+  .back-to-top-btn,
+  .domain-marquee-item,
+  .ai-prompt-chip,
+  .ai-action-btn,
+  .ai-ctrl-btn,
+  .ai-send-btn,
+  .lightbox-zoom-toggle-btn,
+  .lightbox-close-btn,
+  .lightbox-nav-btn,
+  .sheet-close-btn,
+  .last-updated-popup-badge {
+    transition: transform 0.28s var(--ease-apple), box-shadow 0.28s var(--ease-apple), border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease;
+  }
+
   /* Header & Navigation */
   .nav-brand:hover { transform: translateY(-1px) scale(1.03); }
   .nav-brand:hover .brand-logo-mark { transform: rotate(-8deg) scale(1.1); box-shadow: 0 4px 16px rgba(41, 151, 255, 0.55); }
+  .brand-logo-mark { transition: transform 0.3s var(--ease-apple), box-shadow 0.3s var(--ease-apple); }
   .nav-link:hover { transform: translateY(-1px) scale(1.04); }
   .theme-toggle-btn:hover { transform: translateY(-1px) scale(1.08); border-color: var(--accent); }
   .theme-toggle-btn:hover svg { transform: rotate(22deg) scale(1.1); transition: transform 0.3s var(--ease-apple); }
@@ -1540,6 +1492,7 @@ dialog.apple-quicklook-sheet::backdrop { background: rgba(0, 0, 0, 0.65); backdr
   /* Hero & About */
   .hero-eyebrow-pill:hover, .stage-status-pill:hover { transform: translateY(-2px) scale(1.03); border-color: var(--accent); box-shadow: 0 6px 20px rgba(41, 151, 255, 0.18); }
   .hero-stage-card:hover { transform: translateY(-3px); border-color: var(--hairline-strong); }
+  .hero-portrait-frame .profile-img { transition: transform 0.55s var(--ease-apple); }
   .hero-portrait-frame:hover .profile-img { transform: scale(1.04); }
   .stage-metrics-strip > div:hover,
   .stage-spec-tile:hover { transform: translateY(-3px) scale(1.02); border-color: var(--accent); box-shadow: 0 8px 24px rgba(41, 151, 255, 0.14); }
@@ -1577,4 +1530,166 @@ dialog.apple-quicklook-sheet::backdrop { background: rgba(0, 0, 0, 0.65); backdr
   .lightbox-nav-btn:hover,
   .sheet-close-btn:hover { transform: scale(1.1); background: rgba(255, 255, 255, 0.24); }
   .last-updated-popup-card:hover .last-updated-popup-badge { transform: scale(1.08) rotate(-4deg); }
+}
+
+/* ==========================================================================
+   16. MOBILE TOUCH HOVER & SPRING TAP EFFECTS
+   ========================================================================== */
+@media (hover: none), (pointer: coarse) {
+  .nav-brand,
+  .nav-link,
+  .theme-toggle-btn,
+  .lang-btn,
+  .nav-cta-btn,
+  .lang-option,
+  .mobile-nav-link,
+  .mobile-lang-btn,
+  .mobile-theme-toggle-btn,
+  .hero-eyebrow-pill,
+  .stage-status-pill,
+  .stage-metrics-strip > div,
+  .stage-spec-tile,
+  .domain-pill,
+  .capability-card,
+  .topic-icon-wrap,
+  .bento-tile,
+  .project-chapter,
+  .filter-tab,
+  .media-tab,
+  .project-badge,
+  .spec-pill,
+  .skill-group-bento,
+  .skill-card,
+  .skill-icon-wrap,
+  .skill-badge-tag,
+  .edu-spec-entry,
+  .cert-card,
+  .gallery-item,
+  .contact-tile,
+  .contact-icon-box,
+  .tile-arrow,
+  .btn,
+  .btn-chevron-link,
+  .quicklook-trigger-btn,
+  .audio-pill-btn,
+  .ai-assistant-pill-btn,
+  .ai-prompt-chip,
+  .ai-action-btn,
+  .ai-ctrl-btn,
+  .ai-send-btn,
+  .footer-nav-links a,
+  .back-to-top-btn,
+  .lightbox-zoom-toggle-btn,
+  .lightbox-close-btn,
+  .lightbox-nav-btn,
+  .sheet-close-btn,
+  .last-updated-close-btn {
+    transition: transform 0.24s var(--ease-apple), box-shadow 0.24s var(--ease-apple), border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  }
+
+  /* Interactive Cards: Lift + Glow + Spotlight under thumb */
+  .bento-tile.is-touch-active,
+  .bento-tile:active,
+  .skill-card.is-touch-active,
+  .skill-card:active,
+  .cert-card.is-touch-active,
+  .cert-card:active,
+  .project-chapter.is-touch-active,
+  .project-chapter:active,
+  .gallery-item.is-touch-active,
+  .gallery-item:active,
+  .contact-tile.is-touch-active,
+  .contact-tile:active,
+  .capability-card.is-touch-active,
+  .capability-card:active,
+  .stage-metrics-strip > div.is-touch-active,
+  .stage-metrics-strip > div:active,
+  .stage-spec-tile.is-touch-active,
+  .stage-spec-tile:active {
+    transform: translateY(-3px) scale(0.985) !important;
+    border-color: var(--accent) !important;
+    box-shadow: var(--specular-top), 0 12px 28px rgba(41, 151, 255, 0.2) !important;
+  }
+
+  /* Subtle image zoom + Win11 bezel sheen on touch */
+  .project-chapter.is-touch-active .win11-window-bezel::before { transform: translateX(110%); }
+  .project-chapter.is-touch-active .project-img,
+  .cert-card.is-touch-active .cert-img,
+  .gallery-item.is-touch-active .gallery-img,
+  .hero-portrait-frame.is-touch-active .profile-img { transform: scale(1.04); }
+
+  /* Icon pop & accent highlight on touch */
+  .capability-card.is-touch-active .topic-icon-wrap,
+  .skill-card.is-touch-active .skill-icon-wrap,
+  .nav-brand.is-touch-active .brand-logo-mark {
+    transform: scale(1.12) rotate(-5deg);
+  }
+  .contact-tile.is-touch-active .contact-icon-box,
+  .contact-tile:active .contact-icon-box {
+    transform: scale(1.1) rotate(-4deg);
+    background: var(--accent);
+    color: #ffffff;
+  }
+  .contact-tile.is-touch-active .tile-arrow { transform: translateX(4px); color: var(--accent); }
+  .capability-card.is-touch-active .apple-plus-badge { background: var(--accent); color: #ffffff; transform: scale(1.08); }
+  .spec-pill.is-touch-active .spec-pill-val { color: var(--accent); }
+
+  /* Education entry nudge */
+  .edu-spec-entry.is-touch-active,
+  .edu-spec-entry:active { transform: translateX(5px); border-bottom-color: var(--accent); }
+
+  /* Pills, Badges, Chips & Nav Items */
+  .nav-brand.is-touch-active,
+  .nav-link.is-touch-active,
+  .theme-toggle-btn.is-touch-active,
+  .lang-btn.is-touch-active,
+  .nav-cta-btn.is-touch-active,
+  .hero-eyebrow-pill.is-touch-active,
+  .stage-status-pill.is-touch-active,
+  .domain-pill.is-touch-active,
+  .filter-tab.is-touch-active,
+  .media-tab.is-touch-active,
+  .project-badge.is-touch-active,
+  .skill-badge-tag.is-touch-active,
+  .ai-prompt-chip.is-touch-active,
+  .ai-action-btn.is-touch-active,
+  .back-to-top-btn.is-touch-active,
+  .nav-link:active,
+  .theme-toggle-btn:active,
+  .lang-btn:active,
+  .filter-tab:active,
+  .media-tab:active,
+  .ai-prompt-chip:active,
+  .ai-action-btn:active,
+  .back-to-top-btn:active {
+    transform: scale(0.95);
+    border-color: var(--accent);
+    box-shadow: 0 4px 16px rgba(41, 151, 255, 0.22);
+  }
+  .domain-pill.is-touch-active { background: var(--accent-soft); color: var(--accent); }
+  .theme-toggle-btn.is-touch-active svg { transform: rotate(22deg) scale(1.1); transition: transform 0.3s var(--ease-apple); }
+  .mobile-nav-link.is-touch-active,
+  .mobile-nav-link:active,
+  .footer-nav-links a.is-touch-active,
+  .footer-nav-links a:active { transform: translateX(4px); color: var(--accent); }
+
+  /* Primary/Floating Buttons */
+  .btn.is-touch-active,
+  .btn:active,
+  .btn-chevron-link.is-touch-active,
+  .btn-chevron-link:active,
+  .quicklook-trigger-btn.is-touch-active,
+  .quicklook-trigger-btn:active,
+  .audio-pill-btn.is-touch-active,
+  .audio-pill-btn:active,
+  .ai-assistant-pill-btn.is-touch-active,
+  .ai-assistant-pill-btn:active,
+  .lightbox-zoom-toggle-btn.is-touch-active,
+  .lightbox-close-btn.is-touch-active,
+  .lightbox-nav-btn.is-touch-active,
+  .sheet-close-btn.is-touch-active,
+  .last-updated-close-btn.is-touch-active {
+    transform: scale(0.94) !important;
+    filter: brightness(1.08);
+  }
 }

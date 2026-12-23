@@ -2621,97 +2621,91 @@ const handleSearch = debounce((query) => {
     });
   }
 
-  /* ==========================================================================
-     18. MOBILE TOUCH-HOVER ENGINE (SMOOTH SPRING FEEDBACK WITHOUT STUCK HOVER)
-     ========================================================================== */
-  if (!reducedMotionTilt && ('ontouchstart' in window || navigator.maxTouchPoints > 0)) {
-    const TOUCH_HOVER_SELECTOR = [
-      '.nav-brand', '.nav-link', '.theme-toggle-btn', '.lang-btn', '.nav-cta-btn',
-      '.lang-option', '.mobile-lang-btn', '.mobile-nav-link',
-      '.btn-primary', '.btn-secondary', '.quicklook-trigger-btn',
-      '.hero-eyebrow-pill', '.stage-status-pill', '.hero-portrait-frame',
-      '.stage-metrics-strip > div', '.stage-spec-tile',
-      '.domain-pill', '.capability-card', '.bento-tile',
-      '.filter-tab', '.media-tab', '.project-badge', '.spec-pill',
-      '.project-main-image-frame', '.project-chapter',
-      '.skill-card', '.skill-badge-tag', '.skill-group-bento',
-      '.edu-spec-entry', '.cert-image-frame', '.cert-card',
-      '.gallery-item', '.contact-tile', '.contact-cta-card',
-      '.footer-nav-links a', '.back-to-top-btn',
-      '.audio-pill-btn', '.ai-assistant-pill-btn',
-      '.ai-prompt-chip', '.ai-action-btn', '.ai-ctrl-btn', '.ai-send-btn',
-      '.lightbox-zoom-toggle-btn', '.lightbox-close-btn', '.lightbox-nav-btn',
-      '.sheet-close-btn', '.last-updated-popup-card'
-    ].join(', ');
+  // Interactive Mobile Touch Hover & Spotlight Engine (scroll-safe)
+  const TOUCH_HOVER_SELECTOR = [
+    '.nav-brand', '.nav-link', '.theme-toggle-btn', '.lang-btn', '.nav-cta-btn',
+    '.mobile-nav-link', '.mobile-lang-btn', '.mobile-theme-toggle-btn',
+    '.hero-eyebrow-pill', '.stage-status-pill', '.hero-portrait-frame',
+    '.stage-metrics-strip > div', '.stage-spec-tile', '.domain-pill',
+    '.capability-card', '.bento-tile', '.project-chapter', '.filter-tab',
+    '.media-tab', '.project-badge', '.spec-pill', '.skill-card',
+    '.skill-badge-tag', '.edu-spec-entry', '.cert-card', '.gallery-item',
+    '.contact-tile', '.btn', '.btn-chevron-link', '.quicklook-trigger-btn',
+    '.audio-pill-btn', '.ai-assistant-pill-btn', '.ai-prompt-chip',
+    '.ai-action-btn', '.ai-ctrl-btn', '.ai-send-btn', '.footer-nav-links a',
+    '.back-to-top-btn', '.lightbox-zoom-toggle-btn', '.lightbox-close-btn',
+    '.lightbox-nav-btn', '.sheet-close-btn', '.last-updated-close-btn'
+  ].join(', ');
 
-    let activeTouchEls = [];
-    let touchClearTimer = null;
+  if (!reducedMotionTilt && ('ontouchstart' in window || navigator.maxTouchPoints > 0)) {
+    let activeTouchEl = null;
+    let touchReleaseTimer = null;
     let touchStartX = 0;
     let touchStartY = 0;
+    let touchScrolled = false;
 
     const clearTouchHover = () => {
-      if (touchClearTimer) {
-        clearTimeout(touchClearTimer);
-        touchClearTimer = null;
+      if (touchReleaseTimer) {
+        clearTimeout(touchReleaseTimer);
+        touchReleaseTimer = null;
       }
-      if (activeTouchEls.length > 0) {
-        for (let i = 0; i < activeTouchEls.length; i++) {
-          activeTouchEls[i].classList.remove('is-touch-hover');
-        }
-        activeTouchEls = [];
+      if (activeTouchEl) {
+        activeTouchEl.classList.remove('is-touch-active');
+        activeTouchEl = null;
       }
-    };
-
-    const scheduleClearTouchHover = (delay = 190) => {
-      if (touchClearTimer) clearTimeout(touchClearTimer);
-      touchClearTimer = setTimeout(clearTouchHover, delay);
     };
 
     document.addEventListener('touchstart', (e) => {
+      const target = e.target && e.target.closest ? e.target.closest(TOUCH_HOVER_SELECTOR) : null;
+      if (!target) {
+        clearTouchHover();
+        return;
+      }
       const touch = e.touches && e.touches[0];
-      if (!touch || !e.target || !e.target.closest) return;
-
+      if (!touch) return;
       clearTouchHover();
       touchStartX = touch.clientX;
       touchStartY = touch.clientY;
+      touchScrolled = false;
+      activeTouchEl = target;
 
-      const primary = e.target.closest(TOUCH_HOVER_SELECTOR);
-      if (!primary) return;
-
-      const targets = [primary];
-      // Also illuminate enclosing card for nested spotlight/sheen feedback
-      const parentCard = primary.parentElement && primary.parentElement.closest('.project-chapter, .cert-card, .bento-tile, .skill-group-bento');
-      if (parentCard && parentCard !== primary) {
-        targets.push(parentCard);
+      if (target.matches('.bento-tile, .skill-card, .contact-tile, .cert-card, .project-chapter')) {
+        const rect = target.getBoundingClientRect();
+        target.style.setProperty('--mouse-x', `${(touch.clientX - rect.left).toFixed(0)}px`);
+        target.style.setProperty('--mouse-y', `${(touch.clientY - rect.top).toFixed(0)}px`);
       }
-
-      for (let i = 0; i < targets.length; i++) {
-        const el = targets[i];
-        const rect = el.getBoundingClientRect();
-        el.style.setProperty('--mouse-x', `${Math.round(touch.clientX - rect.left)}px`);
-        el.style.setProperty('--mouse-y', `${Math.round(touch.clientY - rect.top)}px`);
-        el.classList.add('is-touch-hover');
-      }
-      activeTouchEls = targets;
+      target.classList.add('is-touch-active');
     }, { passive: true });
 
     document.addEventListener('touchmove', (e) => {
-      if (activeTouchEls.length === 0) return;
+      if (!activeTouchEl) return;
       const touch = e.touches && e.touches[0];
       if (!touch) return;
-      const dx = touch.clientX - touchStartX;
-      const dy = touch.clientY - touchStartY;
-      if (dx * dx + dy * dy > 100) {
+      const dx = Math.abs(touch.clientX - touchStartX);
+      const dy = Math.abs(touch.clientY - touchStartY);
+      if (dx > 10 || dy > 10) {
+        touchScrolled = true;
         clearTouchHover();
       }
     }, { passive: true });
 
-    document.addEventListener('touchend', () => {
-      if (activeTouchEls.length > 0) scheduleClearTouchHover(190);
-    }, { passive: true });
+    const scheduleTouchRelease = () => {
+      if (!activeTouchEl) return;
+      if (touchScrolled) {
+        clearTouchHover();
+        return;
+      }
+      const el = activeTouchEl;
+      if (touchReleaseTimer) clearTimeout(touchReleaseTimer);
+      touchReleaseTimer = setTimeout(() => {
+        el.classList.remove('is-touch-active');
+        if (activeTouchEl === el) activeTouchEl = null;
+        touchReleaseTimer = null;
+      }, 280);
+    };
 
+    document.addEventListener('touchend', scheduleTouchRelease, { passive: true });
     document.addEventListener('touchcancel', clearTouchHover, { passive: true });
-    window.addEventListener('scroll', clearTouchHover, { passive: true });
   }
 
   console.log('⚡ Mugilan Saravana Perumal Engineering Portfolio initialized successfully with 9 languages and AI Assistant.');
