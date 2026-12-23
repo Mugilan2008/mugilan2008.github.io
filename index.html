@@ -33,7 +33,7 @@
   <script>!function(){try{var t=localStorage.getItem('mugilan_portfolio_theme_v3');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){}}();</script>
 
   <!-- Stylesheet (Apple Design System Overhaul) -->
-  <link rel="stylesheet" href="style.css?v=20261220_hover">
+  <link rel="stylesheet" href="style.css?v=20261223_ws">
 
   <!-- Google Fonts: Load Inter & JetBrains Mono non-blocking; regional Noto fonts load on demand -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1339,10 +1339,50 @@
         <div class="section-header reveal-on-scroll">
           <span class="section-eyebrow" data-i18n="gallery_tag">EXPERIENTIAL LEARNING</span>
           <h2 class="section-title" id="galleryHeading" data-i18n="gallery_heading">Beyond the Circuit</h2>
-          <p class="section-subtitle" data-i18n="gallery_subtitle">Immersive hands-on training and automotive electrification workshops.</p>
+          <p class="section-subtitle" data-i18n="gallery_subtitle">Immersive hands-on electrical, electronics, device testing, and automotive electrification workshops.</p>
         </div>
 
-        <div class="reveal-on-scroll">
+        <div class="gallery-event-block reveal-on-scroll">
+          <div class="gallery-header-badge">
+            <span class="ev-tag workshop-tag" data-i18n="gallery_ws_eee_tag">Electrical &amp; Electronics Workshop</span>
+            <h3 class="gallery-event-title" data-i18n="gallery_ws_eee_title">Basic Electrical &amp; Electronics Engineering and Testing of Electrical Devices</h3>
+          </div>
+          <p class="gallery-event-desc" data-i18n="gallery_ws_eee_desc">Hands-on workshop covering rectifier topologies, electrolytic capacitor &amp; relay testing, NPN/PNP transistor circuits, sensor modules, house wiring (MCB/RCCB &amp; inverter), multimeter diagnostics, and computer hardware assemblies.</p>
+
+          <div class="workshop-gallery-grid" id="eeeWorkshopGrid">
+            <div class="gallery-item workshop-item workshop-featured" data-lightbox="images/ws_eee_1.jpg" data-caption="Basic Electrical &amp; Electronics Workshop — Lecture on Types of Rectifiers and Testing of Electrolytic Capacitors" role="button" tabindex="0" aria-label="View Workshop Photo 1 in gallery modal">
+              <img src="images/ws_eee_1.jpg" alt="Workshop lecture session covering Types of Rectifier and Testing of Electrolytic Capacitor" class="gallery-img" width="1280" height="960" loading="lazy" decoding="async" data-fallback="gallery">
+              <div class="gallery-fallback-overlay"></div>
+              <div class="gallery-hover-overlay"><span class="gallery-hover-caption">Rectifiers &amp; Electrolytic Capacitor Testing</span></div>
+            </div>
+
+            <div class="gallery-item workshop-item workshop-featured" data-lightbox="images/ws_eee_3.jpg" data-caption="Basic Electrical &amp; Electronics Workshop — Hands-on Breadboard Relay, Transistor &amp; Automatic Street Light Circuit Testing" role="button" tabindex="0" aria-label="View Workshop Photo 2 in gallery modal">
+              <img src="images/ws_eee_3.jpg" alt="Hands-on breadboard testing of relays, NPN/PNP transistors, and automatic street light circuit" class="gallery-img" width="1280" height="960" loading="lazy" decoding="async" data-fallback="gallery">
+              <div class="gallery-fallback-overlay"></div>
+              <div class="gallery-hover-overlay"><span class="gallery-hover-caption">Breadboard, Relay &amp; Transistor Testing</span></div>
+            </div>
+
+            <div class="gallery-item workshop-item" data-lightbox="images/ws_eee_2.jpg" data-caption="Basic Electrical &amp; Electronics Workshop — House Wiring Trainer (MCB/RCCB, Meter &amp; Inverter) and Sensor Display Boards" role="button" tabindex="0" aria-label="View Workshop Photo 3 in gallery modal">
+              <img src="images/ws_eee_2.jpg" alt="House wiring trainer panel with MCB/RCCB, energy meter, inverter mockup, and sensor boards" class="gallery-img" width="1280" height="960" loading="lazy" decoding="async" data-fallback="gallery">
+              <div class="gallery-fallback-overlay"></div>
+              <div class="gallery-hover-overlay"><span class="gallery-hover-caption">House Wiring Panel &amp; Sensor Boards</span></div>
+            </div>
+
+            <div class="gallery-item workshop-item" data-lightbox="images/ws_eee_4.jpg" data-caption="Basic Electrical &amp; Electronics Workshop — Multimeter Diagnostics, Transformers, Relays &amp; Electronic Sensor Modules" role="button" tabindex="0" aria-label="View Workshop Photo 4 in gallery modal">
+              <img src="images/ws_eee_4.jpg" alt="Testing bench with digital multimeter, diodes, transformers, relays, and sensor modules" class="gallery-img" width="1280" height="960" loading="lazy" decoding="async" data-fallback="gallery">
+              <div class="gallery-fallback-overlay"></div>
+              <div class="gallery-hover-overlay"><span class="gallery-hover-caption">Multimeter &amp; Device Testing Bench</span></div>
+            </div>
+
+            <div class="gallery-item workshop-item" data-lightbox="images/ws_eee_5.jpg" data-caption="Basic Electrical &amp; Electronics Workshop — Disassembled Monitor Driver/SMPS &amp; Computer Hardware Trainer Board" role="button" tabindex="0" aria-label="View Workshop Photo 5 in gallery modal">
+              <img src="images/ws_eee_5.jpg" alt="Open-frame educational display of monitor driver boards, motherboard, SMPS, HDD, and optical drive" class="gallery-img" width="1280" height="960" loading="lazy" decoding="async" data-fallback="gallery">
+              <div class="gallery-fallback-overlay"></div>
+              <div class="gallery-hover-overlay"><span class="gallery-hover-caption">Monitor &amp; Computer Hardware Trainer</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-event-block reveal-on-scroll">
           <div class="gallery-header-badge">
             <span class="ev-tag" data-i18n="gallery_ev_tag">Electric Vehicle Training</span>
             <h3 class="gallery-event-title" data-i18n="gallery_event_title">5-Day EV Training Program by TVS Training &amp; Services</h3>

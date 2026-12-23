@@ -405,7 +405,10 @@ window.portfolioTranslations = window.translations = {
     // Gallery
     gallery_tag: "EXPERIENTIAL LEARNING",
     gallery_heading: "Beyond the Circuit",
-    gallery_subtitle: "Immersive hands-on training and automotive electrification workshops.",
+    gallery_subtitle: "Immersive hands-on electrical, electronics, device testing, and automotive electrification workshops.",
+    gallery_ws_eee_tag: "Electrical & Electronics Workshop",
+    gallery_ws_eee_title: "Basic Electrical & Electronics Engineering and Testing of Electrical Devices",
+    gallery_ws_eee_desc: "Hands-on workshop covering rectifier topologies, electrolytic capacitor & relay testing, NPN/PNP transistor circuits, sensor modules, house wiring (MCB/RCCB & inverter), multimeter diagnostics, and computer hardware assemblies.",
     gallery_ev_tag: "Electric Vehicle Training",
     gallery_event_title: "5-Day EV Training Program by TVS Training & Services",
     gallery_hover_text: "5-Day EV Training • TVS Training & Services",
