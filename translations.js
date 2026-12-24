@@ -83,24 +83,24 @@ window.portfolioTranslations = window.translations = {
 
     // About
     about_tag: "ABOUT",
-    about_statement: "Powering ideas from simulation to reality.",
-    about_heading: "Engineering with Curiosity. Building with Purpose.",
-    about_p1: "I’m an EEE student with a strong interest in power electronics, power converters, control systems, and sustainable energy applications. I enjoy designing circuits, experimenting with embedded systems, and learning how power conversion drives modern technology.",
-    about_p2: "I’ve worked on projects including DC-DC converter design, inverter optimization, and microcontroller-based switching systems. My goal is to become a power electronics engineer contributing to renewable energy, EV systems, or industrial drives.",
-    about_pill_re: "Renewable Energy",
+    about_statement: "Powering ideas from simulation to PCB and working hardware.",
+    about_heading: "Engineering with Curiosity. Building from Concept to Hardware.",
+    about_p1: "I’m a B.Tech Electrical & Electronics Engineering undergraduate at Sri Manakula Vinayagar Engineering College (2025–2029) specializing in power electronics, EV systems, and hardware design. I enjoy taking ideas end-to-end — from circuit simulation and control modeling to PCB layout and bench-tested prototypes.",
+    about_p2: "My hands-on work includes a 12.45 V to ~200 V DC-DC converter with live efficiency tracking (91.8%), a wireless EV charging prototype, PWM motor control hardware, and a custom KiCad boost converter PCB. Certified by Altium, MathWorks, Autodesk, TVS Training & Services, and freeCodeCamp, I’m seeking Power Electronics, EV Systems, Hardware, or Embedded Systems internships.",
+    about_pill_re: "Power Electronics",
     about_pill_ev: "EV Systems",
-    about_pill_id: "Industrial Drives",
-    about_pill_ct: "Converter Topologies",
+    about_pill_id: "PCB & Hardware Design",
+    about_pill_ct: "Embedded Control",
 
     // About Topics
     topic1_title: "Power Electronics",
-    topic1_desc: "DC-DC conversion topologies, PWM switching dynamics, semiconductor modeling, and high-efficiency power delivery.",
-    topic2_title: "Circuit Simulation",
-    topic2_desc: "LTspice waveform capture, transient analysis, steady-state verification, and device model troubleshooting.",
+    topic1_desc: "Buck, Boost, and 12.45 V → ~200 V step-up converters, PWM switching, Schottky rectification, and efficiency tracking.",
+    topic2_title: "Circuit Simulation & PCB",
+    topic2_desc: "LTspice transient & steady-state verification, Proteus prototyping, and PCB layout in Altium Designer & KiCad.",
     topic3_title: "MATLAB & Simulink",
-    topic3_desc: "Mathematical system modeling, closed-loop control dynamics, behavioral verification, and automated data plotting.",
-    topic4_title: "Embedded Systems",
-    topic4_desc: "Microcontroller switching systems, PWM gate driving, timing synchronization, and hardware interfacing.",
+    topic3_desc: "Closed-loop DC motor control, Simscape physical modeling, PI tuning, and disturbance-rejection validation.",
+    topic4_title: "Embedded & Hardware",
+    topic4_desc: "Microcontroller switching (C / Arduino), PWM motor drives, 16x2 LCD & Wi-Fi telemetry, and bench testing.",
 
     // Education
     edu_tag: "BACKGROUND",

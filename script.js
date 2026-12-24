@@ -125,7 +125,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const all = window.portfolioTranslations || window.translations;
     if (all && all[lang]) return;
     try {
-      await loadScriptOnce(`i18n/${lang}.js?v=20261223`);
+      await loadScriptOnce(`i18n/${lang}.js?v=20261224_about`);
     } catch (err) {
       await loadScriptOnce('translations.js?v=20261204_fast').catch(() => {});
     }
@@ -2450,10 +2450,10 @@ const handleSearch = debounce((query) => {
 
     // Interactive Capability Card '+' Sheet Trigger
     const capDetails = {
-      power: { ey: 'Core Domain 01', body: 'Design and simulation of Buck (12V -> 6V), Boost (5V -> 10V), and switching converter stages. Focus on PWM duty-cycle regulation, low-Vf Schottky rectification, inductor ripple sizing, and thermal management.' },
-      sim: { ey: 'Core Domain 02', body: 'Component-level SPICE transient and steady-state verification in LTspice. Covers IRFZ44N MOSFET gate-drive diagnostics, LC filter damping analysis, and switching waveform validation.' },
-      matlab: { ey: 'Core Domain 03', body: 'Closed-loop DC motor armature speed regulation in MATLAB/Simulink & Simscape. Tuned PI feedback controllers tested against step reference shifts and mechanical torque load disturbances.' },
-      embedded: { ey: 'Core Domain 04', body: 'Microcontroller hardware interfacing (C / Arduino MCU), high-frequency PWM timer generation, 16x2 LCD real-time telemetry, and dual-bay inductive Wireless Power Transfer control.' }
+      power: { ey: 'Core Domain 01', body: 'Design, simulation, and hardware testing of Buck (12V -> 6V), Boost (5V -> 10V), and high-gain 12.45V -> ~200V step-up converters (91.8% efficiency). Focus on PWM duty-cycle regulation, low-Vf Schottky rectification, and inductor sizing.' },
+      sim: { ey: 'Core Domain 02', body: 'SPICE transient and steady-state verification in LTspice plus virtual prototyping in Proteus, paired with schematic capture and 2-layer PCB layout in Altium Designer (Certified) and KiCad EDA.' },
+      matlab: { ey: 'Core Domain 03', body: 'Closed-loop DC motor armature speed regulation in MATLAB/Simulink & Simscape (MathWorks Certified). Tuned PI feedback controllers tested against step reference shifts and mechanical load disturbances.' },
+      embedded: { ey: 'Core Domain 04', body: 'Microcontroller hardware interfacing (C / Arduino MCU), PWM motor speed control, 16x2 LCD and Wi-Fi telemetry dashboards, dual-bay inductive EV Wireless Power Transfer, and hands-on multimeter device testing.' }
     };
     document.addEventListener('click', (e) => {
       const cap = e.target.closest('.capability-card');
