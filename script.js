@@ -125,7 +125,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const all = window.portfolioTranslations || window.translations;
     if (all && all[lang]) return;
     try {
-      await loadScriptOnce(`i18n/${lang}.js?v=20261224_about`);
+      await loadScriptOnce(`i18n/${lang}.js?v=20261224_sync`);
     } catch (err) {
       await loadScriptOnce('translations.js?v=20261204_fast').catch(() => {});
     }
@@ -1771,21 +1771,21 @@ const handleSearch = debounce((query) => {
       // Projects
       if (q.includes('project') || q.includes('simulation') || q.includes('buck') || q.includes('boost') || q.includes('kicad') || q.includes('pcb') || q.includes('dc motor') || q.includes('pwm') || q.includes('efficiency') || q.includes('200v') || q.includes('wireless') || q.includes('idea lab') || q.includes('showcase')) {
         return `
-          <p>Mugilan has developed <strong>8 core engineering projects &amp; case studies</strong>:</p>
+          <p>Mugilan has developed <strong>8 core engineering projects &amp; case studies</strong> (hardware prioritized):</p>
           <ul>
-            <li><strong>1. Buck Converter Simulation (LTspice):</strong> 12V→5V step-down with IRFZ44N MOSFET &amp; 1N5819 Schottky.</li>
-            <li><strong>2. Boost Converter Simulation (LTspice):</strong> 5V→10V step-up with 100 kHz PWM switching.</li>
-            <li><strong>3. Closed-Loop DC Motor Control (MATLAB/Simulink):</strong> PI-regulated speed loop with dynamic disturbance rejection.</li>
-            <li><strong>4. Boost Converter PCB Design in KiCad:</strong> Hardware step-up switching converter with MC34063AP, 1N5822 Schottky, 100µH choke, and custom 2-layer PCB.</li>
-            <li><strong>5. Smart Wireless EV Power Transfer (IDEA Lab):</strong> Contactless resonant inductive charging prototype with dual bays.</li>
-            <li><strong>6. PWM Controlled DC Motor (Hardware):</strong> Breadboard PWM motor speed controller powered by 9V DC supply with discrete drive stage.</li>
-            <li><strong>7. DC-DC Converter with Efficiency Tracking (Hardware):</strong> 12.45V→~200V step-up converter with 91.8% efficiency, 16x2 LCD, and Wi-Fi Power System Monitor.</li>
-            <li><strong>8. Multilingual Engineering Portfolio:</strong> 10-language web engineering system with interactive visuals &amp; audio.</li>
+            <li><strong>1. Boost Converter PCB Design in KiCad (Hardware):</strong> MC34063AP step-up switching regulator with 1N5822 Schottky, 100µH choke, and custom 2-layer PCB.</li>
+            <li><strong>2. Smart Wireless EV Power Transfer (IDEA Lab):</strong> Contactless resonant inductive charging prototype with Arduino MCU, 16x2 LCD telemetry, and dual bays.</li>
+            <li><strong>3. PWM Controlled DC Motor (Hardware):</strong> Breadboard PWM motor speed controller powered by a 9V DC supply with discrete drive stage.</li>
+            <li><strong>4. DC-DC Converter with Efficiency Tracking (Hardware):</strong> 12.45V→~200V (201.16V) step-up converter achieving 91.8% efficiency with 16x2 LCD &amp; Wi-Fi dashboard.</li>
+            <li><strong>5. Buck Converter Simulation (LTspice):</strong> 12V→6V step-down (25 kHz, 50% duty) with IRFZ44N MOSFET &amp; 1N5819 Schottky.</li>
+            <li><strong>6. Boost Converter Simulation (LTspice):</strong> 5V→10V step-up with 100 kHz PWM switching.</li>
+            <li><strong>7. Closed-Loop DC Motor Control (MATLAB/Simulink):</strong> PI-regulated speed loop with dynamic disturbance rejection.</li>
+            <li><strong>8. Multilingual Engineering Portfolio:</strong> 10-language web engineering system with interactive canvas waveforms &amp; audio.</li>
           </ul>
           <div class="ai-action-btn-group">
             <button class="ai-action-btn" data-action="scroll-projects">🚀 Jump to Projects</button>
-            <button class="ai-action-btn" data-action="filter-sim">⚡ Simulation</button>
             <button class="ai-action-btn" data-action="filter-hw">🔋 Hardware &amp; PCB</button>
+            <button class="ai-action-btn" data-action="filter-sim">⚡ Simulation</button>
           </div>
         `;
       }
@@ -1795,10 +1795,9 @@ const handleSearch = debounce((query) => {
         return `
           <p>Mugilan's <strong>Technical Skill Stack</strong>:</p>
           <ul>
-            <li><strong>Engineering &amp; Simulation:</strong> MATLAB &amp; Simulink <em>(Certified)</em>, LTspice, Autodesk Fusion 360 <em>(Certified)</em>, Proteus, KiCad, Altium Designer <em>(Certified)</em>.</li>
-            <li><strong>Programming:</strong> C Language, Python, Embedded C.</li>
-            <li><strong>Web Development:</strong> Semantic HTML5, Vanilla CSS3 Glassmorphism, Modern JavaScript ES6+.</li>
-            <li><strong>Database:</strong> Microsoft SQL Server (MSSQL).</li>
+            <li><strong>Engineering, PCB &amp; Simulation:</strong> Altium Designer <em>(Certified)</em>, KiCad, MATLAB, Simulink &amp; Simscape <em>(Certified)</em>, LTspice, Proteus, Autodesk Fusion 360 <em>(Certified)</em>.</li>
+            <li><strong>Programming &amp; Database:</strong> C, C++, Java, Python <em>(freeCodeCamp Certified)</em>, Embedded C, Microsoft SQL Server (MSSQL).</li>
+            <li><strong>Web Development:</strong> Semantic HTML5, Vanilla CSS3, Modern JavaScript ES6+.</li>
           </ul>
           <div class="ai-action-btn-group">
             <button class="ai-action-btn" data-action="scroll-skills">🛠 View Skills Section</button>
@@ -1848,11 +1847,25 @@ const handleSearch = debounce((query) => {
       }
 
       // About
-      if (q.includes('about') || q.includes('who is mugilan') || q.includes('bio') || q.includes('story') || q.includes('vision') || q.includes('interests')) {
+      if (q.includes('about') || q.includes('who is mugilan') || q.includes('bio') || q.includes('story') || q.includes('vision') || q.includes('interests') || q.includes('internship')) {
         return `
-          <p><strong>Mugilan Saravana Perumal</strong> is an aspiring Electrical &amp; Electronics Engineer passionate about power converters, sustainable energy, and electric vehicle drive systems.</p>
+          <p><strong>Mugilan Saravana Perumal</strong> is a B.Tech EEE undergraduate at Sri Manakula Vinayagar Engineering College (2025–2029) specializing in power electronics, EV systems, and PCB/hardware design. He has built a 12.45V→~200V DC-DC converter (91.8% efficiency), wireless EV charging prototype, PWM motor controller, and custom KiCad PCB, and is seeking Power Electronics, EV Systems, Hardware, or Embedded Systems internships.</p>
           <div class="ai-action-btn-group">
             <button class="ai-action-btn" data-action="scroll-about">📖 Read Full Story</button>
+          </div>
+        `;
+      }
+
+      // Workshops & Gallery
+      if (q.includes('workshop') || q.includes('gallery') || q.includes('tvs') || q.includes('training') || q.includes('photo') || q.includes('testing') || q.includes('multimeter')) {
+        return `
+          <p>Mugilan's hands-on workshops featured in the <strong>Gallery</strong>:</p>
+          <ul>
+            <li>🔧 <strong>Basic Electrical &amp; Electronics Engineering and Testing of Electrical Devices:</strong> Hands-on rectifier topologies, capacitor/relay testing, NPN/PNP circuits, house wiring (MCB/RCCB &amp; inverter), multimeter diagnostics, and computer hardware assemblies.</li>
+            <li>🚗 <strong>5-Day EV Training Program by TVS Training &amp; Services:</strong> Hands-on automotive electrification workshops and EV subsystem hardware training.</li>
+          </ul>
+          <div class="ai-action-btn-group">
+            <button class="ai-action-btn" data-action="scroll-gallery">📸 View Gallery</button>
           </div>
         `;
       }
@@ -2712,5 +2725,5 @@ const handleSearch = debounce((query) => {
     document.addEventListener('touchcancel', clearTouchHover, { passive: true });
   }
 
-  console.log('⚡ Mugilan Saravana Perumal Engineering Portfolio initialized successfully with 9 languages and AI Assistant.');
+  console.log('⚡ Mugilan Saravana Perumal Engineering Portfolio initialized successfully with 10 languages and AI Assistant.');
 });
