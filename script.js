@@ -125,7 +125,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const all = window.portfolioTranslations || window.translations;
     if (all && all[lang]) return;
     try {
-      await loadScriptOnce(`i18n/${lang}.js?v=20261226_clean`);
+      await loadScriptOnce(`i18n/${lang}.js?v=20261226_fullsync`);
     } catch (err) {
       await loadScriptOnce('translations.js?v=20261204_fast').catch(() => {});
     }
@@ -1778,9 +1778,9 @@ const handleSearch = debounce((query) => {
             <li><strong>3. PWM Controlled DC Motor (Hardware):</strong> Breadboard PWM motor speed controller powered by a 9V DC supply with discrete drive stage.</li>
             <li><strong>4. DC-DC Converter with Efficiency Tracking (Hardware):</strong> 12.45V→~200V (201.16V) step-up converter achieving 91.8% efficiency with 16x2 LCD &amp; Wi-Fi dashboard.</li>
             <li><strong>5. Buck Converter Simulation (LTspice):</strong> 12V→6V step-down (25 kHz, 50% duty) with IRFZ44N MOSFET &amp; 1N5819 Schottky.</li>
-            <li><strong>6. Boost Converter Simulation (LTspice):</strong> 5V→10V step-up with 100 kHz PWM switching.</li>
-            <li><strong>7. Closed-Loop DC Motor Control (MATLAB/Simulink):</strong> PI-regulated speed loop with dynamic disturbance rejection.</li>
-            <li><strong>8. Multilingual Engineering Portfolio:</strong> 10-language web engineering system with interactive canvas waveforms &amp; audio.</li>
+            <li><strong>6. Boost Converter Simulation (LTspice):</strong> 5V→~10V step-up (100 kHz, 50% duty, 100 µH, 100 µF).</li>
+            <li><strong>7. Closed-Loop DC Motor Control (MATLAB/Simulink):</strong> PI-regulated speed loop (50 kHz PWM, Buck stage) with dynamic disturbance rejection.</li>
+            <li><strong>8. Multilingual Engineering Portfolio:</strong> 10-language (445-key) web engineering system with clean CSS UI, light/dark themes, Quick Look sheets, touch lightbox &amp; audio.</li>
           </ul>
           <div class="ai-action-btn-group">
             <button class="ai-action-btn" data-action="scroll-projects">🚀 Jump to Projects</button>
@@ -1879,7 +1879,7 @@ const handleSearch = debounce((query) => {
             <li>🔌 <strong>Altium Designer — Basic Printed Circuit Board Design:</strong> Altium Certification &amp; Training (ID: <code>m3whnefxl3</code>, Nov 25, 2026).</li>
             <li>🧩 <strong>Altium Designer — Basic Embedded Systems Design:</strong> Altium Certification &amp; Training (ID: <code>jezqbmxb34</code>, Oct 26, 2026).</li>
             <li>⚡ <strong>MathWorks Simscape Onramp:</strong> Course Completion Certificate in physical system simulation (Sept 2026).</li>
-            <li>🤖 <strong>Artificial Intelligence Traineeship:</strong> Accredited by MSME, ISO 9001:2015, &amp; DPIIT Startup India (Credential ID: <code>MYMAIT1922</code>, Sept 2026).</li>
+            <li>🤖 <strong>Artificial Intelligence Traineeship (Maiyyam):</strong> Accredited by MSME, ISO 9001:2015, &amp; DPIIT Startup India (Credential ID: <code>MYMAIT1922</code>, Sept 2026).</li>
             <li>📐 <strong>Autodesk Fusion 360 CAD:</strong> Learn Fusion for CAD in 90 minutes (Aug 2026).</li>
             <li>⚡ <strong>MathWorks / MATLAB:</strong> Certified Simulink Onramp modeling (Feb 2026).</li>
             <li>🏆 <strong>Skill Development Initiative:</strong> Recognition of Participation (June 2026).</li>
