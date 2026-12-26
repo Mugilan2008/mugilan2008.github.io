@@ -2497,78 +2497,8 @@ const handleSearch = debounce((query) => {
     });
   }
 
-  // Interactive Cursor Spotlight, 3D Tilt & Magnetic CTA (single rAF-coalesced handler)
+  // Keep pointer interactions lightweight & calm (zero 3D tilt / magnetic / mousemove layout reads)
   const reducedMotionTilt = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let lastPointerEvent = null;
-  let pointerRafPending = false;
-  let activeTiltCard = null;
-  let activeMagBtn = null;
-
-  const processPointerFrame = () => {
-    pointerRafPending = false;
-    const e = lastPointerEvent;
-    if (!e || window.innerWidth < 768) return;
-
-    const card = e.target.closest && e.target.closest('.bento-tile, .skill-card, .contact-tile, .cert-card, .project-chapter, .capability-card, .stage-spec-tile, .skill-group-bento');
-    if (activeTiltCard && activeTiltCard !== card) {
-      activeTiltCard.style.setProperty('--tilt-x', '0deg');
-      activeTiltCard.style.setProperty('--tilt-y', '0deg');
-    }
-    activeTiltCard = card || null;
-
-    if (card) {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      card.style.setProperty('--mouse-x', `${x.toFixed(0)}px`);
-      card.style.setProperty('--mouse-y', `${y.toFixed(0)}px`);
-      if (!reducedMotionTilt && card.matches('.bento-tile, .skill-card, .contact-tile, .cert-card')) {
-        const tiltY = ((x / rect.width) - 0.5) * 5;
-        const tiltX = ((y / rect.height) - 0.5) * -5;
-        card.style.setProperty('--tilt-x', `${tiltX.toFixed(2)}deg`);
-        card.style.setProperty('--tilt-y', `${tiltY.toFixed(2)}deg`);
-      }
-    }
-
-    if (!reducedMotionTilt) {
-      const btn = e.target.closest && e.target.closest('.btn-primary, .quicklook-trigger-btn');
-      if (activeMagBtn && activeMagBtn !== btn) {
-        activeMagBtn.style.setProperty('--mag-x', '0px');
-        activeMagBtn.style.setProperty('--mag-y', '0px');
-      }
-      activeMagBtn = btn || null;
-      if (btn) {
-        const r = btn.getBoundingClientRect();
-        const dx = (e.clientX - (r.left + r.width / 2)) * 0.16;
-        const dy = (e.clientY - (r.top + r.height / 2)) * 0.2;
-        btn.style.setProperty('--mag-x', `${dx.toFixed(1)}px`);
-        btn.style.setProperty('--mag-y', `${dy.toFixed(1)}px`);
-      }
-    }
-  };
-
-  document.addEventListener('mousemove', (e) => {
-    lastPointerEvent = e;
-    if (!pointerRafPending) {
-      pointerRafPending = true;
-      requestAnimationFrame(processPointerFrame);
-    }
-  }, { passive: true });
-
-  document.addEventListener('mouseout', (e) => {
-    const card = e.target.closest && e.target.closest('.bento-tile, .skill-card, .contact-tile, .cert-card');
-    if (card && (!e.relatedTarget || !card.contains(e.relatedTarget))) {
-      card.style.setProperty('--tilt-x', '0deg');
-      card.style.setProperty('--tilt-y', '0deg');
-      if (activeTiltCard === card) activeTiltCard = null;
-    }
-    const btn = e.target.closest && e.target.closest('.btn-primary, .quicklook-trigger-btn');
-    if (btn && (!e.relatedTarget || !btn.contains(e.relatedTarget))) {
-      btn.style.setProperty('--mag-x', '0px');
-      btn.style.setProperty('--mag-y', '0px');
-      if (activeMagBtn === btn) activeMagBtn = null;
-    }
-  }, { passive: true });
 
   // Animated Count-Up for Hero Metric Callouts
   const countUpEls = document.querySelectorAll('[data-countup]');

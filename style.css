@@ -593,33 +593,11 @@ main, header, footer { position: relative; z-index: 1; }
 
 .section-subtitle { font-size: clamp(1.0625rem, 1.5vw, 1.25rem); line-height: 1.45; color: var(--text-secondary); max-width: 60ch; }
 
-/* Interactive Cursor Spotlight on Cards */
+/* Clean Card Surfaces (spotlight haze removed for effortless readability) */
 .bento-tile, .project-chapter, .skill-card, .cert-card, .contact-tile {
   position: relative;
   overflow: hidden;
 }
-
-.bento-tile::before,
-.skill-card::before,
-.contact-tile::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--spotlight-color), transparent 65%);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.bento-tile:hover::before,
-.skill-card:hover::before,
-.contact-tile:hover::before,
-.bento-tile.is-touch-active::before,
-.skill-card.is-touch-active::before,
-.contact-tile.is-touch-active::before { opacity: 1; }
-
-.bento-tile > *, .skill-card > *, .contact-tile > * { position: relative; z-index: 1; }
 
 /* ==========================================================================
    6. BENTO GRID ("AT A GLANCE")
@@ -1332,87 +1310,80 @@ dialog.apple-quicklook-sheet::backdrop { background: rgba(0, 0, 0, 0.65); backdr
 }
 
 /* ==========================================================================
-   14. APPLE "LIQUID GLASS" SPECULAR RIM & SPATIAL 3D DEPTH LAYER
+   14. CLEAN, FAST & SCANNABLE OVERRIDE LAYER
+   Removes noisy chrome/tilt/mask layers while keeping every bit of content.
    ========================================================================== */
 .site-header,
 .hero-stage-card {
-  backdrop-filter: blur(22px) saturate(180%);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.3), var(--card-shadow);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  box-shadow: var(--card-shadow);
 }
 
 .bento-tile,
 .skill-group-bento,
 .cert-card,
-.contact-cta-card {
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.22), var(--card-shadow);
+.contact-cta-card,
+.project-chapter {
+  box-shadow: var(--card-shadow);
 }
 
-[data-theme="dark"] .hero-stage-card {
-  background-color: rgba(255, 255, 255, 0.06);
-}
-
+[data-theme="dark"] .hero-stage-card,
 [data-theme="dark"] .bento-tile,
 [data-theme="dark"] .skill-group-bento,
-[data-theme="dark"] .cert-card {
+[data-theme="dark"] .cert-card,
+[data-theme="dark"] .project-chapter {
   background-color: var(--bg-elevated-solid);
 }
 
-[data-theme="light"] .hero-stage-card {
-  background-color: rgba(255, 255, 255, 0.72);
-}
-
+[data-theme="light"] .hero-stage-card,
 [data-theme="light"] .bento-tile,
 [data-theme="light"] .skill-group-bento,
-[data-theme="light"] .cert-card {
+[data-theme="light"] .cert-card,
+[data-theme="light"] .project-chapter {
   background-color: #ffffff;
 }
 
-/* Specular 1px Gradient Rim Border on Liquid Glass Surfaces */
+/* Remove decorative fake window bars so schematics & hardware photos stay clean */
+.win11-window-bar { display: none; }
+.win11-window-bezel {
+  border-radius: 12px;
+  box-shadow: none;
+  border: 1px solid var(--hairline);
+}
+.win11-window-bezel::before { display: none; }
+
+/* Keep cards calm and flat (no 3D tilt, no mask-composite gradient rims) */
 .hero-stage-card::after,
 .bento-tile::after,
-.contact-cta-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.05) 60%, rgba(41, 151, 255, 0.25) 100%);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-  z-index: 2;
-}
-
-/* Spatial 3D Tilt on Desktop Cards (applied only on hover to avoid idle layers) */
+.contact-cta-card::after { display: none; }
 .bento-tile:hover,
 .cert-card:hover,
 .skill-card:hover {
-  transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(-3px);
+  transform: translateY(-2px);
+  border-color: var(--accent);
 }
 
-/* Soft Radial Aurora Orbs (zero expensive blur() filter; gradient fades smoothly) */
-.site-aurora-orbs { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; contain: strict; }
-.aurora-orb { position: absolute; border-radius: 50%; opacity: 0.18; animation: orbDrift 18s ease-in-out infinite alternate; will-change: transform; }
-[data-theme="light"] .aurora-orb { opacity: 0.1; }
-.orb-1 { width: 640px; height: 640px; top: 8%; left: -160px; background: radial-gradient(circle, rgba(41, 151, 255, 0.55) 0%, rgba(41, 151, 255, 0.14) 38%, transparent 70%); }
-.orb-2 { width: 580px; height: 580px; top: 44%; right: -140px; background: radial-gradient(circle, rgba(191, 90, 242, 0.5) 0%, rgba(191, 90, 242, 0.12) 38%, transparent 70%); animation-delay: -6s; }
-.orb-3 { width: 520px; height: 520px; bottom: 2%; left: 20%; background: radial-gradient(circle, rgba(48, 209, 88, 0.45) 0%, rgba(48, 209, 88, 0.1) 38%, transparent 70%); animation-delay: -11s; }
-@keyframes orbDrift { 0% { transform: translate3d(0, 0, 0) scale(1); } 100% { transform: translate3d(45px, -35px, 0) scale(1.08); } }
-
-/* Bezel Glass Sheen Reflection + Distinct Capability Halos + Magnetic CTA Support */
-.win11-window-bezel::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
-  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.08) 50%, transparent 65%);
-  transform: translateX(-110%); transition: transform 0.75s var(--ease-apple);
+/* Subtle, high-clarity section rhythm */
+.section {
+  padding: clamp(52px, 6.5vw, 84px) 0;
 }
-.project-chapter:hover .win11-window-bezel::before { transform: translateX(110%); }
-.capability-card:nth-child(1) .topic-icon-wrap { background: rgba(41, 151, 255, 0.18); color: #2997ff; }
-.capability-card:nth-child(2) .topic-icon-wrap { background: rgba(100, 210, 255, 0.18); color: #64d2ff; }
-.capability-card:nth-child(3) .topic-icon-wrap { background: rgba(255, 159, 10, 0.18); color: #ff9f0a; }
-.capability-card:nth-child(4) .topic-icon-wrap { background: rgba(48, 209, 88, 0.18); color: #30d158; }
-.btn-primary, .quicklook-trigger-btn { transform: translate(var(--mag-x, 0px), var(--mag-y, 0px)); }
+.section-header {
+  margin-bottom: clamp(24px, 3.5vw, 36px);
+}
+.section-title {
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+  margin-bottom: 10px;
+}
+.section-subtitle {
+  font-size: clamp(0.95rem, 1.2vw, 1.08rem);
+}
+
+/* Keep capability icon accents crisp without extra noise */
+.capability-card:nth-child(1) .topic-icon-wrap { background: rgba(41, 151, 255, 0.14); color: #2997ff; }
+.capability-card:nth-child(2) .topic-icon-wrap { background: rgba(100, 210, 255, 0.14); color: #64d2ff; }
+.capability-card:nth-child(3) .topic-icon-wrap { background: rgba(255, 159, 10, 0.14); color: #ff9f0a; }
+.capability-card:nth-child(4) .topic-icon-wrap { background: rgba(48, 209, 88, 0.14); color: #30d158; }
 
 @media (max-width: 767px) {
   .site-header,
@@ -1420,17 +1391,8 @@ dialog.apple-quicklook-sheet::backdrop { background: rgba(0, 0, 0, 0.65); backdr
   .audio-pill-btn,
   .last-updated-popup-card,
   .ai-assistant-modal {
-    backdrop-filter: blur(12px) saturate(150%);
-    -webkit-backdrop-filter: blur(12px) saturate(150%);
-  }
-  .bento-tile,
-  .cert-card,
-  .skill-card {
-    transform: none !important;
-  }
-  .aurora-orb {
-    opacity: 0.12;
-    animation: none;
+    backdrop-filter: blur(10px) saturate(140%);
+    -webkit-backdrop-filter: blur(10px) saturate(140%);
   }
 }
 
@@ -1587,7 +1549,7 @@ dialog.apple-quicklook-sheet::backdrop { background: rgba(0, 0, 0, 0.65); backdr
     transition: transform 0.24s var(--ease-apple), box-shadow 0.24s var(--ease-apple), border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
   }
 
-  /* Interactive Cards: Lift + Glow + Spotlight under thumb */
+  /* Subtle card hover feedback */
   .bento-tile.is-touch-active,
   .bento-tile:active,
   .skill-card.is-touch-active,
@@ -1606,13 +1568,11 @@ dialog.apple-quicklook-sheet::backdrop { background: rgba(0, 0, 0, 0.65); backdr
   .stage-metrics-strip > div:active,
   .stage-spec-tile.is-touch-active,
   .stage-spec-tile:active {
-    transform: translateY(-3px) scale(0.985) !important;
+    transform: translateY(-2px) scale(0.99) !important;
     border-color: var(--accent) !important;
-    box-shadow: var(--specular-top), 0 12px 28px rgba(41, 151, 255, 0.2) !important;
   }
 
-  /* Subtle image zoom + Win11 bezel sheen on touch */
-  .project-chapter.is-touch-active .win11-window-bezel::before { transform: translateX(110%); }
+  /* Subtle image zoom on touch */
   .project-chapter.is-touch-active .project-img,
   .cert-card.is-touch-active .cert-img,
   .gallery-item.is-touch-active .gallery-img,
