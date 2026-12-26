@@ -5,16 +5,20 @@
 
 :root,
 [data-theme="dark"] {
-  /* Pro Space Black & Midnight Titanium Palette */
-  --bg-primary: #050508;
-  --bg-secondary: #0c0d12;
-  --bg-tertiary: #12141c;
-  --bg-elevated: rgba(24, 26, 36, 0.78);
-  --bg-elevated-solid: #161822;
-  --bg-glass: rgba(14, 15, 22, 0.72);
-  --bg-glass-strong: rgba(20, 22, 32, 0.9);
+  /* Midnight Sapphire & Electric Aurora Palette */
+  --bg-primary: #060913;
+  --bg-secondary: #0b1020;
+  --bg-tertiary: #11182c;
+  --bg-elevated: rgba(17, 24, 44, 0.86);
+  --bg-elevated-solid: rgba(15, 21, 38, 0.92);
+  --bg-glass: rgba(10, 15, 28, 0.78);
+  --bg-glass-strong: rgba(12, 18, 34, 0.92);
   --bg-pill: rgba(255, 255, 255, 0.08);
   --bg-pill-hover: rgba(255, 255, 255, 0.15);
+  --bg-grid-dot: rgba(125, 185, 255, 0.085);
+  --bg-glow-1: rgba(41, 151, 255, 0.18);
+  --bg-glow-2: rgba(139, 92, 246, 0.16);
+  --bg-glow-3: rgba(16, 185, 129, 0.11);
 
   --text-primary: #f5f5f7;
   --text-secondary: #a8aab4;
@@ -63,16 +67,20 @@
 }
 
 [data-theme="light"] {
-  /* Studio Silver & Ice-Blue Apple Light Mode */
-  --bg-primary: #f6f7fb;
-  --bg-secondary: #eceff7;
+  /* Airy Ice-Pearl & Sky Blueprint Light Mode */
+  --bg-primary: #f3f7fd;
+  --bg-secondary: #eaf0fa;
   --bg-tertiary: #ffffff;
-  --bg-elevated: rgba(255, 255, 255, 0.85);
-  --bg-elevated-solid: #ffffff;
-  --bg-glass: rgba(255, 255, 255, 0.78);
-  --bg-glass-strong: rgba(255, 255, 255, 0.94);
-  --bg-pill: rgba(0, 0, 0, 0.055);
-  --bg-pill-hover: rgba(0, 0, 0, 0.1);
+  --bg-elevated: rgba(255, 255, 255, 0.92);
+  --bg-elevated-solid: rgba(255, 255, 255, 0.96);
+  --bg-glass: rgba(255, 255, 255, 0.84);
+  --bg-glass-strong: rgba(255, 255, 255, 0.96);
+  --bg-pill: rgba(15, 23, 42, 0.055);
+  --bg-pill-hover: rgba(15, 23, 42, 0.1);
+  --bg-grid-dot: rgba(15, 23, 42, 0.065);
+  --bg-glow-1: rgba(0, 113, 227, 0.13);
+  --bg-glow-2: rgba(99, 102, 241, 0.1);
+  --bg-glow-3: rgba(16, 185, 129, 0.08);
 
   --text-primary: #1d1d1f;
   --text-secondary: #515158;
@@ -123,9 +131,21 @@ body {
   letter-spacing: -0.02em;
   color: var(--text-primary);
   background-color: var(--bg-primary);
+  background-image:
+    radial-gradient(circle at 12% 8%, var(--bg-glow-1) 0%, transparent 42%),
+    radial-gradient(circle at 88% 22%, var(--bg-glow-2) 0%, transparent 40%),
+    radial-gradient(circle at 52% 92%, var(--bg-glow-3) 0%, transparent 45%),
+    radial-gradient(var(--bg-grid-dot) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
   overflow-x: clip;
   -webkit-text-size-adjust: 100%;
   transition: background-color var(--ease-smooth), color var(--ease-smooth);
+}
+
+@media (min-width: 900px) {
+  body {
+    background-attachment: fixed, fixed, fixed, fixed;
+  }
 }
 
 a { color: inherit; text-decoration: none; }
@@ -366,7 +386,7 @@ main, header, footer { position: relative; z-index: 1; }
    ========================================================================== */
 .hero-section {
   padding: clamp(44px, 6vh, 72px) 0 clamp(56px, 7vh, 84px);
-  background: radial-gradient(circle at 50% 0%, rgba(41, 151, 255, 0.16) 0%, transparent 55%), var(--bg-primary);
+  background: transparent;
   position: relative;
   overflow: hidden;
   text-align: center;
@@ -571,9 +591,12 @@ main, header, footer { position: relative; z-index: 1; }
 }
 
 .section-alt {
-  background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+  background: rgba(255, 255, 255, 0.025);
   border-top: 1px solid var(--hairline);
   border-bottom: 1px solid var(--hairline);
+}
+[data-theme="light"] .section-alt {
+  background: rgba(255, 255, 255, 0.48);
 }
 
 .section-header { max-width: 740px; margin-bottom: clamp(36px, 5vw, 52px); }
@@ -1341,7 +1364,7 @@ dialog.apple-quicklook-sheet::backdrop { background: rgba(0, 0, 0, 0.65); backdr
 [data-theme="light"] .skill-group-bento,
 [data-theme="light"] .cert-card,
 [data-theme="light"] .project-chapter {
-  background-color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.94);
 }
 
 /* Remove decorative fake window bars so schematics & hardware photos stay clean */

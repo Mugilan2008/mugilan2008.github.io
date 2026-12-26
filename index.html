@@ -43,7 +43,7 @@
   <script>!function(){try{var t=localStorage.getItem('mugilan_portfolio_theme_v3');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){}}();</script>
 
   <!-- Stylesheet (Apple Design System Overhaul) -->
-  <link rel="stylesheet" href="style.css?v=20261226_simple">
+  <link rel="stylesheet" href="style.css?v=20261226_bg_sweet">
 
   <!-- Google Fonts: Non-blocking Inter & JetBrains Mono -->
   <link rel="dns-prefetch" href="https://fonts.googleapis.com">
@@ -222,7 +222,7 @@
             Power Electronics <span class="divider">|</span> EV Systems <span class="divider">|</span> Altium &amp; KiCad PCB
           </p>
           <p class="hero-support-text" data-i18n="hero_support">
-            Taking designs from LTspice &amp; Simulink simulation to Altium/KiCad PCB layout, bench-tested converters, and embedded hardware.
+            Simulation to Altium/KiCad PCB layout &amp; bench-tested hardware.
           </p>
 
           <div class="hero-cta-group">
@@ -306,12 +306,12 @@
         <div class="bento-grid">
           <!-- Narrative & Resume Bento Tile -->
           <div class="bento-tile bento-span-7 reveal-on-scroll">
-            <p class="editorial-statement" data-i18n="about_statement">Powering ideas from simulation to PCB and working hardware.</p>
+            <p class="editorial-statement" data-i18n="about_statement">Simulation to PCB to working hardware.</p>
             <p class="about-paragraph" data-i18n="about_p1">
-              I’m a B.Tech Electrical &amp; Electronics Engineering undergraduate at Sri Manakula Vinayagar Engineering College (2025–2029) specializing in power electronics, EV systems, and hardware design. I enjoy taking ideas end-to-end &mdash; from circuit simulation and control modeling to PCB layout and bench-tested prototypes.
+              B.Tech EEE student at SMVEC (2025–2029) focused on power electronics, EV systems, and hardware design.
             </p>
             <p class="about-paragraph" data-i18n="about_p2">
-              My hands-on work includes a 12.45 V to ~200 V DC-DC converter with live efficiency tracking (91.8%), a wireless EV charging prototype, PWM motor control hardware, and a custom KiCad boost converter PCB. Certified by Altium, MathWorks, Autodesk, TVS Training &amp; Services, and freeCodeCamp, I’m seeking Power Electronics, EV Systems, Hardware, or Embedded Systems internships.
+              Built a 12.45 V &rarr; ~200 V converter (91.8% eff.), wireless EV charger, PWM motor drive, and KiCad PCB. Certified by Altium, MathWorks, Autodesk, TVS &amp; freeCodeCamp. Open to internships.
             </p>
 
             <div class="about-footer-pills">
@@ -350,7 +350,7 @@
                   </svg>
                 </div>
                 <h3 class="topic-title" data-i18n="topic1_title">Power Electronics</h3>
-                <p class="topic-desc" data-i18n="topic1_desc">Buck, Boost, and 12.45 V &rarr; ~200 V step-up converters, PWM switching, Schottky rectification, and efficiency tracking.</p>
+                <p class="topic-desc" data-i18n="topic1_desc">Buck, Boost &amp; ~200 V step-up converters, PWM, and efficiency tracking.</p>
               </div>
 
               <div class="capability-card" role="button" tabindex="0" data-capability="sim" aria-label="Circuit Simulation and PCB Quick Look">
@@ -361,7 +361,7 @@
                   </svg>
                 </div>
                 <h3 class="topic-title" data-i18n="topic2_title">Circuit Simulation &amp; PCB</h3>
-                <p class="topic-desc" data-i18n="topic2_desc">LTspice transient &amp; steady-state verification, Proteus prototyping, and PCB layout in Altium Designer &amp; KiCad.</p>
+                <p class="topic-desc" data-i18n="topic2_desc">LTspice, Proteus, Altium Designer &amp; KiCad 2-layer PCB layout.</p>
               </div>
 
               <div class="capability-card" role="button" tabindex="0" data-capability="matlab" aria-label="MATLAB and Simulink Quick Look">
@@ -373,7 +373,7 @@
                   </svg>
                 </div>
                 <h3 class="topic-title" data-i18n="topic3_title">MATLAB &amp; Simulink</h3>
-                <p class="topic-desc" data-i18n="topic3_desc">Closed-loop DC motor control, Simscape physical modeling, PI tuning, and disturbance-rejection validation.</p>
+                <p class="topic-desc" data-i18n="topic3_desc">Closed-loop motor control, Simscape modeling &amp; PI tuning.</p>
               </div>
 
               <div class="capability-card" role="button" tabindex="0" data-capability="embedded" aria-label="Embedded and Hardware Quick Look">
@@ -384,7 +384,7 @@
                   </svg>
                 </div>
                 <h3 class="topic-title" data-i18n="topic4_title">Embedded &amp; Hardware</h3>
-                <p class="topic-desc" data-i18n="topic4_desc">Microcontroller switching (C / Arduino), PWM motor drives, 16x2 LCD &amp; Wi-Fi telemetry, and bench testing.</p>
+                <p class="topic-desc" data-i18n="topic4_desc">C / Arduino, PWM drives, LCD &amp; Wi-Fi telemetry, bench testing.</p>
               </div>
             </div>
           </div>
@@ -399,7 +399,7 @@
           <div class="section-header reveal-on-scroll">
             <span class="section-eyebrow" data-i18n="proj_tag">ENGINEERING SHOWCASE</span>
             <h2 class="section-title" id="projectsHeading" data-i18n="proj_heading">Featured Engineering Projects</h2>
-            <p class="section-subtitle" data-i18n="proj_subtitle">From circuit simulation and mathematical control modeling to KiCad PCB layout and real-world EV hardware.</p>
+            <p class="section-subtitle" data-i18n="proj_subtitle">Hardware prototypes, KiCad PCBs, and circuit simulations.</p>
           </div>
 
           <div class="project-filter-bar reveal-on-scroll" role="tablist" aria-label="Project Categories">
@@ -441,7 +441,7 @@
                 <span class="project-badge" data-i18n="kicad_boost_badge_tool">KiCad EDA v8</span>
               </div>
               <span class="chapter-num-index">CHAPTER 01 / 08</span><h3 class="case-study-title" id="kicadBoostTitle" data-i18n="kicad_boost_title">Boost Converter PCB Design in KiCad</h3>
-              <p class="case-study-subtitle" data-i18n="kicad_boost_subtitle">Custom DC-DC step-up switching regulator PCB designed, routed, and 3D modeled in KiCad.</p>
+              <p class="case-study-subtitle" data-i18n="kicad_boost_subtitle">Custom 2-layer step-up regulator PCB (5–12 V &rarr; 10–28 V).</p>
 
               <div class="project-micro-specs">
                 <div class="spec-pill"><span class="spec-pill-label" data-i18n="kicad_boost_spec_ic">Controller</span><span class="spec-pill-val">MC34063AP</span></div>
@@ -451,7 +451,7 @@
               </div>
 
               <p class="project-brief-text" data-i18n="kicad_boost_overview_p1">
-                Designed and laid out a custom DC-DC Boost Converter PCB based on the MC34063AP switching controller. Built complete schematic capture, low-inductance switching loops, and 3D raytraced visualization.
+                MC34063AP boost PCB with schematic, 2-layer low-inductance routing, and 3D view.
               </p>
 
               <div class="chapter-actions-row">
@@ -523,7 +523,7 @@
                 <span class="project-badge">EV Tech &bull; WPT</span>
               </div>
               <span class="chapter-num-index">CHAPTER 02 / 08</span><h3 class="case-study-title" id="wptTitle" data-i18n="wpt_title">Smart Wireless Power Transfer System for Electric Vehicle Charging</h3>
-              <p class="case-study-subtitle" data-i18n="wpt_subtitle">Contactless inductive power transfer prototype concept for high-efficiency, cable-free EV battery charging.</p>
+              <p class="case-study-subtitle" data-i18n="wpt_subtitle">Cable-free resonant inductive EV charging prototype.</p>
 
               <div class="project-micro-specs">
                 <div class="spec-pill"><span class="spec-pill-label">Coupling</span><span class="spec-pill-val">Resonant Inductive</span></div>
@@ -533,7 +533,7 @@
               </div>
 
               <p class="project-brief-text" data-i18n="wpt_p1">
-                Developed a wireless charging system prototype concept for electric vehicles using inductive power transfer, eliminating the need for physical cables and maximizing safety.
+                Dual-bay wireless EV charger using magnetic coupling, Arduino control &amp; 16x2 LCD telemetry.
               </p>
 
               <div class="chapter-actions-row">
@@ -594,7 +594,7 @@
                 <span class="project-badge">9V DC &bull; Breadboard</span>
               </div>
               <span class="chapter-num-index">CHAPTER 03 / 08</span><h3 class="case-study-title" id="pwmMotorHwTitle" data-i18n="pwm_hw_title">PWM Controlled DC Motor</h3>
-              <p class="case-study-subtitle" data-i18n="pwm_hw_subtitle">Hardware PWM speed controller for a brushed DC motor using duty-cycle modulation and discrete drive circuitry.</p>
+              <p class="case-study-subtitle" data-i18n="pwm_hw_subtitle">Duty-cycle PWM speed control for a brushed DC motor.</p>
 
               <div class="project-micro-specs">
                 <div class="spec-pill"><span class="spec-pill-label">Control</span><span class="spec-pill-val">PWM Duty Cycle</span></div>
@@ -604,7 +604,7 @@
               </div>
 
               <p class="project-brief-text" data-i18n="pwm_hw_p1">
-                Built a hardware PWM speed controller on a solderless breadboard to regulate the speed of a DC motor by varying the switching duty cycle, complete with power-supply decoupling and motor drive circuitry.
+                9V breadboard PWM motor drive with rail decoupling and discrete switching stage.
               </p>
 
               <div class="chapter-actions-row">
@@ -661,7 +661,7 @@
                 <span class="project-badge">Wi-Fi Telemetry &bull; 91.8%</span>
               </div>
               <span class="chapter-num-index">CHAPTER 04 / 08</span><h3 class="case-study-title" id="dcdcEffHwTitle" data-i18n="dcdc_eff_title">DC-DC Converter with Efficiency Tracking</h3>
-              <p class="case-study-subtitle" data-i18n="dcdc_eff_subtitle">High-ratio step-up DC-DC converter (12.45 V to ~200 V) with real-time LCD &amp; Wi-Fi power system monitoring.</p>
+              <p class="case-study-subtitle" data-i18n="dcdc_eff_subtitle">12.45 V &rarr; ~200 V step-up converter with live efficiency monitor.</p>
 
               <div class="project-micro-specs">
                 <div class="spec-pill"><span class="spec-pill-label">Input (Vin)</span><span class="spec-pill-val">12.45 V DC</span></div>
@@ -671,7 +671,7 @@
               </div>
 
               <p class="project-brief-text" data-i18n="dcdc_eff_p1">
-                Built a hardware DC-DC step-up converter that boosts a 12.45 V DC input to ~200 V (201.16 V measured under load) to drive an AC/LED lamp load, paired with a microcontroller-based Power System Monitor displaying live Vin, Vout, and 91.8% system efficiency on both a 16x2 LCD and a mobile Wi-Fi dashboard.
+                Boosts 12.45 V to 201.16 V at 91.8% efficiency with 16x2 LCD &amp; Wi-Fi dashboard (192.168.4.1).
               </p>
 
               <div class="chapter-actions-row">
@@ -731,7 +731,7 @@
                 <span class="project-badge" data-i18n="buck_badge_tool">LTspice Simulation</span>
               </div>
               <span class="chapter-num-index">CHAPTER 05 / 08</span><h3 class="case-study-title" id="buckTitle" data-i18n="buck_title">Buck Converter Simulation</h3>
-              <p class="case-study-subtitle" data-i18n="buck_subtitle">Learning Through Simulation: Designing a Buck Converter in LTspice</p>
+              <p class="case-study-subtitle" data-i18n="buck_subtitle">12 V &rarr; 6 V step-down PWM simulation in LTspice.</p>
 
               <div class="project-micro-specs">
                 <div class="spec-pill"><span class="spec-pill-label" data-i18n="buck_spec_vin">Input</span><span class="spec-pill-val">12 V</span></div>
@@ -741,7 +741,7 @@
               </div>
 
               <p class="project-brief-text" data-i18n="buck_overview_p1">
-                Completed simulation of a Buck (Step-Down) DC-DC Converter in LTspice, stepping down 12V to 6V using PWM control to analyze transient and steady-state switching dynamics.
+                LTspice buck converter (IRFZ44N, 1N5819, 143 µH) validated for transient &amp; steady-state response.
               </p>
 
               <div class="chapter-actions-row">
@@ -812,7 +812,7 @@
                 <span class="project-badge" data-i18n="boost_badge_tool">LTspice Simulation</span>
               </div>
               <span class="chapter-num-index">CHAPTER 06 / 08</span><h3 class="case-study-title" id="boostTitle" data-i18n="boost_title">Boost Converter Simulation</h3>
-              <p class="case-study-subtitle" data-i18n="boost_subtitle">Boost Converter Simulation using LTspice</p>
+              <p class="case-study-subtitle" data-i18n="boost_subtitle">5 V &rarr; ~10 V step-up PWM simulation in LTspice.</p>
 
               <div class="project-micro-specs">
                 <div class="spec-pill"><span class="spec-pill-label" data-i18n="boost_spec_vin">Input</span><span class="spec-pill-val">5 V</span></div>
@@ -822,7 +822,7 @@
               </div>
 
               <p class="project-brief-text" data-i18n="boost_overview_p1">
-                Successfully simulated a Boost Converter in LTspice, strengthening practical understanding of PWM switching, energy storage in inductors, and step-up DC-DC conversion.
+                100 kHz LTspice boost converter (100 µH, 100 µF) validating inductor energy storage &amp; gain.
               </p>
 
               <div class="chapter-actions-row">
@@ -879,7 +879,7 @@
                 <span class="project-badge" data-i18n="motor_badge_tool">MATLAB &amp; Simulink</span>
               </div>
               <span class="chapter-num-index">CHAPTER 07 / 08</span><h3 class="case-study-title" id="motorTitle" data-i18n="motor_title">Closed-Loop DC Motor Speed Control in Simulink</h3>
-              <p class="case-study-subtitle" data-i18n="motor_subtitle">Dynamic feedback speed regulation under reference speed transitions and step load disturbances.</p>
+              <p class="case-study-subtitle" data-i18n="motor_subtitle">PI-regulated DC motor drive via Buck converter.</p>
 
               <div class="project-micro-specs">
                 <div class="spec-pill"><span class="spec-pill-label">Control</span><span class="spec-pill-val">PI Feedback</span></div>
@@ -889,7 +889,7 @@
               </div>
 
               <p class="project-brief-text" data-i18n="motor_p1">
-                Simulated Closed-Loop Speed Control of a DC Motor using a DC-DC Buck Converter in MATLAB/Simulink to test dynamic regulation and disturbance rejection.
+                50 kHz Simulink closed-loop speed controller tested for step tracking &amp; load disturbances.
               </p>
 
               <div class="chapter-actions-row">
@@ -949,17 +949,17 @@
                 <span class="project-badge">HTML5 &bull; CSS3 &bull; JS</span>
               </div>
               <span class="chapter-num-index">CHAPTER 08 / 08</span><h3 class="case-study-title" id="portfolioWebTitle" data-i18n="port_title">Interactive Multilingual Portfolio</h3>
-              <p class="case-study-subtitle" data-i18n="port_subtitle">High-performance personal engineering portfolio featuring client-side 10-language translation and 2D canvas waveforms.</p>
+              <p class="case-study-subtitle" data-i18n="port_subtitle">Fast, responsive 10-language engineering portfolio.</p>
 
               <div class="project-micro-specs">
                 <div class="spec-pill"><span class="spec-pill-label">Architecture</span><span class="spec-pill-val">Vanilla ES6+</span></div>
                 <div class="spec-pill"><span class="spec-pill-label">Languages</span><span class="spec-pill-val">10 i18n Locales</span></div>
-                <div class="spec-pill"><span class="spec-pill-label">Graphics</span><span class="spec-pill-val">Canvas Waveforms</span></div>
-                <div class="spec-pill"><span class="spec-pill-label">Design</span><span class="spec-pill-val">Apple Design System</span></div>
+                <div class="spec-pill"><span class="spec-pill-label">UI Engine</span><span class="spec-pill-val">Clean CSS UI</span></div>
+                <div class="spec-pill"><span class="spec-pill-label">Design</span><span class="spec-pill-val">Light &amp; Dark</span></div>
               </div>
 
               <p class="project-brief-text" data-i18n="port_p1">
-                Designed and architected a production-grade personal portfolio website from the ground up using pure modern web standards without heavy external UI dependencies.
+                Zero-framework site with on-demand i18n bundles, Quick Look sheets &amp; mobile lightbox.
               </p>
 
               <div class="chapter-actions-row">
@@ -984,7 +984,7 @@
                 <div class="specs-grid">
                   <div class="spec-row"><span class="spec-name" data-i18n="port_spec_arch">Core Architecture</span><span class="spec-value mono">Vanilla ES6+ &bull; HTML5 &bull; CSS3</span></div>
                   <div class="spec-row"><span class="spec-name" data-i18n="port_spec_i18n">i18n Multi-Language</span><span class="spec-value mono">10 Languages (298+ Keys)</span></div>
-                  <div class="spec-row"><span class="spec-name" data-i18n="port_spec_anim">Motion &amp; Graphics</span><span class="spec-value mono">HTML5 2D Canvas Waveforms</span></div>
+                  <div class="spec-row"><span class="spec-name" data-i18n="port_spec_anim">UI &amp; Media</span><span class="spec-value mono">Clean CSS &bull; Touch Lightbox</span></div>
                   <div class="spec-row"><span class="spec-name" data-i18n="port_spec_design">Design Tokens</span><span class="spec-value mono">Apple Light &amp; OLED Dark</span></div>
                   <div class="spec-row"><span class="spec-name" data-i18n="port_spec_a11y">Accessibility &amp; SEO</span><span class="spec-value mono">WCAG Contrast &bull; ARIA Roles</span></div>
                 </div>
@@ -1329,7 +1329,7 @@
         <div class="section-header reveal-on-scroll">
           <span class="section-eyebrow" data-i18n="gallery_tag">EXPERIENTIAL LEARNING</span>
           <h2 class="section-title" id="galleryHeading" data-i18n="gallery_heading">Beyond the Circuit</h2>
-          <p class="section-subtitle" data-i18n="gallery_subtitle">Immersive hands-on electrical, electronics, device testing, and automotive electrification workshops.</p>
+          <p class="section-subtitle" data-i18n="gallery_subtitle">Hands-on EEE testing and EV training workshops.</p>
         </div>
 
         <div class="gallery-event-block reveal-on-scroll">
@@ -1337,7 +1337,7 @@
             <span class="ev-tag workshop-tag" data-i18n="gallery_ws_eee_tag">Electrical &amp; Electronics Workshop</span>
             <h3 class="gallery-event-title" data-i18n="gallery_ws_eee_title">Basic Electrical &amp; Electronics Engineering and Testing of Electrical Devices</h3>
           </div>
-          <p class="gallery-event-desc" data-i18n="gallery_ws_eee_desc">Hands-on workshop covering rectifier topologies, electrolytic capacitor &amp; relay testing, NPN/PNP transistor circuits, sensor modules, house wiring (MCB/RCCB &amp; inverter), multimeter diagnostics, and computer hardware assemblies.</p>
+          <p class="gallery-event-desc" data-i18n="gallery_ws_eee_desc">Rectifiers, capacitors, relays, NPN/PNP circuits, sensors, house wiring (MCB/RCCB &amp; inverter), multimeter testing &amp; PC hardware.</p>
 
           <div class="workshop-gallery-grid" id="eeeWorkshopGrid">
             <div class="gallery-item workshop-item workshop-featured" data-lightbox="images/ws_eee_1.jpg" data-caption="Basic Electrical &amp; Electronics Workshop — Lecture on Types of Rectifiers and Testing of Electrolytic Capacitors" role="button" tabindex="0" aria-label="View Workshop Photo 1 in gallery modal">
@@ -1409,7 +1409,7 @@
             <span class="section-eyebrow" data-i18n="contact_tag">GET IN TOUCH</span>
             <h2 class="contact-title" id="contactHeading" data-i18n="contact_heading">Let's Build What's Next.</h2>
             <p class="contact-supporting-text" data-i18n="contact_support">
-              Open to internships and collaborations in power electronics, EV systems, PCB &amp; hardware design, embedded systems, and engineering innovation.
+              Open to internships &amp; collaborations in Power Electronics, EV Systems, PCB &amp; Embedded Hardware.
             </p>
           </div>
 
@@ -1667,6 +1667,6 @@
   </div>
 
   <!-- Interactive Controller (per-language i18n bundles load on demand) -->
-  <script defer src="script.js?v=20261226_simple"></script>
+  <script defer src="script.js?v=20261226_bg_sweet"></script>
 </body>
 </html>
