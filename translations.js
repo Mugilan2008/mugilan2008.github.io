@@ -64,7 +64,7 @@ window.portfolioTranslations = window.translations = {
     lang_select: "Language",
 
     // Hero
-    hero_badge: "Electrical & Electronics Engineering",
+    hero_badge: "B.Tech EEE • SMVEC (2025–2029)",
     hero_name_first: "Mugilan",
     hero_name_last: "Saravana Perumal",
     hero_headline: "Electrical & Electronics Engineering Student",
@@ -295,7 +295,7 @@ window.portfolioTranslations = window.translations = {
     wpt_proto_desc: "A small-scale prototype can be developed for the IDEA Lab to demonstrate contactless charging and measure the efficiency of power transfer at different distances and coil alignments.",
     wpt_obj_title: "Main Objective",
     wpt_obj_desc: "To design and demonstrate a safe, efficient, and convenient wireless EV charging system that can reduce dependence on conventional plug-in charging.",
-    wpt_outcome_title: "Expected Outcome",
+    wpt_outcome_title: "Prototype Outcome",
     wpt_outcome_desc: "A working prototype that demonstrates wireless transfer of electrical power to an EV battery and displays important parameters such as voltage, current, power, charging status, and efficiency.",
 
     // PWM Controlled DC Motor (Hardware)
@@ -346,7 +346,7 @@ window.portfolioTranslations = window.translations = {
     skills_cat_eng_sub: "Dynamic modeling, SPICE simulation, PCB layout, and mechanical CAD",
     skill_simulink_title: "Simulink & MATLAB",
     skill_simulink_meta: "Simulink & Simscape Certified",
-    skill_simulink_desc: "Dynamic system modeling, block diagram control loops, and simulation validation.",
+    skill_simulink_desc: "Simulink & Simscape modeling, control loops & validation.",
     skill_simulink_badge: "Certified",
     skill_ltspice_title: "LTSpice",
     skill_ltspice_meta: "Power & Analog Electronics",
@@ -370,9 +370,9 @@ window.portfolioTranslations = window.translations = {
     skill_altium_badge: "Certified",
 
     skills_cat_prog_title: "Programming",
-    skills_cat_prog_sub: "Embedded firmware and computational scripts",
+    skills_cat_prog_sub: "C, C++, Java, Python, embedded firmware & SQL",
     skill_c_title: "C",
-    skill_c_meta: "C (Programming Language)",
+    skill_c_meta: "C, C++ & Java • Embedded",
     skill_c_desc: "Low-level microcontroller programming, PWM gating registers, and hardware control.",
     skill_c_badge: "Firmware",
     skill_python_title: "Python",
@@ -388,7 +388,7 @@ window.portfolioTranslations = window.translations = {
     skill_html_badge: "Structure",
     skill_css_title: "CSS",
     skill_css_meta: "Modern Styling & Grid",
-    skill_css_desc: "Responsive design systems, glassmorphism, animations, and fluid layouts.",
+    skill_css_desc: "Clean responsive UI, light/dark themes, and fluid layouts.",
     skill_css_badge: "Styling",
     skill_js_title: "JavaScript",
     skill_js_meta: "ES6+ Logic & DOM",
@@ -462,7 +462,7 @@ window.portfolioTranslations = window.translations = {
     nav_resume: "Resume",
     hero_btn_resume: "Download Resume",
     about_resume_title: "Official Resume & Curriculum Vitae",
-    about_resume_sub: "Updated for 2026 • PDF Format • 1 Page",
+    about_resume_sub: "Updated Dec 2026 • PDF • 1 Page",
     contact_resume_label: "Curriculum Vitae",
     contact_resume_val: "Download Resume (PDF)",
     nav_bgm: "Sound",

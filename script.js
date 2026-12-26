@@ -125,7 +125,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const all = window.portfolioTranslations || window.translations;
     if (all && all[lang]) return;
     try {
-      await loadScriptOnce(`i18n/${lang}.js?v=20261226_bg_sweet`);
+      await loadScriptOnce(`i18n/${lang}.js?v=20261226_clean`);
     } catch (err) {
       await loadScriptOnce('translations.js?v=20261204_fast').catch(() => {});
     }

@@ -805,13 +805,13 @@ main, header, footer { position: relative; z-index: 1; }
 .project-badge.software-category-badge { background: rgba(191, 90, 242, 0.16); color: var(--status-purple); }
 
 .case-study-title { font-size: clamp(1.125rem, 1.55vw, 1.35rem); font-weight: 700; letter-spacing: -0.022em; line-height: 1.2; }
-.case-study-subtitle { font-size: 0.825rem; font-weight: 500; color: var(--text-secondary); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.case-study-subtitle { font-size: 0.84rem; font-weight: 500; color: var(--text-secondary); }
 
-.project-micro-specs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 12px; padding: 8px 0; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
+.project-micro-specs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 12px; padding: 10px 0; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
 .spec-pill { display: flex; flex-direction: column; }
 .spec-pill-val { font-size: 0.9375rem; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .spec-pill-label { font-size: 0.68rem; font-weight: 500; color: var(--text-tertiary); }
-.project-brief-text { font-size: 0.825rem; line-height: 1.45; color: var(--text-secondary); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.project-brief-text { font-size: 0.85rem; line-height: 1.48; color: var(--text-secondary); }
 
 .chapter-actions-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: auto; padding-top: 6px; }
 .quicklook-trigger-btn {
@@ -1366,6 +1366,26 @@ dialog.apple-quicklook-sheet::backdrop { background: rgba(0, 0, 0, 0.65); backdr
 [data-theme="light"] .project-chapter {
   background-color: rgba(255, 255, 255, 0.94);
 }
+
+/* Unified, calm card styling across all project categories (subtle top accent bar) */
+.project-chapter[data-category="hardware"] { border-top: 2px solid var(--status-green); }
+.project-chapter[data-category="simulation"] { border-top: 2px solid var(--accent); }
+.project-chapter[data-category="software"] { border-top: 2px solid var(--accent-purple); }
+.project-chapter.chapter-pro-dark {
+  background: var(--bg-elevated-solid);
+  color: var(--text-primary);
+  border-color: var(--hairline);
+  border-top: 2px solid var(--status-green);
+}
+.project-chapter.chapter-pro-dark .case-study-title,
+.project-chapter.chapter-pro-dark .spec-pill-val { color: var(--text-primary); }
+.project-chapter.chapter-pro-dark .case-study-subtitle,
+.project-chapter.chapter-pro-dark .project-brief-text,
+.project-chapter.chapter-pro-dark .spec-pill-label { color: var(--text-secondary); }
+.project-chapter.chapter-pro-dark .project-media-wrap { background: var(--bg-secondary); border-color: var(--hairline); }
+.project-chapter.chapter-pro-dark .project-media-tabs { background: var(--bg-elevated-solid); border-color: var(--hairline-strong); }
+.project-chapter.chapter-pro-dark .media-tab { color: var(--text-secondary); }
+.project-chapter.chapter-pro-dark .media-tab.active { background: var(--accent); color: #ffffff; }
 
 /* Remove decorative fake window bars so schematics & hardware photos stay clean */
 .win11-window-bar { display: none; }
