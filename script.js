@@ -125,7 +125,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const all = window.portfolioTranslations || window.translations;
     if (all && all[lang]) return;
     try {
-      await loadScriptOnce(`i18n/${lang}.js?v=20261226_bg_sweet`);
+      await loadScriptOnce(`i18n/${lang}.js?v=20261226_clean`);
     } catch (err) {
       await loadScriptOnce('translations.js?v=20261204_fast').catch(() => {});
     }
@@ -656,506 +656,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ==========================================================================
-     8. ATTRACTIVE EEE (ELECTRICAL & ELECTRONICS) LIVE BACKGROUND ENGINE
-        - Dynamic Multi-layer PCB Circuit Traces & Microchips with Signal Pulses
-        - 3-Phase AC Power Grid & High-Frequency Inverter/PWM Waveforms
-        - Traveling Electron ($e^-$) Charge Nodes & Electromagnetic Field Spark Traces
-        - Interactive Mouse Electromagnetic Induction Ripple & Audio Surge Coupling
-        - Seamless Adaptive Color Palette for Dark / Light Modes
-     ========================================================================== */
-  const waveformCanvas = document.getElementById('waveformBgCanvas');
-  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (waveformCanvas) {
-    const ctx = waveformCanvas.getContext('2d');
-    let width = 0;
-    let height = 0;
-    let dpr = 1;
-    let animationFrameId = null;
-    let time = 1.0;
-    let lastTime = performance.now();
-    let lastDrawTime = 0;
-    let mouseX = -9999;
-    let mouseY = -9999;
-    let targetMouseX = -9999;
-    let targetMouseY = -9999;
-    let mouseEnergy = 0;
-    let isVisible = !document.hidden;
-    let isLightTheme = document.documentElement.getAttribute('data-theme') === 'light';
-    let scrollY = window.scrollY || 0;
-    let targetScrollY = scrollY;
-    let bgGradWave1Dark = null;
-    let bgGradWave1Light = null;
-
-    window.addEventListener('themeChange', (e) => {
-      isLightTheme = (e.detail && e.detail.theme === 'light');
-    });
-
-    // Pre-bake radial glow sprites once so electron nodes render via fast drawImage
-    const glowSpriteCache = new Map();
-    const getGlowSprite = (rgbaColor) => {
-      if (glowSpriteCache.has(rgbaColor)) return glowSpriteCache.get(rgbaColor);
-      const size = 48;
-      const off = document.createElement('canvas');
-      off.width = size;
-      off.height = size;
-      const octx = off.getContext('2d');
-      const half = size / 2;
-      const grad = octx.createRadialGradient(half, half, 0, half, half, half);
-      grad.addColorStop(0, rgbaColor);
-      grad.addColorStop(0.35, rgbaColor);
-      grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-      octx.fillStyle = grad;
-      octx.beginPath();
-      octx.arc(half, half, half, 0, Math.PI * 2);
-      octx.fill();
-      glowSpriteCache.set(rgbaColor, off);
-      return off;
-    };
-
-    const rebuildWaveGradients = () => {
-      bgGradWave1Dark = ctx.createLinearGradient(0, height * 0.38, 0, height * 0.95);
-      bgGradWave1Dark.addColorStop(0, 'rgba(41, 151, 255, 0.16)');
-      bgGradWave1Dark.addColorStop(0.5, 'rgba(41, 151, 255, 0.04)');
-      bgGradWave1Dark.addColorStop(1, 'rgba(7, 8, 10, 0)');
-
-      bgGradWave1Light = ctx.createLinearGradient(0, height * 0.38, 0, height * 0.95);
-      bgGradWave1Light.addColorStop(0, 'rgba(0, 102, 204, 0.09)');
-      bgGradWave1Light.addColorStop(0.5, 'rgba(0, 102, 204, 0.02)');
-      bgGradWave1Light.addColorStop(1, 'rgba(248, 250, 252, 0)');
-    };
-
-    // ------------------------------------------------------------------------
-    // 1. PCB CIRCUIT BOARD TRACES & SIGNAL PULSES
-    // ------------------------------------------------------------------------
-    let pcbTracks = [];
-    let pcbNodes = [];
-    let pcbPulses = [];
-
-    const initCircuitElements = () => {
-      pcbTracks = [];
-      pcbNodes = [];
-      pcbPulses = [];
-
-      const w = width || 1440;
-      const h = height || 900;
-
-      // Define standard 45-degree angled electrical bus lines
-      const trackDefs = [
-        [{ x: 0, y: h * 0.16 }, { x: w * 0.28, y: h * 0.16 }, { x: w * 0.36, y: h * 0.24 }, { x: w * 0.65, y: h * 0.24 }, { x: w * 0.72, y: h * 0.17 }, { x: w, y: h * 0.17 }],
-        [{ x: 0, y: h * 0.38 }, { x: w * 0.20, y: h * 0.38 }, { x: w * 0.27, y: h * 0.45 }, { x: w * 0.48, y: h * 0.45 }, { x: w * 0.55, y: h * 0.38 }, { x: w * 0.88, y: h * 0.38 }, { x: w, y: h * 0.50 }],
-        [{ x: 0, y: h * 0.62 }, { x: w * 0.18, y: h * 0.62 }, { x: w * 0.25, y: h * 0.69 }, { x: w * 0.52, y: h * 0.69 }, { x: w * 0.60, y: h * 0.61 }, { x: w * 0.82, y: h * 0.61 }, { x: w * 0.89, y: h * 0.68 }, { x: w, y: h * 0.68 }],
-        [{ x: 0, y: h * 0.86 }, { x: w * 0.32, y: h * 0.86 }, { x: w * 0.40, y: h * 0.79 }, { x: w * 0.70, y: h * 0.79 }, { x: w * 0.78, y: h * 0.87 }, { x: w, y: h * 0.87 }]
-      ];
-
-      trackDefs.forEach((pts, idx) => {
-        let totalLen = 0;
-        const segs = [];
-        for (let i = 0; i < pts.length - 1; i++) {
-          const p1 = pts[i];
-          const p2 = pts[i + 1];
-          const len = Math.hypot(p2.x - p1.x, p2.y - p1.y);
-          segs.push({ p1, p2, len, startDist: totalLen });
-          totalLen += len;
-          if (i > 0 && i < pts.length - 1) {
-            pcbNodes.push({ x: p1.x, y: p1.y, r: 3.5 });
-          }
-        }
-        pcbTracks.push({ pts, segs, totalLen });
-        pcbPulses.push(
-          { trackIdx: idx, progress: Math.random(), speed: 0.0018 + Math.random() * 0.0012, len: 45, color: '#64d2ff' },
-          { trackIdx: idx, progress: Math.random(), speed: 0.0015 + Math.random() * 0.0010, len: 60, color: '#30d158' }
-        );
-      });
-    };
-
-    // Viewport & Retina DPR Resizing (capped for smooth performance)
-    const resizeCanvas = () => {
-      const vw = window.innerWidth || document.documentElement.clientWidth || 1280;
-      const vh = window.innerHeight || document.documentElement.clientHeight || 800;
-      dpr = vw < 768 ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
-      width = vw;
-      height = vh;
-      waveformCanvas.width = Math.round(width * dpr);
-      waveformCanvas.height = Math.round(height * dpr);
-      waveformCanvas.style.width = width + 'px';
-      waveformCanvas.style.height = height + 'px';
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      rebuildWaveGradients();
-      initCircuitElements();
-    };
-
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas, { passive: true });
-    window.addEventListener('orientationchange', resizeCanvas, { passive: true });
-
-    // Pointer Interactivity (Electromagnetic Field Perturbation)
-    const updatePointer = (clientX, clientY) => {
-      targetMouseX = clientX;
-      targetMouseY = clientY;
-      mouseEnergy = Math.min(mouseEnergy + 0.5, 1.5);
-    };
-
-    window.addEventListener('mousemove', (e) => updatePointer(e.clientX, e.clientY), { passive: true });
-    window.addEventListener('touchmove', (e) => {
-      if (e.touches && e.touches[0]) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
-    }, { passive: true });
-    window.addEventListener('scroll', () => { targetScrollY = window.scrollY || 0; }, { passive: true });
-
-    // ------------------------------------------------------------------------
-    // 2. ELECTRON CHARGE PACKETS ($e^-$)
-    // ------------------------------------------------------------------------
-    const electronNodes = [
-      { progress: 0.08, speed: 0.0024, layer: 1, radius: 4.8, glow: 'rgba(41, 151, 255, 1.0)' },
-      { progress: 0.42, speed: 0.0028, layer: 1, radius: 4.2, glow: 'rgba(100, 210, 255, 1.0)' },
-      { progress: 0.76, speed: 0.0022, layer: 1, radius: 4.5, glow: 'rgba(41, 151, 255, 1.0)' },
-      { progress: 0.22, speed: 0.0026, layer: 2, radius: 4.0, glow: 'rgba(191, 90, 242, 1.0)' },
-      { progress: 0.68, speed: 0.0021, layer: 2, radius: 3.8, glow: 'rgba(218, 143, 255, 1.0)' },
-      { progress: 0.18, speed: 0.0032, layer: 4, radius: 4.0, glow: 'rgba(48, 209, 88, 1.0)' },
-      { progress: 0.85, speed: 0.0027, layer: 4, radius: 3.8, glow: 'rgba(48, 209, 88, 1.0)' },
-      { progress: 0.52, speed: 0.0019, layer: 3, radius: 4.5, glow: 'rgba(255, 159, 10, 1.0)' }
-    ];
-
-    // ------------------------------------------------------------------------
-    // 3. AMBIENT DIELECTRIC FIELD PARTICLES
-    // ------------------------------------------------------------------------
-    const particles = [];
-    for (let i = 0; i < 32; i++) {
-      particles.push({
-        x: Math.random() * 1440,
-        y: Math.random() * 900,
-        vx: (Math.random() - 0.5) * 0.5,
-        vy: (Math.random() - 0.5) * 0.5,
-        radius: Math.random() * 2.2 + 1.2,
-        alpha: Math.random() * 0.6 + 0.3,
-        color: i % 4 === 0 ? '41, 151, 255' : (i % 4 === 1 ? '48, 209, 88' : (i % 4 === 2 ? '191, 90, 242' : '100, 210, 255'))
-      });
-    }
-
-    const getTrackPoint = (track, normProgress) => {
-      const targetDist = ((normProgress % 1.0) + 1.0) % 1.0 * track.totalLen;
-      for (let i = 0; i < track.segs.length; i++) {
-        const seg = track.segs[i];
-        if (targetDist >= seg.startDist && targetDist <= seg.startDist + seg.len) {
-          const segT = (targetDist - seg.startDist) / (seg.len || 1);
-          return {
-            x: seg.p1.x + (seg.p2.x - seg.p1.x) * segT,
-            y: seg.p1.y + (seg.p2.y - seg.p1.y) * segT
-          };
-        }
-      }
-      return track.pts[0];
-    };
-
-    const drawWaveStroke = (strokeColor, glowColor, widthPx, glowWidthPx) => {
-      ctx.strokeStyle = glowColor;
-      ctx.lineWidth = glowWidthPx;
-      ctx.stroke();
-      ctx.strokeStyle = strokeColor;
-      ctx.lineWidth = widthPx;
-      ctx.stroke();
-    };
-
-    // ------------------------------------------------------------------------
-    // 4. MAIN EEE RENDER LOOP (zero shadowBlur, cached sprites & gradients)
-    // ------------------------------------------------------------------------
-    const renderBackground = (currentTime = performance.now()) => {
-      if (!isVisible) {
-        animationFrameId = null;
-        return;
-      }
-
-      // Throttle mobile to ~30fps to save battery & GPU while desktop runs at full refresh
-      if (width < 768 && currentTime - lastDrawTime < 31) {
-        animationFrameId = requestAnimationFrame(renderBackground);
-        return;
-      }
-      lastDrawTime = currentTime;
-
-      const delta = Math.min((currentTime - lastTime) / 1000, 0.1);
-      lastTime = currentTime;
-      time += delta * 1.5;
-
-      mouseX += (targetMouseX - mouseX) * 0.10;
-      mouseY += (targetMouseY - mouseY) * 0.10;
-      mouseEnergy *= 0.97;
-      scrollY += (targetScrollY - scrollY) * 0.06;
-
-      const isLight = isLightTheme;
-
-      ctx.save();
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.clearRect(0, 0, waveformCanvas.width, waveformCanvas.height);
-      ctx.restore();
-
-      const isMusicActive = isBgmPlaying;
-      const surgeMultiplier = isMusicActive ? (1.0 + Math.sin(time * 7) * 0.28 + Math.cos(time * 14) * 0.14) : 1.0;
-
-      const getEMOffset = (x, yRef) => {
-        if (mouseEnergy < 0.01) return 0;
-        const dx = x - mouseX;
-        const dy = yRef - mouseY;
-        const distSq = dx * dx + dy * dy;
-        if (distSq < 115600) { // 340^2
-          const dist = Math.sqrt(distSq);
-          const factor = Math.exp(-distSq / 18050); // 2 * 95^2
-          return Math.sin(dist * 0.07 - time * 6) * 60 * factor * mouseEnergy;
-        }
-        return 0;
-      };
-
-      // A. DRAW PCB CONDUCTIVE TRACES & SOLDER VIAS
-      ctx.lineWidth = 1.6;
-      ctx.strokeStyle = isLight ? 'rgba(0, 102, 204, 0.18)' : 'rgba(41, 151, 255, 0.14)';
-      ctx.beginPath();
-      for (let t = 0; t < pcbTracks.length; t++) {
-        const pts = pcbTracks[t].pts;
-        for (let i = 0; i < pts.length; i++) {
-          if (i === 0) ctx.moveTo(pts[i].x, pts[i].y);
-          else ctx.lineTo(pts[i].x, pts[i].y);
-        }
-      }
-      ctx.stroke();
-
-      for (let n = 0; n < pcbNodes.length; n++) {
-        const node = pcbNodes[n];
-        ctx.beginPath();
-        ctx.arc(node.x, node.y, node.r, 0, Math.PI * 2);
-        ctx.fillStyle = isLight ? '#ffffff' : '#07080a';
-        ctx.fill();
-        ctx.strokeStyle = isLight ? 'rgba(0, 102, 204, 0.40)' : 'rgba(41, 151, 255, 0.35)';
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.arc(node.x, node.y, node.r * 0.45, 0, Math.PI * 2);
-        ctx.fillStyle = isLight ? 'rgba(0, 102, 204, 0.70)' : 'rgba(100, 210, 255, 0.6)';
-        ctx.fill();
-      }
-
-      // B. DRAW SIGNAL DATA PULSES TRAVELING ON PCB TRACES (fast 2-pass glow)
-      ctx.lineCap = 'round';
-      for (let i = 0; i < pcbPulses.length; i++) {
-        const pulse = pcbPulses[i];
-        const track = pcbTracks[pulse.trackIdx];
-        if (!track) continue;
-        pulse.progress = (pulse.progress + pulse.speed * surgeMultiplier) % 1.0;
-
-        const head = getTrackPoint(track, pulse.progress);
-        const tail = getTrackPoint(track, pulse.progress - (pulse.len / track.totalLen));
-        const pulseColor = isLight ? (pulse.color === '#30d158' ? '#16a34a' : '#0066cc') : pulse.color;
-
-        ctx.beginPath();
-        ctx.moveTo(tail.x, tail.y);
-        ctx.lineTo(head.x, head.y);
-        ctx.strokeStyle = isLight ? 'rgba(0, 102, 204, 0.18)' : 'rgba(100, 210, 255, 0.22)';
-        ctx.lineWidth = 6;
-        ctx.stroke();
-        ctx.strokeStyle = pulseColor;
-        ctx.lineWidth = 2.2;
-        ctx.stroke();
-      }
-
-      // C. OSCILLOSCOPE VOLTAGE REFERENCE GRID & LEVEL RETICLES
-      const centerTop = height * 0.25 + Math.sin(time * 0.35) * 12;
-      const center1 = height * 0.50 + Math.sin(time * 0.4) * 18 - (scrollY % 600) * 0.05;
-      const center2 = height * 0.56 - Math.cos(time * 0.3) * 15 - (scrollY % 600) * 0.04;
-      const centerBottom = height * 0.80 + Math.sin(time * 0.25) * 20;
-
-      ctx.save();
-      ctx.strokeStyle = isLight ? 'rgba(0, 102, 204, 0.08)' : 'rgba(41, 151, 255, 0.05)';
-      ctx.lineWidth = 1.0;
-      ctx.setLineDash([4, 14]);
-      ctx.beginPath();
-      ctx.moveTo(0, centerTop); ctx.lineTo(width, centerTop);
-      ctx.moveTo(0, center1); ctx.lineTo(width, center1);
-      ctx.moveTo(0, centerBottom); ctx.lineTo(width, centerBottom);
-      ctx.stroke();
-      ctx.restore();
-
-      // D. 3-PHASE AC POWER GRID & CONVERTER WAVEFORMS
-      const f1 = 0.0095;
-      const stepX = width < 768 ? 6 : 4;
-
-      // 1. Fundamental AC Voltage Wave (Electric Blue - Phase A)
-      const wave1Points = [];
-      ctx.beginPath();
-      for (let x = 0; x <= width; x += stepX) {
-        const y = center1 +
-                  Math.sin(x * f1 + time * 1.4) * 68 * surgeMultiplier +
-                  Math.sin(x * 0.019 - time * 0.7) * 26 +
-                  getEMOffset(x, center1);
-        wave1Points.push(x, y);
-        if (x === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-
-      ctx.lineTo(width, height);
-      ctx.lineTo(0, height);
-      ctx.closePath();
-      ctx.fillStyle = isLight ? bgGradWave1Light : bgGradWave1Dark;
-      ctx.fill();
-
-      ctx.beginPath();
-      for (let i = 0; i < wave1Points.length; i += 2) {
-        if (i === 0) ctx.moveTo(wave1Points[i], wave1Points[i + 1]);
-        else ctx.lineTo(wave1Points[i], wave1Points[i + 1]);
-      }
-      drawWaveStroke(
-        isLight ? 'rgba(0, 102, 204, 0.95)' : 'rgba(41, 151, 255, 0.92)',
-        isLight ? 'rgba(0, 102, 204, 0.16)' : 'rgba(41, 151, 255, 0.24)',
-        3.0, 9.0
-      );
-
-      // 2. 3-Phase Polyphase Wave (Violet - Phase B 120°)
-      ctx.beginPath();
-      for (let x = 0; x <= width; x += stepX) {
-        const y = center1 +
-                  Math.sin(x * f1 + time * 1.4 + (2 * Math.PI / 3)) * 60 * surgeMultiplier +
-                  Math.cos(x * 0.015 + time * 0.8) * 22 +
-                  getEMOffset(x, center1);
-        if (x === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      drawWaveStroke(
-        isLight ? 'rgba(124, 58, 237, 0.90)' : 'rgba(191, 90, 242, 0.85)',
-        isLight ? 'rgba(124, 58, 237, 0.14)' : 'rgba(191, 90, 242, 0.20)',
-        2.4, 7.5
-      );
-
-      // 3. 3-Phase Polyphase Wave (Amber Gold - Phase C 240°)
-      ctx.beginPath();
-      for (let x = 0; x <= width; x += stepX + 1) {
-        const y = center1 +
-                  Math.sin(x * f1 + time * 1.4 + (4 * Math.PI / 3)) * 54 * surgeMultiplier +
-                  Math.sin(x * 0.013 - time * 0.9) * 19 +
-                  getEMOffset(x, center1);
-        if (x === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      drawWaveStroke(
-        isLight ? 'rgba(217, 119, 6, 0.88)' : 'rgba(255, 159, 10, 0.80)',
-        isLight ? 'rgba(217, 119, 6, 0.12)' : 'rgba(255, 159, 10, 0.18)',
-        2.0, 6.5
-      );
-
-      // 4. Inverter Switching PWM Harmonics (Emerald)
-      ctx.beginPath();
-      for (let x = 0; x <= width; x += stepX) {
-        const y = center2 +
-                  Math.sin(x * 0.008 + time * 1.2) * 40 * surgeMultiplier +
-                  Math.sin(x * 0.038 + time * 3.5) * 16 +
-                  Math.sin(x * 0.095 - time * 6.0) * 6 +
-                  getEMOffset(x, center2);
-        if (x === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      drawWaveStroke(
-        isLight ? 'rgba(21, 128, 61, 0.92)' : 'rgba(48, 209, 88, 0.88)',
-        isLight ? 'rgba(21, 128, 61, 0.14)' : 'rgba(48, 209, 88, 0.20)',
-        2.0, 6.5
-      );
-
-      // E. TRAVELING ELECTRON CHARGE NODES (cached sprite drawImage)
-      for (let i = 0; i < electronNodes.length; i++) {
-        const node = electronNodes[i];
-        node.progress = (node.progress + node.speed * (isMusicActive ? 1.5 : 1.0)) % 1.0;
-        const sampleX = node.progress * width;
-
-        let targetY = center1;
-        if (node.layer === 1) {
-          targetY = center1 + Math.sin(sampleX * f1 + time * 1.4) * 68 * surgeMultiplier + Math.sin(sampleX * 0.019 - time * 0.7) * 26;
-        } else if (node.layer === 2) {
-          targetY = center1 + Math.sin(sampleX * f1 + time * 1.4 + (2 * Math.PI / 3)) * 60 * surgeMultiplier + Math.cos(sampleX * 0.015 + time * 0.8) * 22;
-        } else if (node.layer === 3) {
-          targetY = center1 + Math.sin(sampleX * f1 + time * 1.4 + (4 * Math.PI / 3)) * 54 * surgeMultiplier + Math.sin(sampleX * 0.013 - time * 0.9) * 19;
-        } else {
-          targetY = center2 + Math.sin(sampleX * 0.008 + time * 1.2) * 40 * surgeMultiplier + Math.sin(sampleX * 0.038 + time * 3.5) * 16;
-        }
-        targetY += getEMOffset(sampleX, targetY);
-
-        const pulse = 1.0 + Math.sin(time * 6 + i) * 0.35;
-        const currentRadius = node.radius * pulse;
-        const glowSize = currentRadius * 10;
-        const sprite = getGlowSprite(node.glow);
-        ctx.drawImage(sprite, sampleX - glowSize * 0.5, targetY - glowSize * 0.5, glowSize, glowSize);
-
-        ctx.fillStyle = isLight ? '#0f172a' : '#ffffff';
-        ctx.beginPath();
-        ctx.arc(sampleX, targetY, currentRadius * 0.85, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // F. DIELECTRIC FIELD PARTICLES & HIGH-VOLTAGE SPARK CONNECTIONS
-      const activeParticleCount = width < 768 ? 16 : particles.length;
-      for (let i = 0; i < activeParticleCount; i++) {
-        const p = particles[i];
-        p.x += p.vx * (isMusicActive ? 1.4 : 1.0);
-        p.y += p.vy * (isMusicActive ? 1.4 : 1.0);
-
-        if (p.x < 0) p.x = width;
-        if (p.x > width) p.x = 0;
-        if (p.y < 0) p.y = height;
-        if (p.y > height) p.y = 0;
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = isLight ? `rgba(0, 102, 204, ${p.alpha * 0.7})` : `rgba(${p.color}, ${p.alpha})`;
-        ctx.fill();
-
-        for (let j = i + 1; j < activeParticleCount; j++) {
-          const p2 = particles[j];
-          const dx = p.x - p2.x;
-          const dy = p.y - p2.y;
-          const distSq = dx * dx + dy * dy;
-          if (distSq < 16900) {
-            const dist = Math.sqrt(distSq);
-            ctx.beginPath();
-            ctx.strokeStyle = isLight
-              ? `rgba(0, 102, 204, ${0.20 * (1 - dist / 130)})`
-              : `rgba(${p.color}, ${0.24 * (1 - dist / 130)})`;
-            ctx.lineWidth = 1.1;
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(p2.x, p2.y);
-            ctx.stroke();
-          }
-        }
-      }
-
-      if (!prefersReducedMotion) {
-        animationFrameId = requestAnimationFrame(renderBackground);
-      }
-    };
-
-    // Single visibilitychange handler to pause/resume canvas cleanly
-    document.addEventListener('visibilitychange', () => {
-      isVisible = !document.hidden;
-      if (isVisible && !animationFrameId && !prefersReducedMotion) {
-        lastTime = performance.now();
-        animationFrameId = requestAnimationFrame(renderBackground);
-      } else if (!isVisible && animationFrameId) {
-        cancelAnimationFrame(animationFrameId);
-        animationFrameId = null;
-      }
-    });
-
-    // Defer canvas startup until idle so first paint, LCP & UI interactions stay instant
-    const startCanvas = () => {
-      if (document.hidden || animationFrameId) return;
-      lastTime = performance.now();
-      if (prefersReducedMotion) {
-        renderBackground(lastTime);
-      } else {
-        animationFrameId = requestAnimationFrame(renderBackground);
-      }
-    };
-    if ('requestIdleCallback' in window) {
-      requestIdleCallback(startCanvas, { timeout: 900 });
-    } else {
-      setTimeout(startCanvas, 300);
-    }
-  }
-
-  /* ==========================================================================
      9. SCROLL REVEAL OBSERVER
      ========================================================================== */
   const revealElements = Array.from(document.querySelectorAll('.reveal-on-scroll'));
@@ -1489,7 +989,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const solveCodingQuery = (query) => {
       const q = query.toLowerCase();
       if (!q.includes('code') && !q.includes('program') && !q.includes('script') && !q.includes('function') && !q.includes('algorithm') && !q.includes('python') && !q.includes('javascript') && !q.includes('matlab') && !q.includes(' c ') && !q.startsWith('c ') && !q.includes('html')) {
-        return null;
+      return null;
       }
 
       // Python sample
@@ -1747,7 +1247,7 @@ const handleSearch = debounce((query) => {
           </div>
         `;
       } catch (err) {
-        return null;
+      return null;
       }
     };
 
@@ -1780,7 +1280,7 @@ const handleSearch = debounce((query) => {
             <li><strong>5. Buck Converter Simulation (LTspice):</strong> 12V→6V step-down (25 kHz, 50% duty) with IRFZ44N MOSFET &amp; 1N5819 Schottky.</li>
             <li><strong>6. Boost Converter Simulation (LTspice):</strong> 5V→10V step-up with 100 kHz PWM switching.</li>
             <li><strong>7. Closed-Loop DC Motor Control (MATLAB/Simulink):</strong> PI-regulated speed loop with dynamic disturbance rejection.</li>
-            <li><strong>8. Multilingual Engineering Portfolio:</strong> 10-language web engineering system with interactive canvas waveforms &amp; audio.</li>
+            <li><strong>8. Multilingual Engineering Portfolio:</strong> 10-language site with clean CSS dot-grid UI, Quick Look sheets &amp; audio.</li>
           </ul>
           <div class="ai-action-btn-group">
             <button class="ai-action-btn" data-action="scroll-projects">🚀 Jump to Projects</button>
@@ -1810,7 +1310,7 @@ const handleSearch = debounce((query) => {
         return `
           <p>Mugilan's <strong>Educational Background</strong>:</p>
           <ul>
-            <li>🎓 <strong>BTech in EEE (2025–2029):</strong> Sri Manakula Vinayagar Engineering College (SMVEC) — Specializing in power converters, circuit design, and automation.</li>
+            <li>🎓 <strong>BTech in EEE (2025–2029):</strong> Sri Manakula Vinayagar Engineering College (SMVEC) — Focus on power electronics, EV systems, PCB layout &amp; control.</li>
             <li>🏫 <strong>High School (2011–2025):</strong> Amalorpavam Higher Secondary School — Completed with strong academic grounding in physics and mathematics.</li>
           </ul>
           <div class="ai-action-btn-group">
@@ -1879,7 +1379,7 @@ const handleSearch = debounce((query) => {
             <li>🔌 <strong>Altium Designer — Basic Printed Circuit Board Design:</strong> Altium Certification &amp; Training (ID: <code>m3whnefxl3</code>, Nov 25, 2026).</li>
             <li>🧩 <strong>Altium Designer — Basic Embedded Systems Design:</strong> Altium Certification &amp; Training (ID: <code>jezqbmxb34</code>, Oct 26, 2026).</li>
             <li>⚡ <strong>MathWorks Simscape Onramp:</strong> Course Completion Certificate in physical system simulation (Sept 2026).</li>
-            <li>🤖 <strong>Artificial Intelligence Traineeship:</strong> Accredited by MSME, ISO 9001:2015, &amp; DPIIT Startup India (Credential ID: <code>MYMAIT1922</code>, Sept 2026).</li>
+            <li>🤖 <strong>Artificial Intelligence Traineeship (Maiyyam):</strong> Accredited by MSME, ISO 9001:2015, &amp; DPIIT Startup India (Credential ID: <code>MYMAIT1922</code>, Sept 2026).</li>
             <li>📐 <strong>Autodesk Fusion 360 CAD:</strong> Learn Fusion for CAD in 90 minutes (Aug 2026).</li>
             <li>⚡ <strong>MathWorks / MATLAB:</strong> Certified Simulink Onramp modeling (Feb 2026).</li>
             <li>🏆 <strong>Skill Development Initiative:</strong> Recognition of Participation (June 2026).</li>
@@ -1888,6 +1388,11 @@ const handleSearch = debounce((query) => {
             <button class="ai-action-btn" data-action="scroll-certifications">📜 View Certifications</button>
           </div>
         `;
+      }
+
+      // Last Updated
+      if (q.includes('last updated') || q.includes('updated') || q.includes('latest update')) {
+        return `<p>📅 This portfolio was <strong>last updated on 23 December 2026</strong>.</p>`;
       }
 
       return null;
